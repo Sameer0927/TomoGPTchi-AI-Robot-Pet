@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { authenticateRequest } from "@/lib/authServer";
 import {
+  DEFAULT_CUSTOMIZATION,
   DEFAULT_LONELINESS,
   DEFAULT_PERSONALITY,
   DEFAULT_TRUST,
@@ -98,6 +99,7 @@ export async function POST(request: Request) {
         personality: DEFAULT_PERSONALITY,
         memories: [hatchMemory],
         adventures: [],
+        customization: DEFAULT_CUSTOMIZATION,
         last_updated_at: nowIso,
       })
       .select("*")

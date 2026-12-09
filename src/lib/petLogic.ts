@@ -67,6 +67,40 @@ export type EmotionalWeather =
   | "starry"
   | "calm";
 
+export const VALID_CHASSIS_COLORS = [
+  "cyan",
+  "emerald",
+  "amber",
+  "violet",
+  "rose",
+] as const;
+
+export type ChassisColor = (typeof VALID_CHASSIS_COLORS)[number];
+
+export const VALID_VISOR_STYLES = [
+  "standard",
+  "cyber-visor",
+  "pixel-heart",
+  "scanner",
+] as const;
+
+export type VisorStyle = (typeof VALID_VISOR_STYLES)[number];
+
+export const VALID_ACCESSORIES = [
+  "antenna",
+  "halo",
+  "cat-ears",
+  "crown",
+] as const;
+
+export type PetAccessory = (typeof VALID_ACCESSORIES)[number];
+
+export interface PetCustomization {
+  chassis: ChassisColor;
+  visor: VisorStyle;
+  accessory: PetAccessory;
+}
+
 export interface DecayedPetStats extends PetStats {
   loneliness: number;
   trust: number;
@@ -89,6 +123,7 @@ export interface PetRecord {
   personality: PersonalityDNA;
   memories: PetMemory[];
   adventures: OfflineAdventure[];
+  customization?: PetCustomization;
 }
 
 export const STAT_MIN = 0;
@@ -98,6 +133,12 @@ export const DEFAULT_LONELINESS = 20;
 export const DEFAULT_TRUST = 50;
 export const MAX_MEMORIES = 25;
 export const MAX_ADVENTURES = 20;
+
+export const DEFAULT_CUSTOMIZATION: PetCustomization = {
+  chassis: "cyan",
+  visor: "standard",
+  accessory: "antenna",
+};
 
 export const DECAY_RATES_PER_MIN = {
   hunger: 2,
@@ -157,6 +198,43 @@ export function isValidCareAction(value: unknown): value is CareAction {
     typeof value === "string" &&
     (VALID_CARE_ACTIONS as readonly string[]).includes(value)
   );
+}
+
+export function isValidChassisColor(value: unknown): value is ChassisColor {
+  return (
+    typeof value === "string" &&
+    (VALID_CHASSIS_COLORS as readonly string[]).includes(value)
+  );
+}
+
+export function isValidVisorStyle(value: unknown): value is VisorStyle {
+  return (
+    typeof value === "string" &&
+    (VALID_VISOR_STYLES as readonly string[]).includes(value)
+  );
+}
+
+export function isValidAccessory(value: unknown): value is PetAccessory {
+  return (
+    typeof value === "string" &&
+    (VALID_ACCESSORIES as readonly string[]).includes(value)
+  );
+}
+
+export function normalizeCustomization(raw: unknown): PetCustomization {
+  const source =
+    raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  return {
+    chassis: isValidChassisColor(source.chassis)
+      ? source.chassis
+      : DEFAULT_CUSTOMIZATION.chassis,
+    visor: isValidVisorStyle(source.visor)
+      ? source.visor
+      : DEFAULT_CUSTOMIZATION.visor,
+    accessory: isValidAccessory(source.accessory)
+      ? source.accessory
+      : DEFAULT_CUSTOMIZATION.accessory,
+  };
 }
 
 /**

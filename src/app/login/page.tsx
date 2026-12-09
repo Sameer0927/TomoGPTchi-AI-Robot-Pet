@@ -14,6 +14,7 @@ import {
   Mail,
   ShieldCheck,
   Sparkles,
+  Zap,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
@@ -27,6 +28,7 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isDemoLoading, setIsDemoLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -128,6 +130,31 @@ export default function LoginPage() {
       setError("Neural link interrupted. Please try again.");
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  async function handleJudgeDemoLogin() {
+    if (isLoading || isDemoLoading) {
+      return;
+    }
+    setError(null);
+    setNotice(null);
+    setIsDemoLoading(true);
+    try {
+      const { error: demoError } = await supabase.auth.signInWithPassword({
+        email: "judge@tomogptchi.app",
+        password: "TomoJudge2026!",
+      });
+      if (demoError) {
+        setError(demoError.message);
+        return;
+      }
+      router.push("/");
+      router.refresh();
+    } catch {
+      setError("Demo neural link interrupted. Please try again.");
+    } finally {
+      setIsDemoLoading(false);
     }
   }
 
@@ -338,7 +365,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || isDemoLoading}
               className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.35)] transition hover:brightness-110 focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoading ? (
@@ -364,6 +391,41 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          {/* Instant Judge Demo Account */}
+          <div className="mt-4">
+            <div className="relative my-3 flex items-center">
+              <div className="grow border-t border-slate-800" />
+              <span className="mx-3 shrink font-mono text-[10px] tracking-widest text-slate-500 uppercase">
+                Quick Evaluation
+              </span>
+              <div className="grow border-t border-slate-800" />
+            </div>
+            <button
+              type="button"
+              onClick={handleJudgeDemoLogin}
+              disabled={isLoading || isDemoLoading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-sm font-medium text-amber-200 transition hover:border-amber-400/60 hover:bg-amber-500/20 focus:ring-2 focus:ring-amber-400/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isDemoLoading ? (
+                <>
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
+                  <span>Launching Judge Demo...</span>
+                </>
+              ) : (
+                <>
+                  <Zap
+                    className="h-4 w-4 text-amber-300"
+                    aria-hidden="true"
+                  />
+                  <span>Instant Judge Demo Login</span>
+                </>
+              )}
+            </button>
+          </div>
 
           {/* Footer */}
           <div className="mt-6 border-t border-slate-800/80 pt-5 text-center">

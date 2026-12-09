@@ -22,7 +22,7 @@ import {
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 const MAX_CHAT_MESSAGE_LENGTH = 500;
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 function buildFallbackReply(params: {
   name: string;

@@ -17,6 +17,7 @@ import {
   Award,
   BatteryCharging,
   Bot,
+  CheckCircle2,
   CloudLightning,
   CloudRain,
   Compass,
@@ -31,7 +32,9 @@ import {
   Mic,
   MicOff,
   Moon,
+  Palette,
   RefreshCw,
+  RotateCcw,
   Send,
   Sparkles,
   Sun,
@@ -45,18 +48,24 @@ import {
 import { RobotPet } from "@/components/RobotPet";
 import { WeatherBackdrop } from "@/components/WeatherBackdrop";
 import {
+  DEFAULT_CUSTOMIZATION,
   getDominantTrait,
   getEvolutionStage,
   normalizeAdventures,
+  normalizeCustomization,
   normalizeMemories,
   normalizePersonality,
   type CareAction,
+  type ChassisColor,
   type EmotionalWeather,
   type EvolutionStage,
   type OfflineAdventure,
   type PersonalityTrait,
+  type PetAccessory,
+  type PetCustomization,
   type PetEmotion,
   type PetRecord,
+  type VisorStyle,
 } from "@/lib/petLogic";
 import { supabase } from "@/lib/supabase";
 
@@ -79,7 +88,38 @@ interface ChatEntry {
   text: string;
 }
 
-type DashboardTab = "dna" | "memories" | "adventures" | "leaderboard";
+type DashboardTab =
+  | "dna"
+  | "memories"
+  | "adventures"
+  | "customize"
+  | "leaderboard";
+
+const CHASSIS_OPTIONS: ReadonlyArray<{
+  id: ChassisColor;
+  label: string;
+  swatch: string;
+}> = [
+  { id: "cyan", label: "Cyber Cyan", swatch: "bg-cyan-400" },
+  { id: "emerald", label: "Bio Emerald", swatch: "bg-emerald-400" },
+  { id: "amber", label: "Solar Amber", swatch: "bg-amber-400" },
+  { id: "violet", label: "Nebula Violet", swatch: "bg-violet-400" },
+  { id: "rose", label: "Plasma Rose", swatch: "bg-rose-400" },
+];
+
+const VISOR_OPTIONS: ReadonlyArray<{ id: VisorStyle; label: string }> = [
+  { id: "standard", label: "Standard" },
+  { id: "cyber-visor", label: "Cyber Visor" },
+  { id: "pixel-heart", label: "Pixel Heart" },
+  { id: "scanner", label: "Scanner" },
+];
+
+const ACCESSORY_OPTIONS: ReadonlyArray<{ id: PetAccessory; label: string }> = [
+  { id: "antenna", label: "Antenna" },
+  { id: "halo", label: "Energy Halo" },
+  { id: "cat-ears", label: "Cat Ears" },
+  { id: "crown", label: "Cyber Crown" },
+];
 
 interface SpeechRecognitionResultItem {
   transcript: string;
@@ -351,6 +391,15 @@ export default function HomePage() {
   const [leaderboardLoading, setLeaderboardLoading] = useState(false);
   const [previewStage, setPreviewStage] = useState<EvolutionStage>("SparkBot");
 
+  // Customization draft state
+  const [draftName, setDraftName] = useState("");
+  const [draftCustomization, setDraftCustomization] = useState<PetCustomization>(
+    DEFAULT_CUSTOMIZATION
+  );
+  const [savingCustom, setSavingCustom] = useState(false);
+  const [customNotice, setCustomNotice] = useState<string | null>(null);
+  const [customError, setCustomError] = useState<string | null>(null);
+
   const nextMsgId = () => {
     msgCounterRef.current += 1;
     return `msg_${msgCounterRef.current}`;
@@ -408,6 +457,8 @@ export default function HomePage() {
       const loadedPet = data.pet;
       setNeedsHatch(false);
       setPet(loadedPet);
+      setDraftName(loadedPet.name);
+      setDraftCustomization(normalizeCustomization(loadedPet.customization));
       setEmotion(data.emotion ?? "happy");
       setWeather(data.weather ?? "calm");
       if (data.offlineReport) {
@@ -541,6 +592,8 @@ export default function HomePage() {
       }
 
       setPet(data.pet);
+      setDraftName(data.pet.name);
+      setDraftCustomization(normalizeCustomization(data.pet.customization));
       setEmotion(data.emotion ?? "happy");
       setWeather(data.weather ?? "calm");
       setNeedsHatch(false);
@@ -594,6 +647,8 @@ export default function HomePage() {
       }
 
       setPet(data.pet);
+      setDraftName(data.pet.name);
+      setDraftCustomization(normalizeCustomization(data.pet.customization));
       setEmotion(data.emotion ?? "happy");
       setWeather(data.weather ?? "calm");
       setActiveAction(action);
@@ -608,6 +663,67 @@ export default function HomePage() {
       setPetError("Care transmission interrupted.");
     } finally {
       setCarePending(null);
+    }
+  }
+
+  async function handleSaveCustomization(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!pet || savingCustom) {
+      return;
+    }
+
+    setCustomError(null);
+    setCustomNotice(null);
+
+    const trimmedName = draftName.trim();
+    if (trimmedName.length === 0 || trimmedName.length > 24) {
+      setCustomError("Companion name must be between 1 and 24 characters.");
+      return;
+    }
+
+    const token = await getFreshAccessToken();
+    if (!token) {
+      setCustomError("Session expired. Please log in again.");
+      return;
+    }
+
+    setSavingCustom(true);
+    try {
+      const res = await fetch("/api/pet/customize", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          customization: draftCustomization,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        pet?: PetRecord;
+        emotion?: PetEmotion;
+        weather?: EmotionalWeather;
+        error?: string;
+      };
+
+      if (!res.ok || !data.pet) {
+        setCustomError(data.error ?? "Failed to save customization.");
+        return;
+      }
+
+      setPet(data.pet);
+      setDraftName(data.pet.name);
+      setDraftCustomization(normalizeCustomization(data.pet.customization));
+      setEmotion(data.emotion ?? emotion);
+      setWeather(data.weather ?? weather);
+      setCustomNotice("Chassis look and designation saved!");
+      await fetchLeaderboard();
+    } catch {
+      setCustomError("Customization link failed. Please try again.");
+    } finally {
+      setSavingCustom(false);
     }
   }
 
@@ -1176,6 +1292,14 @@ export default function HomePage() {
   const xpInfo = getXpProgress(pet.xp);
   const weatherMeta = WEATHER_META[weather];
   const WeatherIcon = weatherMeta.icon;
+  const activeCustomization =
+    activeTab === "customize"
+      ? draftCustomization
+      : normalizeCustomization(pet.customization);
+  const previewPetName =
+    activeTab === "customize" && draftName.trim()
+      ? draftName.trim()
+      : pet.name;
 
   return (
     <main className="min-h-screen bg-[#050814] text-slate-100">
@@ -1324,8 +1448,9 @@ export default function HomePage() {
                   emotion={emotion}
                   activeAction={activeAction}
                   isTalking={isTalking}
-                  name={pet.name}
+                  name={previewPetName}
                   size="lg"
+                  customization={activeCustomization}
                 />
 
                 <p className="mt-2 max-w-sm text-xs text-slate-300">
@@ -1550,13 +1675,14 @@ export default function HomePage() {
               <div
                 role="tablist"
                 aria-label="Companion insights"
-                className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1 sm:grid-cols-4"
+                className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1 sm:grid-cols-5"
               >
                 {(
                   [
-                    { id: "dna", label: "Personality DNA", icon: Dna },
+                    { id: "dna", label: "DNA", icon: Dna },
                     { id: "memories", label: "Memories", icon: History },
                     { id: "adventures", label: "Adventures", icon: Compass },
+                    { id: "customize", label: "Customize", icon: Palette },
                     { id: "leaderboard", label: "Leaderboard", icon: Trophy },
                   ] as const
                 ).map((tab) => {
@@ -1685,6 +1811,187 @@ export default function HomePage() {
                     ))
                   )}
                 </div>
+              )}
+
+              {activeTab === "customize" && (
+                <form onSubmit={handleSaveCustomization} className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <span>
+                      Live preview updates on the Living Room stage.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDraftName(pet.name);
+                        setDraftCustomization(
+                          normalizeCustomization(pet.customization)
+                        );
+                        setCustomError(null);
+                        setCustomNotice(null);
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950/80 px-2.5 py-1 text-xs text-slate-300 hover:border-cyan-400/40"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>Reset</span>
+                    </button>
+                  </div>
+
+                  {customError && (
+                    <div
+                      role="alert"
+                      className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-950/45 px-3 py-2 text-xs text-rose-200"
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+                      <span>{customError}</span>
+                    </div>
+                  )}
+
+                  {customNotice && (
+                    <div
+                      role="status"
+                      className="flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-200"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                      <span>{customNotice}</span>
+                    </div>
+                  )}
+
+                  <div>
+                    <label
+                      htmlFor="customize-name"
+                      className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
+                    >
+                      Companion Name (1–24 chars)
+                    </label>
+                    <input
+                      id="customize-name"
+                      type="text"
+                      maxLength={24}
+                      value={draftName}
+                      onChange={(e) => {
+                        setDraftName(e.target.value);
+                        setCustomNotice(null);
+                      }}
+                      disabled={savingCustom}
+                      className="w-full rounded-xl border border-slate-700 bg-slate-950/85 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="mb-1.5 font-mono text-[11px] tracking-wider text-slate-300 uppercase">
+                      Chassis Finish
+                    </p>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                      {CHASSIS_OPTIONS.map((opt) => {
+                        const selected = draftCustomization.chassis === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setDraftCustomization((prev) => ({
+                                ...prev,
+                                chassis: opt.id,
+                              }));
+                              setCustomNotice(null);
+                            }}
+                            className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs transition ${
+                              selected
+                                ? "border-cyan-400/60 bg-cyan-500/15 text-white"
+                                : "border-slate-800 bg-slate-950/75 text-slate-300 hover:border-slate-600"
+                            }`}
+                          >
+                            <span
+                              className={`h-3 w-3 shrink-0 rounded-full ${opt.swatch}`}
+                            />
+                            <span className="truncate">{opt.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="mb-1.5 font-mono text-[11px] tracking-wider text-slate-300 uppercase">
+                      Visor Optics
+                    </p>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {VISOR_OPTIONS.map((opt) => {
+                        const selected = draftCustomization.visor === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setDraftCustomization((prev) => ({
+                                ...prev,
+                                visor: opt.id,
+                              }));
+                              setCustomNotice(null);
+                            }}
+                            className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                              selected
+                                ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-200"
+                                : "border-slate-800 bg-slate-950/75 text-slate-300 hover:border-slate-600"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="mb-1.5 font-mono text-[11px] tracking-wider text-slate-300 uppercase">
+                      Head Gear
+                    </p>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {ACCESSORY_OPTIONS.map((opt) => {
+                        const selected =
+                          draftCustomization.accessory === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setDraftCustomization((prev) => ({
+                                ...prev,
+                                accessory: opt.id,
+                              }));
+                              setCustomNotice(null);
+                            }}
+                            className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
+                              selected
+                                ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-200"
+                                : "border-slate-800 bg-slate-950/75 text-slate-300 hover:border-slate-600"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={savingCustom}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110 disabled:opacity-60"
+                  >
+                    {savingCustom ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Saving Look...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Palette className="h-4 w-4" />
+                        <span>Save Look</span>
+                      </>
+                    )}
+                  </button>
+                </form>
               )}
 
               {activeTab === "leaderboard" && (
