@@ -6,7 +6,7 @@
 | --- | --- |
 | **Live Production App** | [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app) |
 | **Judge Demo Login** | `judge@tomogptchi.app` / `TomoJudge2026!` — 1-click **Instant Judge Demo Login** on [`/login`](https://tomogptchi-ai-robot-pet.vercel.app/login) loads pre-evolved companion **Voltling** (`SparkBot`, `Close Friend`) |
-| **Demo Walkthrough Video** | Processing — see portal submission link (or insert YouTube/Drive URL) |
+| **Demo Walkthrough Video** | [Watch Demo Walkthrough Video (DEMO.mp4)](https://drive.google.com/drive/folders/1Cj3CumtoCOoJtn1Y0ubbOxh9c7RgTYp5?usp=sharing) |
 | **System Architecture & Demo Script** | [2-Minute Demo Script](DEMO_SCRIPT.md) & [Technical Architecture](#technical-architecture-api--database-reference) |
 
 ---
