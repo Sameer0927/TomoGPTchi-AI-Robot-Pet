@@ -1,13 +1,14 @@
 "use client";
 
 import { useId } from "react";
-import {
-  normalizeCustomization,
-  type CareAction,
-  type ChassisColor,
-  type EvolutionStage,
-  type PetCustomization,
-  type PetEmotion,
+import type {
+  CareAction,
+  ChassisColor,
+  EvolutionStage,
+  PetAccessory,
+  PetCustomization,
+  PetEmotion,
+  VisorStyle,
 } from "@/lib/petLogic";
 
 export interface RobotPetProps {
@@ -21,93 +22,138 @@ export interface RobotPetProps {
   showPedestal?: boolean;
 }
 
-const SIZE_CLASSES: Record<NonNullable<RobotPetProps["size"]>, string> = {
-  sm: "h-36 w-36",
-  md: "h-48 w-48 sm:h-56 sm:w-56",
-  lg: "h-60 w-60 sm:h-68 sm:w-68",
-};
-
 interface ChassisPalette {
-  shellTop: string;
-  shellMid: string;
-  shellBottom: string;
+  highlight: string;
+  mid: string;
+  shadow: string;
+  deepShadow: string;
+  rim: string;
   accent: string;
-  visorText: string;
+  accentSoft: string;
+  visorAccent: string;
   glow: string;
 }
 
 const CHASSIS_PALETTES: Record<ChassisColor, ChassisPalette> = {
   cyan: {
-    shellTop: "#334155",
-    shellMid: "#1e293b",
-    shellBottom: "#0f172a",
-    accent: "#22d3ee",
-    visorText: "#67e8f9",
-    glow: "rgba(34, 211, 238, 0.36)",
+    highlight: "#DDF9FC",
+    mid: "#6ADCF0",
+    shadow: "#1FA6C2",
+    deepShadow: "#11748D",
+    rim: "#A5F3FC",
+    accent: "#0891B2",
+    accentSoft: "#CFFAFE",
+    visorAccent: "#38BDF8",
+    glow: "rgba(14, 165, 233, 0.24)",
   },
   emerald: {
-    shellTop: "#1e3a34",
-    shellMid: "#132a25",
-    shellBottom: "#091916",
-    accent: "#34d399",
-    visorText: "#6ee7b7",
-    glow: "rgba(52, 211, 153, 0.36)",
+    highlight: "#DCFAEC",
+    mid: "#5CE0A8",
+    shadow: "#19A874",
+    deepShadow: "#0E7550",
+    rim: "#A7F3D0",
+    accent: "#059669",
+    accentSoft: "#D1FAE5",
+    visorAccent: "#34D399",
+    glow: "rgba(16, 185, 129, 0.24)",
   },
   amber: {
-    shellTop: "#3f3222",
-    shellMid: "#292017",
-    shellBottom: "#17110b",
-    accent: "#fbbf24",
-    visorText: "#fde68a",
-    glow: "rgba(251, 191, 36, 0.36)",
+    highlight: "#FEF3D1",
+    mid: "#F9C74F",
+    shadow: "#DE8D18",
+    deepShadow: "#A85E07",
+    rim: "#FDE68A",
+    accent: "#D97706",
+    accentSoft: "#FEF3C7",
+    visorAccent: "#FBBF24",
+    glow: "rgba(245, 158, 11, 0.26)",
   },
   violet: {
-    shellTop: "#33294d",
-    shellMid: "#211a36",
-    shellBottom: "#110d1f",
-    accent: "#a78bfa",
-    visorText: "#ddd6fe",
-    glow: "rgba(167, 139, 250, 0.38)",
+    highlight: "#EFE6FE",
+    mid: "#B892FA",
+    shadow: "#7C4CE0",
+    deepShadow: "#5528B0",
+    rim: "#DDD6FE",
+    accent: "#7C3AED",
+    accentSoft: "#EDE9FE",
+    visorAccent: "#A78BFA",
+    glow: "rgba(139, 92, 246, 0.24)",
   },
   rose: {
-    shellTop: "#422433",
-    shellMid: "#2b1621",
-    shellBottom: "#170b12",
-    accent: "#fb7185",
-    visorText: "#fecdd3",
-    glow: "rgba(251, 113, 133, 0.36)",
+    highlight: "#FFE2E9",
+    mid: "#FA89A5",
+    shadow: "#D9466E",
+    deepShadow: "#A62349",
+    rim: "#FECDD3",
+    accent: "#E11D48",
+    accentSoft: "#FFE4E6",
+    visorAccent: "#FB7185",
+    glow: "rgba(244, 63, 94, 0.24)",
   },
 };
 
-const EMOTION_LABELS: Record<PetEmotion, string> = {
-  happy: "Optimal & Happy",
-  hungry: "Low Fuel",
-  tired: "Low Battery",
-  sad: "Missing You",
-  critical: "Critical Telemetry",
+const EMOTION_PALETTES: Record<
+  PetEmotion,
+  { eyeColor: string; label: string; badgeBg: string; dotColor: string }
+> = {
+  happy: {
+    eyeColor: "#38F2D6",
+    label: "Radiant",
+    badgeBg: "bg-[#FFFDF9]/95 border-[#D6ECE7] text-[#1E1A16]",
+    dotColor: "bg-teal-500",
+  },
+  hungry: {
+    eyeColor: "#FBBF24",
+    label: "Hungry",
+    badgeBg: "bg-[#FFFDF9]/95 border-amber-300/90 text-[#1E1A16]",
+    dotColor: "bg-amber-500",
+  },
+  tired: {
+    eyeColor: "#93C5FD",
+    label: "Sleepy",
+    badgeBg: "bg-[#FFFDF9]/95 border-sky-300/90 text-[#1E1A16]",
+    dotColor: "bg-sky-500",
+  },
+  sad: {
+    eyeColor: "#C4B5FD",
+    label: "Lonely",
+    badgeBg: "bg-[#FFFDF9]/95 border-violet-300/90 text-[#1E1A16]",
+    dotColor: "bg-violet-500",
+  },
+  critical: {
+    eyeColor: "#FB7185",
+    label: "Needs Care",
+    badgeBg: "bg-rose-50/95 border-rose-300 text-rose-900",
+    dotColor: "bg-rose-500",
+  },
 };
 
-function getMotionClass(
+const SIZE_CLASSES: Record<NonNullable<RobotPetProps["size"]>, string> = {
+  sm: "w-32 h-32",
+  md: "w-56 h-56 sm:w-64 sm:h-64",
+  lg: "w-64 h-64 sm:w-72 sm:h-72",
+};
+
+function getBodyAnimationClass(
   emotion: PetEmotion,
   activeAction?: CareAction | null,
   isTalking?: boolean
 ): string {
-  if (isTalking) {
-    return "animate-pet-talk";
-  }
   if (activeAction === "play" || activeAction === "explore") {
     return "animate-pet-bounce";
   }
-  if (activeAction === "sleep") {
-    return "animate-pet-droop";
+  if (isTalking) {
+    return "animate-pet-talk";
   }
-  if (emotion === "critical") {
-    return "animate-pet-shiver";
+  switch (emotion) {
+    case "critical":
+      return "animate-pet-shiver";
+    case "tired":
+    case "sad":
+      return "animate-pet-droop";
+    default:
+      return "animate-pet-float";
   }
-  if (emotion === "tired" || emotion === "sad") {
-    return "animate-pet-droop";
-  }
-  return "animate-pet-float";
 }
 
 export function RobotPet({
@@ -115,831 +161,857 @@ export function RobotPet({
   emotion,
   activeAction = null,
   isTalking = false,
-  name = "TomoGPTchi",
+  name,
   size = "lg",
   customization,
   showPedestal = false,
 }: RobotPetProps) {
-  const uid = useId().replace(/:/g, "");
-  const custom = normalizeCustomization(customization);
-  const chassisPalette = CHASSIS_PALETTES[custom.chassis];
-  const isCritical = emotion === "critical";
-  const isSleeping = activeAction === "sleep";
+  const rawId = useId();
+  const uid = rawId.replace(/[^a-zA-Z0-9]/g, "");
 
-  const accentColor = isCritical
-    ? "#fb7185"
-    : activeAction === "charge"
-      ? "#fde047"
-      : activeAction === "comfort"
-        ? "#f472b6"
-        : chassisPalette.accent;
+  const chassisColor: ChassisColor = customization?.chassis ?? "cyan";
+  const visorStyle: VisorStyle = customization?.visor ?? "standard";
+  const accessory: PetAccessory = customization?.accessory ?? "antenna";
 
-  const visorTextColor = isCritical ? "#fecdd3" : chassisPalette.visorText;
-  const ambientGlow = isCritical
-    ? "rgba(251, 113, 133, 0.48)"
-    : chassisPalette.glow;
+  const chassis = CHASSIS_PALETTES[chassisColor];
+  const emo = EMOTION_PALETTES[emotion];
+  const bodyAnim = getBodyAnimationClass(emotion, activeAction, isTalking);
+  const eyeColor =
+    emotion === "critical"
+      ? "#FB7185"
+      : emotion === "happy" && visorStyle === "pixel-heart"
+        ? "#FB7185"
+        : emo.eyeColor;
 
-  const motionClass = getMotionClass(emotion, activeAction, isTalking);
-
-  const shellGradId = `shell-${uid}`;
-  const visorGradId = `visor-${uid}`;
-  const coreGradId = `core-${uid}`;
-  const beamGradId = `beam-${uid}`;
-
-  const isSparkOrHigher = stage === "SparkBot" || stage === "MechaCore";
+  const isSparkOrMecha = stage === "SparkBot" || stage === "MechaCore";
   const isMechaCore = stage === "MechaCore";
-  const headTopY = isSparkOrHigher ? 56 : 62;
+
+  const shellGradId = `${uid}-shell`;
+  const shellSideGradId = `${uid}-shell-side`;
+  const shellCreamId = `${uid}-ceramic-cream`;
+  const visorGradId = `${uid}-visor-glass`;
+  const visorSheenId = `${uid}-visor-sheen`;
+  const coreGlowId = `${uid}-core-glow`;
+  const goldGradId = `${uid}-gold-3d`;
+  const pedestalTopId = `${uid}-pedestal-top`;
+  const pedestalSideId = `${uid}-pedestal-side`;
+  const petShadowId = `${uid}-pet-shadow`;
 
   return (
-    <div
-      className={`relative flex items-center justify-center select-none ${SIZE_CLASSES[size]}`}
-      role="img"
-      aria-label={`${name}, a ${stage} robot pet (${custom.chassis} chassis, ${custom.visor} visor, ${custom.accessory} gear) currently feeling ${EMOTION_LABELS[emotion]}`}
-    >
-      {/* Ambient aura behind robot */}
+    <div className="relative flex flex-col items-center justify-center select-none">
+      {/* Soft warm studio halo behind pet */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-4 rounded-full blur-2xl transition-colors duration-500"
-        style={{ background: ambientGlow }}
+        className="pointer-events-none absolute inset-6 rounded-full blur-2xl transition-all duration-700"
+        style={{ background: chassis.glow }}
       />
 
-      {/* Stationary illuminated cyber-pedestal */}
+      {/* 3D Clay / Marble Studio Pedestal */}
       {showPedestal && (
-        <svg
+        <div
           aria-hidden="true"
-          viewBox="0 0 260 260"
-          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          className="pointer-events-none relative order-2 -mt-7 flex flex-col items-center"
         >
-          <defs>
-            <linearGradient id={beamGradId} x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor={accentColor} stopOpacity="0.26" />
-              <stop offset="60%" stopColor={accentColor} stopOpacity="0.07" />
-              <stop offset="100%" stopColor={accentColor} stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {/* Rising holographic column */}
-          <polygon
-            points="66,236 90,72 170,72 194,236"
-            fill={`url(#${beamGradId})`}
-          />
-          {/* Pedestal outer deck */}
-          <ellipse
-            cx="130"
-            cy="241"
-            rx="84"
-            ry="15"
-            fill="#020617"
-            fillOpacity="0.92"
-            stroke={accentColor}
-            strokeWidth="1.5"
-            strokeOpacity="0.45"
-          />
-          {/* Pedestal dashed telemetry ring */}
-          <ellipse
-            cx="130"
-            cy="238"
-            rx="72"
-            ry="12"
-            fill="none"
-            stroke={accentColor}
-            strokeWidth="1.4"
-            strokeDasharray="6 6"
-            opacity="0.65"
-          />
-          {/* Inner glowing emitter ring */}
-          <ellipse
-            cx="130"
-            cy="236"
-            rx="52"
-            ry="8.5"
-            fill={accentColor}
-            fillOpacity="0.18"
-            stroke={accentColor}
-            strokeWidth="2"
-            strokeOpacity="0.85"
-          />
-          <ellipse
-            cx="130"
-            cy="236"
-            rx="28"
-            ry="4.5"
-            fill="#ffffff"
-            fillOpacity="0.28"
-          />
-        </svg>
+          <svg
+            viewBox="0 0 260 72"
+            className={
+              size === "sm"
+                ? "w-28 h-8"
+                : size === "md"
+                  ? "w-52 h-14"
+                  : "w-60 h-16"
+            }
+          >
+            <defs>
+              <linearGradient
+                id={pedestalTopId}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="55%" stopColor="#F5EFE4" />
+                <stop offset="100%" stopColor="#E4D7C5" />
+              </linearGradient>
+              <linearGradient
+                id={pedestalSideId}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="0%"
+              >
+                <stop offset="0%" stopColor="#DFD2BF" />
+                <stop offset="32%" stopColor="#F8F2E8" />
+                <stop offset="72%" stopColor="#E9DEC9" />
+                <stop offset="100%" stopColor="#CEBFA9" />
+              </linearGradient>
+            </defs>
+            {/* Floor contact shadow */}
+            <ellipse
+              cx="130"
+              cy="54"
+              rx="108"
+              ry="14"
+              fill="rgba(62, 46, 30, 0.14)"
+            />
+            {/* Sculpted plinth cylinder */}
+            <path
+              d="M 32 30 L 32 46 C 32 58 228 58 228 46 L 228 30 Z"
+              fill={`url(#${pedestalSideId})`}
+              stroke="#D8CBB8"
+              strokeWidth="1.2"
+            />
+            {/* Marble top deck */}
+            <ellipse
+              cx="130"
+              cy="30"
+              rx="98"
+              ry="18"
+              fill={`url(#${pedestalTopId})`}
+              stroke="#FFFFFF"
+              strokeWidth="2"
+            />
+            {/* Inner accent groove */}
+            <ellipse
+              cx="130"
+              cy="30"
+              rx="74"
+              ry="12"
+              fill="none"
+              stroke={chassis.mid}
+              strokeOpacity="0.45"
+              strokeWidth="2"
+            />
+            {/* Pet shadow on marble deck */}
+            <ellipse
+              cx="130"
+              cy="31"
+              rx="50"
+              ry="7.5"
+              fill="rgba(62, 46, 30, 0.16)"
+            />
+          </svg>
+        </div>
       )}
 
-      <svg
-        viewBox="0 0 260 260"
-        className={`relative h-full w-full overflow-visible drop-shadow-[0_14px_26px_rgba(2,6,23,0.75)] ${motionClass}`}
+      {/* Active care overlay badges */}
+      {activeAction === "sleep" && (
+        <div className="pointer-events-none absolute -top-2 right-6 z-20 flex gap-1 text-sky-600 font-bold animate-bounce">
+          <span className="text-lg drop-shadow-sm">Z</span>
+          <span className="text-sm -mt-2">z</span>
+          <span className="text-xs -mt-3">z</span>
+        </div>
+      )}
+      {activeAction === "comfort" && (
+        <div className="pointer-events-none absolute top-3 right-5 z-20 text-rose-500 text-xl animate-bounce drop-shadow-sm">
+          ♥
+        </div>
+      )}
+      {activeAction === "charge" && (
+        <div className="pointer-events-none absolute top-2 left-5 z-20 text-amber-500 text-xl animate-pulse drop-shadow-sm">
+          ⚡
+        </div>
+      )}
+      {activeAction === "feed" && (
+        <div className="pointer-events-none absolute top-3 left-5 z-20 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold text-emerald-700 shadow-sm animate-bounce">
+          +Fuel
+        </div>
+      )}
+
+      {/* Main 3D Vinyl-Toy Robot SVG */}
+      <div
+        className={`relative z-10 order-1 ${SIZE_CLASSES[size]} ${bodyAnim}`}
       >
-        <defs>
-          <linearGradient id={shellGradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={chassisPalette.shellTop} />
-            <stop offset="50%" stopColor={chassisPalette.shellMid} />
-            <stop offset="100%" stopColor={chassisPalette.shellBottom} />
-          </linearGradient>
+        <svg
+          viewBox="0 0 240 240"
+          role="img"
+          aria-label={`${name ?? "TomoGPTchi"} (${stage}, feeling ${emo.label})`}
+          className="h-full w-full overflow-visible"
+        >
+          <defs>
+            {/* Primary 3D matte-ceramic chassis gradient */}
+            <radialGradient id={shellGradId} cx="34%" cy="24%" r="76%">
+              <stop offset="0%" stopColor={chassis.highlight} />
+              <stop offset="46%" stopColor={chassis.mid} />
+              <stop offset="86%" stopColor={chassis.shadow} />
+              <stop offset="100%" stopColor={chassis.deepShadow} />
+            </radialGradient>
 
-          <linearGradient id={visorGradId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#070d1d" />
-            <stop offset="100%" stopColor="#020617" />
-          </linearGradient>
+            {/* Secondary sculpted limb / ear gradient */}
+            <linearGradient
+              id={shellSideGradId}
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor={chassis.highlight} />
+              <stop offset="55%" stopColor={chassis.mid} />
+              <stop offset="100%" stopColor={chassis.deepShadow} />
+            </linearGradient>
 
-          <radialGradient id={coreGradId} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="45%" stopColor={accentColor} />
-            <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+            {/* Warm pearlescent porcelain accent shell */}
+            <radialGradient id={shellCreamId} cx="32%" cy="22%" r="78%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="60%" stopColor="#F5EFE5" />
+              <stop offset="100%" stopColor="#DDD0BE" />
+            </radialGradient>
 
-        {/* Ground / hover shadow */}
-        <ellipse
-          cx="130"
-          cy="236"
-          rx={isMechaCore ? 64 : isSparkOrHigher ? 54 : 44}
-          ry="10"
-          fill="rgba(2, 6, 23, 0.72)"
-        />
-        <ellipse
-          cx="130"
-          cy="235"
-          rx={isMechaCore ? 48 : 34}
-          ry="5"
-          fill={accentColor}
-          opacity="0.24"
-        />
+            {/* Glossy beveled glass visor gradient */}
+            <linearGradient id={visorGradId} x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#322C27" />
+              <stop offset="48%" stopColor="#191613" />
+              <stop offset="100%" stopColor="#0C0A09" />
+            </linearGradient>
 
-        {/* MechaCore dorsal energy wings */}
-        {isMechaCore && (
-          <g aria-hidden="true">
-            <path
-              d="M72 132 L26 98 L34 148 L68 158 Z"
-              fill={chassisPalette.shellBottom}
-              stroke={accentColor}
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M66 136 L38 114 L42 142 Z"
-              fill={accentColor}
-              opacity="0.28"
-            />
-            <path
-              d="M188 132 L234 98 L226 148 L192 158 Z"
-              fill={chassisPalette.shellBottom}
-              stroke={accentColor}
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M194 136 L222 114 L218 142 Z"
-              fill={accentColor}
-              opacity="0.28"
-            />
-          </g>
-        )}
+            {/* Glass reflection ribbon */}
+            <linearGradient
+              id={visorSheenId}
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.42" />
+              <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
 
-        {/* SparkBot & MechaCore hover thruster ring */}
-        {isSparkOrHigher && (
-          <g aria-hidden="true">
+            {/* 3D Metallic gold crown/halo gradient */}
+            <linearGradient id={goldGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="50%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#B45309" />
+            </linearGradient>
+
+            {/* Chest core 3D dome glow */}
+            <radialGradient id={coreGlowId} cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="45%" stopColor={eyeColor} />
+              <stop offset="100%" stopColor={chassis.deepShadow} />
+            </radialGradient>
+
+            {/* Warm ambient 3D studio drop shadow */}
+            <filter
+              id={petShadowId}
+              x="-20%"
+              y="-20%"
+              width="140%"
+              height="150%"
+            >
+              <feDropShadow
+                dx="0"
+                dy="8"
+                stdDeviation="6"
+                floodColor="#3E2E1E"
+                floodOpacity="0.22"
+              />
+            </filter>
+          </defs>
+
+          {/* Ground shadow when pedestal is hidden */}
+          {!showPedestal && (
             <ellipse
-              cx="130"
-              cy="214"
-              rx={isMechaCore ? 48 : 40}
-              ry="9"
-              fill="none"
-              stroke={accentColor}
-              strokeWidth="2"
-              strokeDasharray={isMechaCore ? "10 5" : "6 4"}
-              opacity="0.7"
-            />
-            <ellipse
-              cx="130"
-              cy="214"
-              rx="22"
-              ry="5"
-              fill={accentColor}
-              opacity="0.35"
-            />
-          </g>
-        )}
-
-        {/* Hatchling magnetic hover-feet */}
-        {!isSparkOrHigher && (
-          <g aria-hidden="true">
-            <rect
-              x="92"
-              y="196"
-              width="24"
-              height="14"
-              rx="7"
-              fill={chassisPalette.shellMid}
-              stroke={accentColor}
-              strokeWidth="1.5"
-            />
-            <rect
-              x="144"
-              y="196"
-              width="24"
-              height="14"
-              rx="7"
-              fill={chassisPalette.shellMid}
-              stroke={accentColor}
-              strokeWidth="1.5"
-            />
-          </g>
-        )}
-
-        {/* Customizable Head Accessory */}
-        {custom.accessory === "antenna" &&
-          (!isSparkOrHigher ? (
-            <g aria-hidden="true">
-              <line
-                x1="130"
-                y1="62"
-                x2="130"
-                y2="36"
-                stroke="#94a3b8"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              <circle
-                cx="130"
-                cy="30"
-                r="9"
-                fill={accentColor}
-                className="animate-antenna-pulse"
-              />
-              <circle cx="130" cy="30" r="4" fill="#ffffff" opacity="0.85" />
-            </g>
-          ) : (
-            <g aria-hidden="true">
-              <line
-                x1="92"
-                y1="66"
-                x2="76"
-                y2="34"
-                stroke="#94a3b8"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              <line
-                x1="168"
-                y1="66"
-                x2="184"
-                y2="34"
-                stroke="#94a3b8"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              <circle
-                cx="74"
-                cy="30"
-                r="7.5"
-                fill={accentColor}
-                className="animate-antenna-pulse"
-              />
-              <circle
-                cx="186"
-                cy="30"
-                r="7.5"
-                fill={accentColor}
-                className="animate-antenna-pulse"
-              />
-              {isMechaCore && (
-                <>
-                  <polygon
-                    points="130,22 142,46 118,46"
-                    fill={chassisPalette.shellBottom}
-                    stroke={accentColor}
-                    strokeWidth="2.5"
-                  />
-                  <circle
-                    cx="130"
-                    cy="38"
-                    r="4.5"
-                    fill={accentColor}
-                    className="animate-antenna-pulse"
-                  />
-                </>
-              )}
-            </g>
-          ))}
-
-        {custom.accessory === "halo" && (
-          <g aria-hidden="true">
-            <ellipse
-              cx="130"
-              cy={headTopY - 22}
-              rx="42"
+              cx="120"
+              cy="220"
+              rx={isMechaCore ? 66 : 54}
               ry="10"
-              fill="none"
-              stroke={accentColor}
-              strokeWidth="4"
-              className="animate-antenna-pulse"
+              fill="rgba(62, 46, 30, 0.16)"
             />
-            <ellipse
-              cx="130"
-              cy={headTopY - 22}
-              rx="42"
-              ry="10"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="1.5"
-              opacity="0.7"
-            />
-          </g>
-        )}
+          )}
 
-        {custom.accessory === "cat-ears" && (
-          <g aria-hidden="true">
-            <polygon
-              points={`78,${headTopY + 12} 68,${headTopY - 24} 106,${headTopY + 4}`}
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <polygon
-              points={`80,${headTopY + 6} 74,${headTopY - 14} 97,${headTopY + 2}`}
-              fill={accentColor}
-              opacity="0.65"
-            />
-            <polygon
-              points={`182,${headTopY + 12} 192,${headTopY - 24} 154,${headTopY + 4}`}
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <polygon
-              points={`180,${headTopY + 6} 186,${headTopY - 14} 163,${headTopY + 2}`}
-              fill={accentColor}
-              opacity="0.65"
-            />
-          </g>
-        )}
+          {/* MechaCore wing stabilizers */}
+          {isMechaCore && (
+            <g filter={`url(#${petShadowId})`}>
+              <path
+                d="M 46 116 L 14 96 L 20 138 L 48 144 Z"
+                fill={`url(#${shellSideGradId})`}
+                stroke={chassis.rim}
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 194 116 L 226 96 L 220 138 L 192 144 Z"
+                fill={`url(#${shellSideGradId})`}
+                stroke={chassis.rim}
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              {/* Wing porcelain trim */}
+              <path
+                d="M 22 106 L 44 120 L 44 134 L 24 126 Z"
+                fill={`url(#${shellCreamId})`}
+                opacity="0.88"
+              />
+              <path
+                d="M 218 106 L 196 120 L 196 134 L 216 126 Z"
+                fill={`url(#${shellCreamId})`}
+                opacity="0.88"
+              />
+            </g>
+          )}
 
-        {custom.accessory === "crown" && (
-          <g aria-hidden="true">
-            <path
-              d={`M96 ${headTopY + 4} L92 ${headTopY - 22} L112 ${headTopY - 8} L130 ${headTopY - 30} L148 ${headTopY - 8} L168 ${headTopY - 22} L164 ${headTopY + 4} Z`}
-              fill={chassisPalette.shellMid}
-              stroke={accentColor}
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-            <circle
-              cx="130"
-              cy={headTopY - 12}
-              r="5"
-              fill={accentColor}
-              className="animate-antenna-pulse"
-            />
-            <circle cx="94" cy={headTopY - 18} r="3" fill="#fde047" />
-            <circle cx="166" cy={headTopY - 18} r="3" fill="#fde047" />
-          </g>
-        )}
+          {/* Accessory Layer (top of head) */}
+          <g className="animate-antenna-pulse origin-center">
+            {accessory === "antenna" && (
+              <g>
+                <rect
+                  x="116"
+                  y="32"
+                  width="8"
+                  height="26"
+                  rx="4"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="120"
+                  cy="27"
+                  r="10"
+                  fill={`url(#${coreGlowId})`}
+                  stroke="#FFFFFF"
+                  strokeWidth="1.8"
+                />
+                <ellipse
+                  cx="116.5"
+                  cy="23.5"
+                  rx="3.2"
+                  ry="2"
+                  fill="#FFFFFF"
+                  opacity="0.85"
+                />
+              </g>
+            )}
 
-        {/* SparkBot & MechaCore ear pods & floating manipulators */}
-        {isSparkOrHigher && (
-          <g aria-hidden="true">
-            <rect
-              x="54"
-              y="92"
-              width="14"
-              height="34"
-              rx="7"
-              fill={chassisPalette.shellMid}
-              stroke={accentColor}
-              strokeWidth="2"
-            />
-            <rect
-              x="192"
-              y="92"
-              width="14"
-              height="34"
-              rx="7"
-              fill={chassisPalette.shellMid}
-              stroke={accentColor}
-              strokeWidth="2"
-            />
-            <rect
-              x="44"
-              y="148"
-              width="20"
-              height="32"
-              rx="10"
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2"
-            />
-            <rect
-              x="196"
-              y="148"
-              width="20"
-              height="32"
-              rx="10"
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2"
-            />
-          </g>
-        )}
+            {accessory === "halo" && (
+              <g>
+                <ellipse
+                  cx="120"
+                  cy="27"
+                  rx="36"
+                  ry="9.5"
+                  fill="none"
+                  stroke={`url(#${goldGradId})`}
+                  strokeWidth="6"
+                />
+                <ellipse
+                  cx="120"
+                  cy="26"
+                  rx="33"
+                  ry="7.5"
+                  fill="none"
+                  stroke="#FEF9C3"
+                  strokeWidth="1.8"
+                  opacity="0.8"
+                />
+              </g>
+            )}
 
-        {/* Main Chassis */}
-        {!isSparkOrHigher ? (
-          <g>
-            <rect
-              x="70"
-              y="62"
-              width="120"
-              height="136"
-              rx="48"
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2.5"
-            />
-            <path
-              d="M94 74 Q130 64 166 74"
-              fill="none"
-              stroke="rgba(255,255,255,0.22)"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <circle
-              cx="130"
-              cy="172"
-              r="8"
-              fill={chassisPalette.shellBottom}
-              stroke={accentColor}
-              strokeWidth="1.8"
-            />
-            <circle cx="130" cy="172" r="4" fill={accentColor} />
-          </g>
-        ) : (
-          <g>
-            <rect
-              x="76"
-              y="144"
-              width="108"
-              height="62"
-              rx="22"
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2.5"
-            />
-            {isMechaCore && (
-              <>
+            {accessory === "cat-ears" && (
+              <g filter={`url(#${petShadowId})`}>
                 <path
-                  d="M66 148 L88 138 L88 164 L64 162 Z"
-                  fill={chassisPalette.shellMid}
-                  stroke={accentColor}
+                  d="M 68 66 L 56 30 Q 55 24 62 27 L 94 52 Z"
+                  fill={`url(#${shellGradId})`}
+                  stroke={chassis.rim}
                   strokeWidth="2"
+                  strokeLinejoin="round"
                 />
                 <path
-                  d="M194 148 L172 138 L172 164 L196 162 Z"
-                  fill={chassisPalette.shellMid}
-                  stroke={accentColor}
+                  d="M 70 59 L 63 36 L 85 52 Z"
+                  fill="#FDA4AF"
+                  opacity="0.92"
+                />
+                <path
+                  d="M 172 66 L 184 30 Q 185 24 178 27 L 146 52 Z"
+                  fill={`url(#${shellGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 170 59 L 177 36 L 155 52 Z"
+                  fill="#FDA4AF"
+                  opacity="0.92"
+                />
+              </g>
+            )}
+
+            {accessory === "crown" && (
+              <g filter={`url(#${petShadowId})`}>
+                <path
+                  d="M 88 53 L 84 26 L 104 38 L 120 20 L 136 38 L 156 26 L 152 53 Z"
+                  fill={`url(#${goldGradId})`}
+                  stroke="#FEF3C7"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <circle
+                  cx="120"
+                  cy="41"
+                  r="4.2"
+                  fill="#FB7185"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.2"
+                />
+                <circle cx="101" cy="43" r="3" fill="#38BDF8" />
+                <circle cx="139" cy="43" r="3" fill="#38BDF8" />
+              </g>
+            )}
+          </g>
+
+          {/* Main 3D Sculpted Vinyl Robot Body */}
+          <g filter={`url(#${petShadowId})`}>
+            {/* Side Ear Pods (SparkBot & MechaCore) */}
+            {isSparkOrMecha && (
+              <>
+                <rect
+                  x="44"
+                  y="80"
+                  width="16"
+                  height="38"
+                  rx="8"
+                  fill={`url(#${shellCreamId})`}
+                  stroke={chassis.mid}
+                  strokeWidth="2"
+                />
+                <circle cx="52" cy="99" r="4" fill={chassis.mid} />
+                <rect
+                  x="180"
+                  y="80"
+                  width="16"
+                  height="38"
+                  rx="8"
+                  fill={`url(#${shellCreamId})`}
+                  stroke={chassis.mid}
+                  strokeWidth="2"
+                />
+                <circle cx="188" cy="99" r="4" fill={chassis.mid} />
+              </>
+            )}
+
+            {/* Rounded Legs / Hover Boots */}
+            {stage === "Hatchling" ? (
+              <>
+                <rect
+                  x="86"
+                  y="184"
+                  width="26"
+                  height="22"
+                  rx="11"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="2"
+                />
+                <rect
+                  x="128"
+                  y="184"
+                  width="26"
+                  height="22"
+                  rx="11"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="2"
+                />
+              </>
+            ) : (
+              <>
+                <rect
+                  x="80"
+                  y="188"
+                  width="30"
+                  height="22"
+                  rx="11"
+                  fill={`url(#${shellCreamId})`}
+                  stroke={chassis.mid}
+                  strokeWidth="2"
+                />
+                <rect
+                  x="130"
+                  y="188"
+                  width="30"
+                  height="22"
+                  rx="11"
+                  fill={`url(#${shellCreamId})`}
+                  stroke={chassis.mid}
+                  strokeWidth="2"
+                />
+                {/* Hover jet glow under MechaCore */}
+                {isMechaCore && (
+                  <>
+                    <ellipse
+                      cx="95"
+                      cy="213"
+                      rx="10"
+                      ry="3.5"
+                      fill={eyeColor}
+                      opacity="0.7"
+                    />
+                    <ellipse
+                      cx="145"
+                      cy="213"
+                      rx="10"
+                      ry="3.5"
+                      fill={eyeColor}
+                      opacity="0.7"
+                    />
+                  </>
+                )}
+              </>
+            )}
+
+            {/* Sculpted Arms */}
+            {stage === "Hatchling" ? (
+              <>
+                <ellipse
+                  cx="56"
+                  cy="148"
+                  rx="11"
+                  ry="16"
+                  transform="rotate(14 56 148)"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="2"
+                />
+                <ellipse
+                  cx="184"
+                  cy="148"
+                  rx="11"
+                  ry="16"
+                  transform="rotate(-14 184 148)"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="2"
+                />
+              </>
+            ) : (
+              <>
+                <rect
+                  x="38"
+                  y="132"
+                  width="22"
+                  height="44"
+                  rx="11"
+                  transform="rotate(10 49 154)"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
+                  strokeWidth="2"
+                />
+                <rect
+                  x="180"
+                  y="132"
+                  width="22"
+                  height="44"
+                  rx="11"
+                  transform="rotate(-10 191 154)"
+                  fill={`url(#${shellSideGradId})`}
+                  stroke={chassis.rim}
                   strokeWidth="2"
                 />
               </>
             )}
-            <circle
-              cx="130"
-              cy="175"
-              r={isMechaCore ? 17 : 13}
-              fill="#020617"
-              stroke={accentColor}
-              strokeWidth="2.5"
-            />
-            <circle
-              cx="130"
-              cy="175"
-              r={isMechaCore ? 11 : 7.5}
-              fill={`url(#${coreGradId})`}
-            />
-            {isMechaCore && (
-              <circle
-                cx="130"
-                cy="175"
-                r="21"
-                fill="none"
-                stroke={accentColor}
-                strokeWidth="1.2"
-                strokeDasharray="4 4"
-                opacity="0.7"
+
+            {/* Torso / Lower Pod */}
+            {stage === "Hatchling" ? (
+              <rect
+                x="66"
+                y="128"
+                width="108"
+                height="66"
+                rx="33"
+                fill={`url(#${shellCreamId})`}
+                stroke={chassis.mid}
+                strokeWidth="2.5"
+              />
+            ) : (
+              <rect
+                x="62"
+                y="126"
+                width="116"
+                height="68"
+                rx="28"
+                fill={`url(#${shellGradId})`}
+                stroke={chassis.rim}
+                strokeWidth="2.5"
               />
             )}
-            <rect
-              x="66"
-              y="56"
-              width="128"
-              height="92"
-              rx="32"
-              fill={`url(#${shellGradId})`}
-              stroke={accentColor}
-              strokeWidth="2.5"
-            />
-          </g>
-        )}
 
-        {/* Visor Display Screen */}
-        <rect
-          x={isSparkOrHigher ? 80 : 84}
-          y={isSparkOrHigher ? 72 : 80}
-          width={isSparkOrHigher ? 100 : 92}
-          height={isSparkOrHigher ? 60 : 66}
-          rx="20"
-          fill={`url(#${visorGradId})`}
-          stroke={accentColor}
-          strokeWidth="2"
-        />
-
-        <path
-          d={isSparkOrHigher ? "M92 80 H168" : "M96 88 H164"}
-          stroke="rgba(255,255,255,0.12)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-
-        {/* Customizable Visor Eye Styles + Emotion Reactions */}
-        {isSleeping ? (
-          <g
-            stroke={visorTextColor}
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            fill="none"
-          >
-            <path d="M98 106 Q108 114 118 106" />
-            <path d="M142 106 Q152 114 162 106" />
-            <line x1="124" y1="120" x2="136" y2="120" strokeWidth="2.5" />
-          </g>
-        ) : isCritical ? (
-          <g stroke={visorTextColor} strokeWidth="4" strokeLinecap="round">
-            <line x1="100" y1="98" x2="116" y2="112" />
-            <line x1="116" y1="98" x2="100" y2="112" />
-            <line x1="144" y1="98" x2="160" y2="112" />
-            <line x1="160" y1="98" x2="144" y2="112" />
-          </g>
-        ) : custom.visor === "cyber-visor" ? (
-          <g>
-            <rect
-              x="92"
-              y="95"
-              width="76"
-              height="16"
-              rx="8"
-              fill={accentColor}
-              opacity="0.22"
-              stroke={visorTextColor}
+            {/* Chest Porcelain Belly Plate + 3D Power Core */}
+            {isSparkOrMecha && (
+              <rect
+                x="78"
+                y="138"
+                width="84"
+                height="44"
+                rx="18"
+                fill={`url(#${shellCreamId})`}
+                stroke="#FFFFFF"
+                strokeWidth="1.5"
+              />
+            )}
+            <circle
+              cx="120"
+              cy={stage === "Hatchling" ? 160 : 160}
+              r={isMechaCore ? 14 : 11}
+              fill={`url(#${coreGlowId})`}
+              stroke="#FFFFFF"
               strokeWidth="2"
             />
-            <rect
-              x={emotion === "tired" ? 100 : 102}
-              y={emotion === "tired" ? 101 : 99}
-              width="16"
-              height={emotion === "tired" ? 4 : 8}
-              rx="3"
-              fill={visorTextColor}
-            />
-            <rect
-              x={emotion === "tired" ? 144 : 142}
-              y={emotion === "tired" ? 101 : 99}
-              width="16"
-              height={emotion === "tired" ? 4 : 8}
-              rx="3"
-              fill={visorTextColor}
-            />
-          </g>
-        ) : custom.visor === "pixel-heart" ? (
-          <g fill={emotion === "sad" ? "#93c5fd" : "#f472b6"}>
-            <path d="M108 113 L100 105 A5 5 0 0 1 108 98 A5 5 0 0 1 116 105 Z" />
-            <path d="M152 113 L144 105 A5 5 0 0 1 152 98 A5 5 0 0 1 160 105 Z" />
-          </g>
-        ) : custom.visor === "scanner" ? (
-          <g stroke={visorTextColor} fill="none">
-            <circle cx="108" cy="104" r="9" strokeWidth="2" />
-            <circle cx="108" cy="104" r="3" fill={accentColor} />
-            <line x1="96" y1="104" x2="120" y2="104" strokeWidth="1.2" opacity="0.6" />
-            <circle cx="152" cy="104" r="9" strokeWidth="2" />
-            <circle cx="152" cy="104" r="3" fill={accentColor} />
-            <line x1="140" y1="104" x2="164" y2="104" strokeWidth="1.2" opacity="0.6" />
-          </g>
-        ) : emotion === "happy" ? (
-          <g>
-            <path
-              d="M98 106 Q108 94 118 106"
-              fill="none"
-              stroke={visorTextColor}
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M142 106 Q152 94 162 106"
-              fill="none"
-              stroke={visorTextColor}
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            <circle cx="96" cy="116" r="4" fill="#f472b6" opacity="0.55" />
-            <circle cx="164" cy="116" r="4" fill="#f472b6" opacity="0.55" />
-          </g>
-        ) : emotion === "hungry" ? (
-          <g>
-            <circle cx="108" cy="104" r="7.5" fill={visorTextColor} />
-            <circle cx="152" cy="104" r="7.5" fill={visorTextColor} />
-            <circle cx="110" cy="101" r="2.5" fill="#020617" />
-            <circle cx="154" cy="101" r="2.5" fill="#020617" />
-          </g>
-        ) : emotion === "tired" ? (
-          <g>
-            <rect
-              x="98"
-              y="102"
-              width="20"
-              height="6"
-              rx="3"
-              fill={visorTextColor}
-            />
-            <rect
-              x="142"
-              y="102"
-              width="20"
-              height="6"
-              rx="3"
-              fill={visorTextColor}
-            />
-          </g>
-        ) : (
-          <g
-            stroke={visorTextColor}
-            strokeWidth="4"
-            strokeLinecap="round"
-            fill="none"
-          >
-            <path d="M98 108 L116 100" />
-            <path d="M162 108 L144 100" />
-            <circle
-              cx="108"
-              cy="112"
-              r="3"
-              fill={visorTextColor}
-              stroke="none"
-            />
-            <circle
-              cx="152"
-              cy="112"
-              r="3"
-              fill={visorTextColor}
-              stroke="none"
-            />
-          </g>
-        )}
-
-        {/* Mouth / Voice Equalizer */}
-        {!isSleeping &&
-          (isTalking ? (
-            <g fill={accentColor}>
-              <rect
-                x="114"
-                y="118"
-                width="4"
-                height="10"
-                rx="2"
-                className="animate-eq-bar"
-              />
-              <rect
-                x="121"
-                y="115"
-                width="4"
-                height="15"
-                rx="2"
-                className="animate-eq-bar"
-                style={{ animationDelay: "0.1s" }}
-              />
-              <rect
-                x="128"
-                y="113"
-                width="4"
-                height="18"
-                rx="2"
-                className="animate-eq-bar"
-                style={{ animationDelay: "0.2s" }}
-              />
-              <rect
-                x="135"
-                y="115"
-                width="4"
-                height="15"
-                rx="2"
-                className="animate-eq-bar"
-                style={{ animationDelay: "0.3s" }}
-              />
-              <rect
-                x="142"
-                y="118"
-                width="4"
-                height="10"
-                rx="2"
-                className="animate-eq-bar"
-                style={{ animationDelay: "0.15s" }}
-              />
-            </g>
-          ) : emotion === "happy" ? (
-            <path
-              d="M118 118 Q130 128 142 118"
-              fill="none"
-              stroke={visorTextColor}
-              strokeWidth="3.5"
-              strokeLinecap="round"
-            />
-          ) : emotion === "hungry" ? (
             <ellipse
-              cx="130"
-              cy="122"
-              rx="7"
-              ry="5"
-              fill="none"
-              stroke={visorTextColor}
-              strokeWidth="3"
+              cx="116"
+              cy="155"
+              rx="4"
+              ry="2.5"
+              fill="#FFFFFF"
+              opacity="0.8"
             />
-          ) : emotion === "tired" ? (
-            <line
-              x1="122"
-              y1="121"
-              x2="138"
-              y2="121"
-              stroke={visorTextColor}
-              strokeWidth="3"
-              strokeLinecap="round"
+
+            {/* Main Sculpted Head Capsule */}
+            <rect
+              x="54"
+              y="48"
+              width="132"
+              height="92"
+              rx={stage === "Hatchling" ? 44 : 36}
+              fill={`url(#${shellGradId})`}
+              stroke={chassis.rim}
+              strokeWidth="2.5"
             />
-          ) : (
+
+            {/* Upper-Left Specular Ceramic Rim Highlight */}
             <path
-              d="M118 125 Q130 116 142 125"
+              d="M 72 64 C 84 54, 114 52, 134 56"
               fill="none"
-              stroke={visorTextColor}
-              strokeWidth="3.5"
+              stroke="#FFFFFF"
+              strokeWidth="4.5"
               strokeLinecap="round"
+              opacity="0.72"
             />
-          ))}
+            <circle cx="145" cy="58" r="2.6" fill="#FFFFFF" opacity="0.72" />
 
-        {/* Active Care Overlays */}
-        {activeAction === "sleep" && (
-          <g fill="#c4b5fd" fontFamily="monospace" fontWeight="bold">
-            <text x="190" y="64" fontSize="16" opacity="0.9">
-              Z
-            </text>
-            <text x="204" y="48" fontSize="13" opacity="0.7">
-              z
-            </text>
-            <text x="214" y="34" fontSize="10" opacity="0.5">
-              z
-            </text>
+            {/* Beveled Glossy Glass Visor */}
+            <rect
+              x="68"
+              y="64"
+              width="104"
+              height="60"
+              rx="22"
+              fill={`url(#${visorGradId})`}
+              stroke="#FBF8F3"
+              strokeOpacity="0.45"
+              strokeWidth="2"
+            />
           </g>
-        )}
 
-        {activeAction === "charge" && (
-          <polygon
-            points="214,62 200,86 211,86 204,108 224,80 212,80"
-            fill="#fde047"
-            stroke="#fef08a"
-            strokeWidth="1.5"
-          />
-        )}
+          {/* Visor Facial Expressions */}
+          <g>
+            {/* Visor Eyes */}
+            {visorStyle === "cyber-visor" ? (
+              <g>
+                <rect
+                  x="80"
+                  y="83"
+                  width="80"
+                  height="16"
+                  rx="8"
+                  fill={eyeColor}
+                  opacity="0.24"
+                />
+                <rect
+                  x="84"
+                  y="87"
+                  width="72"
+                  height="8"
+                  rx="4"
+                  fill={eyeColor}
+                />
+                <circle cx="96" cy="91" r="2.2" fill="#FFFFFF" opacity="0.9" />
+                <circle cx="144" cy="91" r="2.2" fill="#FFFFFF" opacity="0.9" />
+              </g>
+            ) : visorStyle === "pixel-heart" ? (
+              <g fill={eyeColor}>
+                {/* Left Heart Eye */}
+                <path d="M 96 99 C 96 99 84 91 84 84 C 84 80 88 77 92 79 C 94 80 96 83 96 83 C 96 83 98 80 100 79 C 104 77 108 80 108 84 C 108 91 96 99 96 99 Z" />
+                {/* Right Heart Eye */}
+                <path d="M 144 99 C 144 99 132 91 132 84 C 132 80 136 77 140 79 C 142 80 144 83 144 83 C 144 83 146 80 148 79 C 152 77 156 80 156 84 C 156 91 144 99 144 99 Z" />
+              </g>
+            ) : visorStyle === "scanner" ? (
+              <g>
+                <line
+                  x1="82"
+                  y1="89"
+                  x2="158"
+                  y2="89"
+                  stroke={eyeColor}
+                  strokeWidth="3"
+                  strokeOpacity="0.45"
+                  strokeLinecap="round"
+                />
+                <circle cx="98" cy="89" r="9" fill={eyeColor} />
+                <circle cx="98" cy="89" r="3.5" fill="#191613" />
+                <circle cx="142" cy="89" r="9" fill={eyeColor} />
+                <circle cx="142" cy="89" r="3.5" fill="#191613" />
+                <circle cx="95" cy="86" r="2.2" fill="#FFFFFF" />
+                <circle cx="139" cy="86" r="2.2" fill="#FFFFFF" />
+              </g>
+            ) : emotion === "happy" ? (
+              <g>
+                <circle cx="96" cy="88" r="9.5" fill={eyeColor} />
+                <circle cx="144" cy="88" r="9.5" fill={eyeColor} />
+                <circle cx="93" cy="84" r="3.2" fill="#FFFFFF" />
+                <circle cx="141" cy="84" r="3.2" fill="#FFFFFF" />
+              </g>
+            ) : emotion === "tired" ? (
+              <g stroke={eyeColor} strokeWidth="4" strokeLinecap="round">
+                <path d="M 86 90 Q 96 96 106 90" fill="none" />
+                <path d="M 134 90 Q 144 96 154 90" fill="none" />
+              </g>
+            ) : emotion === "hungry" ? (
+              <g>
+                <ellipse cx="96" cy="89" rx="9" ry="6.5" fill={eyeColor} />
+                <ellipse cx="144" cy="89" rx="9" ry="6.5" fill={eyeColor} />
+                <circle cx="93" cy="87" r="2.5" fill="#FFFFFF" />
+                <circle cx="141" cy="87" r="2.5" fill="#FFFFFF" />
+              </g>
+            ) : (
+              <g stroke={eyeColor} strokeWidth="4" strokeLinecap="round">
+                <line x1="87" y1="84" x2="104" y2="92" />
+                <line x1="153" y1="84" x2="136" y2="92" />
+                <circle cx="96" cy="92" r="4.5" fill={eyeColor} stroke="none" />
+                <circle
+                  cx="144"
+                  cy="92"
+                  r="4.5"
+                  fill={eyeColor}
+                  stroke="none"
+                />
+              </g>
+            )}
 
-        {activeAction === "comfort" && (
-          <g fill="#f472b6">
-            <path d="M52 72 C52 67 45 64 42 69 C39 64 32 67 32 72 C32 78 42 84 42 84 C42 84 52 78 52 72 Z" />
+            {/* Rosy studio cheeks on happy/comfort */}
+            {(emotion === "happy" || activeAction === "comfort") && (
+              <>
+                <ellipse
+                  cx="82"
+                  cy="102"
+                  rx="6"
+                  ry="3.2"
+                  fill="#FDA4AF"
+                  opacity="0.55"
+                />
+                <ellipse
+                  cx="158"
+                  cy="102"
+                  rx="6"
+                  ry="3.2"
+                  fill="#FDA4AF"
+                  opacity="0.55"
+                />
+              </>
+            )}
+
+            {/* Visor Mouth / Equalizer */}
+            {isTalking ? (
+              <g fill={eyeColor}>
+                <rect
+                  x="105"
+                  y="104"
+                  width="4"
+                  height="10"
+                  rx="2"
+                  className="animate-eq-bar"
+                  style={{ animationDelay: "0s" }}
+                />
+                <rect
+                  x="113"
+                  y="101"
+                  width="4"
+                  height="14"
+                  rx="2"
+                  className="animate-eq-bar"
+                  style={{ animationDelay: "0.12s" }}
+                />
+                <rect
+                  x="121"
+                  y="102"
+                  width="4"
+                  height="12"
+                  rx="2"
+                  className="animate-eq-bar"
+                  style={{ animationDelay: "0.24s" }}
+                />
+                <rect
+                  x="129"
+                  y="105"
+                  width="4"
+                  height="9"
+                  rx="2"
+                  className="animate-eq-bar"
+                  style={{ animationDelay: "0.08s" }}
+                />
+              </g>
+            ) : emotion === "happy" ? (
+              <path
+                d="M 107 107 Q 120 118 133 107"
+                fill="none"
+                stroke={eyeColor}
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            ) : emotion === "hungry" ? (
+              <ellipse
+                cx="120"
+                cy="110"
+                rx="7"
+                ry="5"
+                fill="none"
+                stroke={eyeColor}
+                strokeWidth="3"
+              />
+            ) : emotion === "tired" ? (
+              <line
+                x1="112"
+                y1="110"
+                x2="128"
+                y2="110"
+                stroke={eyeColor}
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            ) : (
+              <path
+                d="M 108 113 Q 120 104 132 113"
+                fill="none"
+                stroke={eyeColor}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+              />
+            )}
+
+            {/* Diagonal Glass Visor Reflection Ribbon */}
             <path
-              d="M222 86 C222 82 216 80 214 84 C212 80 206 82 206 86 C206 91 214 96 214 96 C214 96 222 91 222 86 Z"
-              opacity="0.85"
+              d="M 74 74 C 82 67, 94 66, 114 66 L 88 116 C 77 116, 70 110, 70 100 Z"
+              fill={`url(#${visorSheenId})`}
+              pointerEvents="none"
             />
           </g>
-        )}
+        </svg>
+      </div>
 
-        {activeAction === "feed" && (
-          <g fill="#34d399">
-            <circle cx="46" cy="86" r="5" opacity="0.9" />
-            <circle cx="212" cy="76" r="6" opacity="0.85" />
-            <circle cx="204" cy="100" r="3.5" opacity="0.7" />
-          </g>
-        )}
-
-        {activeAction === "play" && (
-          <g fill="#38bdf8">
-            <polygon points="44,62 47,69 54,70 49,75 50,82 44,78 38,82 39,75 34,70 41,69" />
-            <polygon points="214,68 216,74 222,75 218,79 219,85 214,82 209,85 210,79 206,75 212,74" />
-          </g>
-        )}
-
-        {activeAction === "explore" && (
-          <g fill="none" stroke="#22d3ee" strokeWidth="2.5" strokeLinecap="round">
-            <path d="M198 62 A18 18 0 0 1 216 80" opacity="0.9" />
-            <path d="M204 52 A28 28 0 0 1 226 74" opacity="0.55" />
-          </g>
-        )}
-      </svg>
+      {/* Crisp Warm-Studio Status Badge */}
+      {size !== "sm" && (
+        <div
+          className={`order-3 mt-2 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-semibold shadow-[0_6px_16px_-6px_rgba(62,46,30,0.18)] ${emo.badgeBg}`}
+        >
+          <span className={`h-2 w-2 rounded-full ${emo.dotColor}`} />
+          <span>{stage}</span>
+          <span className="text-[#B8AD9E]">•</span>
+          <span>{emo.label}</span>
+        </div>
+      )}
     </div>
   );
 }
+
+export default RobotPet;

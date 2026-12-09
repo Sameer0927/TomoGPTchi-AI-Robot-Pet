@@ -2,17 +2,15 @@
 
 import { useState, type FormEvent } from "react";
 import {
-  AlertCircle,
-  CheckCircle2,
-  Eye,
+  Check,
   Loader2,
   Lock,
+  Palette,
   RotateCcw,
-  ShoppingBag,
   Sparkles,
   Zap,
 } from "lucide-react";
-import { RobotPet } from "@/components/RobotPet";
+import RobotPet from "@/components/RobotPet";
 import type {
   ChassisColor,
   EvolutionStage,
@@ -22,8 +20,8 @@ import type {
   VisorStyle,
 } from "@/lib/petLogic";
 
-export type ShopCategory = "all" | "chassis" | "visor" | "accessory";
-export type ItemRarity = "STARTER" | "RARE" | "CYBER-EPIC";
+type ShopCategory = "all" | "chassis" | "visor" | "accessory";
+type ItemRarity = "STARTER" | "RARE" | "CYBER-EPIC";
 
 interface BaseShopItem {
   id: string;
@@ -38,14 +36,14 @@ type ShopItem =
   | (BaseShopItem & { category: "visor"; value: VisorStyle })
   | (BaseShopItem & { category: "accessory"; value: PetAccessory });
 
-const SHOP_ITEMS: readonly ShopItem[] = [
-  // Chassis finishes
+const SHOP_ITEMS: ReadonlyArray<ShopItem> = [
+  // Chassis Shells
   {
     id: "chassis-cyan",
     category: "chassis",
     value: "cyan",
-    name: "Cyber Cyan",
-    description: "Standard orbital alloy with electric cyan trim.",
+    name: "Glacier Cyan",
+    description: "Glossy aqua-ceramic studio coat",
     rarity: "STARTER",
     unlockXp: 0,
   },
@@ -53,8 +51,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "chassis-amber",
     category: "chassis",
     value: "amber",
-    name: "Solar Amber",
-    description: "Warm anodized bronze-gold thermal plating.",
+    name: "Honey Amber",
+    description: "Sunlit tangerine vinyl finish",
     rarity: "STARTER",
     unlockXp: 0,
   },
@@ -62,8 +60,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "chassis-emerald",
     category: "chassis",
     value: "emerald",
-    name: "Bio Emerald",
-    description: "Emerald nano-weave tuned for eco-scanners.",
+    name: "Mint Emerald",
+    description: "Fresh botanical ceramic glaze",
     rarity: "RARE",
     unlockXp: 25,
   },
@@ -71,8 +69,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "chassis-violet",
     category: "chassis",
     value: "violet",
-    name: "Nebula Violet",
-    description: "Deep-space ultraviolet titanium coating.",
+    name: "Lavender Mist",
+    description: "Soft orchid-violet studio shell",
     rarity: "RARE",
     unlockXp: 25,
   },
@@ -80,19 +78,19 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "chassis-rose",
     category: "chassis",
     value: "rose",
-    name: "Plasma Rose",
-    description: "Overclocked crimson-rose photon armor.",
+    name: "Coral Blossom",
+    description: "Collector rose-porcelain edition",
     rarity: "CYBER-EPIC",
     unlockXp: 50,
   },
 
-  // Visor optics
+  // Visor Optics
   {
     id: "visor-standard",
     category: "visor",
     value: "standard",
-    name: "Standard Optics",
-    description: "Expressive OLED arcs built for daily bonding.",
+    name: "Classic Pupils",
+    description: "Warm friendly glass-dome optics",
     rarity: "STARTER",
     unlockXp: 0,
   },
@@ -100,8 +98,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "visor-scanner",
     category: "visor",
     value: "scanner",
-    name: "Lidar Scanner",
-    description: "Precision target reticles with dual optical ticks.",
+    name: "Studio Scanner",
+    description: "Precision optical telemetry lens",
     rarity: "STARTER",
     unlockXp: 0,
   },
@@ -109,8 +107,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "visor-cyber",
     category: "visor",
     value: "cyber-visor",
-    name: "Cyber Visor",
-    description: "Sleek horizon neon bar with twin focal nodes.",
+    name: "Holo-Band",
+    description: "Sleek panoramic lightbar visor",
     rarity: "RARE",
     unlockXp: 25,
   },
@@ -118,19 +116,19 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "visor-heart",
     category: "visor",
     value: "pixel-heart",
-    name: "Pixel Heart",
-    description: "Affection-synced glowing heart matrix.",
+    name: "Heart Spark",
+    description: "Affection-reactive twin hearts",
     rarity: "CYBER-EPIC",
     unlockXp: 50,
   },
 
-  // Headgear
+  // Headgear Accessories
   {
     id: "acc-antenna",
     category: "accessory",
     value: "antenna",
-    name: "Pulse Antenna",
-    description: "Classic harmonic telemetry beacon.",
+    name: "Beacon Node",
+    description: "Classic porcelain signal antenna",
     rarity: "STARTER",
     unlockXp: 0,
   },
@@ -138,8 +136,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "acc-cat-ears",
     category: "accessory",
     value: "cat-ears",
-    name: "Cyber Cat-Ears",
-    description: "Articulated acoustic receivers with neon cores.",
+    name: "Kitsune Ears",
+    description: "Sculpted twin acoustic ears",
     rarity: "RARE",
     unlockXp: 25,
   },
@@ -147,8 +145,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "acc-halo",
     category: "accessory",
     value: "halo",
-    name: "Energy Halo",
-    description: "Levitating magnetic plasma ring.",
+    name: "Sunbeam Halo",
+    description: "Floating brushed-gold halo ring",
     rarity: "RARE",
     unlockXp: 25,
   },
@@ -156,8 +154,8 @@ const SHOP_ITEMS: readonly ShopItem[] = [
     id: "acc-crown",
     category: "accessory",
     value: "crown",
-    name: "Cyber Crown",
-    description: "Tri-spire sovereign crest with core crystal.",
+    name: "Royal Tiara",
+    description: "Collector gilded studio crown",
     rarity: "CYBER-EPIC",
     unlockXp: 50,
   },
@@ -171,193 +169,184 @@ const CATEGORY_TABS: ReadonlyArray<{ id: ShopCategory; label: string }> = [
 ];
 
 const RARITY_STYLES: Record<ItemRarity, string> = {
-  STARTER: "border-slate-600/60 bg-slate-800/80 text-slate-300",
-  RARE: "border-cyan-400/40 bg-cyan-500/15 text-cyan-200",
-  "CYBER-EPIC": "border-fuchsia-400/45 bg-fuchsia-500/15 text-fuchsia-200",
+  STARTER: "border-stone-200 bg-stone-100 text-stone-700",
+  RARE: "border-sky-200 bg-sky-50 text-sky-800",
+  "CYBER-EPIC": "border-violet-200 bg-violet-50 text-violet-800",
 };
 
-const CHASSIS_HEX: Record<
+const CHASSIS_SWATCH: Record<
   ChassisColor,
-  { shell: string; accent: string; soft: string }
+  { hi: string; mid: string; lo: string }
 > = {
-  cyan: { shell: "#1e293b", accent: "#22d3ee", soft: "#67e8f9" },
-  emerald: { shell: "#132a25", accent: "#34d399", soft: "#6ee7b7" },
-  amber: { shell: "#292017", accent: "#fbbf24", soft: "#fde68a" },
-  violet: { shell: "#211a36", accent: "#a78bfa", soft: "#ddd6fe" },
-  rose: { shell: "#2b1621", accent: "#fb7185", soft: "#fecdd3" },
+  cyan: { hi: "#DDF9FC", mid: "#4FD1E8", lo: "#0E84A1" },
+  emerald: { hi: "#DCFAEC", mid: "#4CD49A", lo: "#0D8359" },
+  amber: { hi: "#FEF3D1", mid: "#F5B83D", lo: "#B86B0A" },
+  violet: { hi: "#EFE6FE", mid: "#AA80F9", lo: "#6533C7" },
+  rose: { hi: "#FFE2E9", mid: "#F77898", lo: "#B92850" },
 };
 
 function ShopItemThumbnail({ item }: { item: ShopItem }) {
   if (item.category === "chassis") {
-    const palette = CHASSIS_HEX[item.value];
+    const sw = CHASSIS_SWATCH[item.value];
+    const gradId = `thumb-${item.id}`;
     return (
-      <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="h-11 w-11">
+        <defs>
+          <radialGradient id={gradId} cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stopColor={sw.hi} />
+            <stop offset="55%" stopColor={sw.mid} />
+            <stop offset="100%" stopColor={sw.lo} />
+          </radialGradient>
+        </defs>
+        <ellipse cx="24" cy="41" rx="14" ry="3.2" fill="rgba(62,46,30,0.14)" />
         <rect
-          x="6"
-          y="6"
-          width="36"
-          height="36"
-          rx="11"
-          fill={palette.shell}
-          stroke={palette.accent}
-          strokeWidth="2.2"
+          x="8"
+          y="9"
+          width="32"
+          height="29"
+          rx="12"
+          fill={`url(#${gradId})`}
+          stroke="#FFFFFF"
+          strokeWidth="1.6"
         />
-        <circle cx="24" cy="24" r="9" fill="#020617" stroke={palette.accent} strokeWidth="2" />
-        <circle cx="24" cy="24" r="4.5" fill={palette.soft} />
+        <path
+          d="M 15 15 C 18 12, 24 12, 28 13"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          opacity="0.8"
+        />
+        <rect x="14" y="18" width="20" height="11" rx="5" fill="#1F1B17" />
+        <circle cx="19" cy="23.5" r="2" fill="#38F2D6" />
+        <circle cx="29" cy="23.5" r="2" fill="#38F2D6" />
       </svg>
     );
   }
 
   if (item.category === "visor") {
     return (
-      <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className="h-11 w-11">
         <rect
-          x="4"
-          y="11"
-          width="40"
-          height="26"
-          rx="9"
-          fill="#020617"
-          stroke="#22d3ee"
-          strokeWidth="2"
+          x="5"
+          y="13"
+          width="38"
+          height="22"
+          rx="10"
+          fill="#26211D"
+          stroke="#D8CBB8"
+          strokeWidth="1.8"
         />
         {item.value === "standard" && (
-          <g fill="none" stroke="#67e8f9" strokeWidth="2.6" strokeLinecap="round">
-            <path d="M12 25 Q16 19 20 25" />
-            <path d="M28 25 Q32 19 36 25" />
-          </g>
+          <>
+            <circle cx="17" cy="24" r="4" fill="#38F2D6" />
+            <circle cx="31" cy="24" r="4" fill="#38F2D6" />
+            <circle cx="15.8" cy="22.8" r="1.3" fill="#FFFFFF" />
+            <circle cx="29.8" cy="22.8" r="1.3" fill="#FFFFFF" />
+          </>
         )}
         {item.value === "cyber-visor" && (
-          <g>
-            <rect
-              x="9"
-              y="19"
-              width="30"
-              height="10"
-              rx="5"
-              fill="#22d3ee"
-              fillOpacity="0.22"
-              stroke="#67e8f9"
-              strokeWidth="1.8"
-            />
-            <rect x="13" y="22" width="7" height="4" rx="2" fill="#67e8f9" />
-            <rect x="28" y="22" width="7" height="4" rx="2" fill="#67e8f9" />
-          </g>
+          <rect x="11" y="21" width="26" height="6" rx="3" fill="#38BDF8" />
         )}
         {item.value === "pixel-heart" && (
-          <g fill="#f472b6">
-            <path d="M16 29 L11.5 24.5 A3 3 0 0 1 16 20 A3 3 0 0 1 20.5 24.5 Z" />
-            <path d="M32 29 L27.5 24.5 A3 3 0 0 1 32 20 A3 3 0 0 1 36.5 24.5 Z" />
+          <g fill="#FB7185">
+            <path d="M 17 29 C 17 29 12 25.5 12 22.5 C 12 20.5 13.8 19.3 15.3 20.3 C 16.2 20.9 17 22 17 22 C 17 22 17.8 20.9 18.7 20.3 C 20.2 19.3 22 20.5 22 22.5 C 22 25.5 17 29 17 29 Z" />
+            <path d="M 31 29 C 31 29 26 25.5 26 22.5 C 26 20.5 27.8 19.3 29.3 20.3 C 30.2 20.9 31 22 31 22 C 31 22 31.8 20.9 32.7 20.3 C 34.2 19.3 36 20.5 36 22.5 C 36 25.5 31 29 31 29 Z" />
           </g>
         )}
         {item.value === "scanner" && (
-          <g stroke="#67e8f9" fill="none">
-            <circle cx="16" cy="24" r="5" strokeWidth="1.8" />
-            <circle cx="16" cy="24" r="1.8" fill="#22d3ee" />
-            <circle cx="32" cy="24" r="5" strokeWidth="1.8" />
-            <circle cx="32" cy="24" r="1.8" fill="#22d3ee" />
-          </g>
+          <>
+            <line
+              x1="10"
+              y1="24"
+              x2="38"
+              y2="24"
+              stroke="#34D399"
+              strokeWidth="2"
+              strokeOpacity="0.45"
+            />
+            <circle cx="18" cy="24" r="3.8" fill="#34D399" />
+            <circle cx="30" cy="24" r="3.8" fill="#34D399" />
+            <circle cx="18" cy="24" r="1.4" fill="#1F1B17" />
+            <circle cx="30" cy="24" r="1.4" fill="#1F1B17" />
+          </>
         )}
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0" aria-hidden="true">
-      <rect
-        x="4"
-        y="4"
-        width="40"
-        height="40"
-        rx="10"
-        fill="#0b1224"
-        stroke="#334155"
-        strokeWidth="1.5"
-      />
+    <svg viewBox="0 0 48 48" className="h-11 w-11">
       {item.value === "antenna" && (
-        <g>
-          <line
-            x1="24"
-            y1="35"
-            x2="24"
-            y2="18"
-            stroke="#94a3b8"
-            strokeWidth="3"
-            strokeLinecap="round"
+        <>
+          <rect x="22" y="18" width="4" height="17" rx="2" fill="#4FD1E8" />
+          <circle
+            cx="24"
+            cy="15"
+            r="6"
+            fill="#38F2D6"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
           />
-          <circle cx="24" cy="14" r="5.5" fill="#22d3ee" />
-          <circle cx="24" cy="14" r="2.2" fill="#ffffff" />
-        </g>
-      )}
-      {item.value === "halo" && (
-        <ellipse
-          cx="24"
-          cy="24"
-          rx="14"
-          ry="5.5"
-          fill="none"
-          stroke="#22d3ee"
-          strokeWidth="3.2"
-        />
+          <circle cx="22" cy="13" r="1.8" fill="#FFFFFF" opacity="0.85" />
+        </>
       )}
       {item.value === "cat-ears" && (
-        <g>
-          <polygon
-            points="10,33 14,14 22,30"
-            fill="#1e293b"
-            stroke="#22d3ee"
-            strokeWidth="2"
+        <>
+          <path
+            d="M 10 34 L 8 15 L 21 26 Z"
+            fill="#AA80F9"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
             strokeLinejoin="round"
           />
-          <polygon
-            points="38,33 34,14 26,30"
-            fill="#1e293b"
-            stroke="#22d3ee"
-            strokeWidth="2"
+          <path d="M 12 30 L 11 20 L 18 26 Z" fill="#FDA4AF" />
+          <path
+            d="M 38 34 L 40 15 L 27 26 Z"
+            fill="#AA80F9"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
             strokeLinejoin="round"
           />
-        </g>
+          <path d="M 36 30 L 37 20 L 30 26 Z" fill="#FDA4AF" />
+        </>
+      )}
+      {item.value === "halo" && (
+        <>
+          <ellipse
+            cx="24"
+            cy="24"
+            rx="15"
+            ry="5.5"
+            fill="none"
+            stroke="#F59E0B"
+            strokeWidth="4.2"
+          />
+          <ellipse
+            cx="24"
+            cy="23.2"
+            rx="13.5"
+            ry="4.2"
+            fill="none"
+            stroke="#FEF3C7"
+            strokeWidth="1.5"
+          />
+        </>
       )}
       {item.value === "crown" && (
-        <g>
+        <>
           <path
-            d="M10 32 L12 16 L19 23 L24 13 L29 23 L36 16 L38 32 Z"
-            fill="#1e293b"
-            stroke="#fbbf24"
-            strokeWidth="2"
+            d="M 9 34 L 8 16 L 17 24 L 24 12 L 31 24 L 40 16 L 39 34 Z"
+            fill="#F59E0B"
+            stroke="#FEF3C7"
+            strokeWidth="1.5"
             strokeLinejoin="round"
           />
-          <circle cx="24" cy="24" r="2.5" fill="#22d3ee" />
-        </g>
+          <circle cx="24" cy="26" r="2.6" fill="#FB7185" />
+        </>
       )}
     </svg>
   );
-}
-
-function applyItemToCustomization(
-  base: PetCustomization,
-  item: ShopItem
-): PetCustomization {
-  if (item.category === "chassis") {
-    return { ...base, chassis: item.value };
-  }
-  if (item.category === "visor") {
-    return { ...base, visor: item.value };
-  }
-  return { ...base, accessory: item.value };
-}
-
-function isItemSelectedIn(
-  custom: PetCustomization,
-  item: ShopItem
-): boolean {
-  if (item.category === "chassis") {
-    return custom.chassis === item.value;
-  }
-  if (item.category === "visor") {
-    return custom.visor === item.value;
-  }
-  return custom.accessory === item.value;
 }
 
 export interface TomoGearShopProps {
@@ -398,312 +387,327 @@ export function TomoGearShop({
   const [category, setCategory] = useState<ShopCategory>("all");
   const [hoveredItem, setHoveredItem] = useState<ShopItem | null>(null);
 
+  function buildCustomizationForItem(
+    base: PetCustomization,
+    item: ShopItem
+  ): PetCustomization {
+    if (item.category === "chassis") {
+      return { ...base, chassis: item.value };
+    }
+    if (item.category === "visor") {
+      return { ...base, visor: item.value };
+    }
+    return { ...base, accessory: item.value };
+  }
+
   const previewCustomization = hoveredItem
-    ? applyItemToCustomization(draftCustomization, hoveredItem)
+    ? buildCustomizationForItem(draftCustomization, hoveredItem)
     : draftCustomization;
 
-  const isHoverLocked = hoveredItem ? petXp < hoveredItem.unlockXp : false;
-  const hasUnsavedChanges =
+  const isDirty =
     draftName.trim() !== petName ||
     draftCustomization.chassis !== savedCustomization.chassis ||
     draftCustomization.visor !== savedCustomization.visor ||
     draftCustomization.accessory !== savedCustomization.accessory;
 
-  const filteredItems =
+  const visibleItems =
     category === "all"
       ? SHOP_ITEMS
       : SHOP_ITEMS.filter((item) => item.category === category);
 
-  function setHover(item: ShopItem | null) {
+  function handleHover(item: ShopItem | null) {
     setHoveredItem(item);
-    onHoverPreviewChange?.(
-      item ? applyItemToCustomization(draftCustomization, item) : null
-    );
+    if (!onHoverPreviewChange) {
+      return;
+    }
+    if (!item) {
+      onHoverPreviewChange(null);
+      return;
+    }
+    onHoverPreviewChange(buildCustomizationForItem(draftCustomization, item));
   }
 
   function handleSelectItem(item: ShopItem) {
     if (petXp < item.unlockXp) {
       return;
     }
-    const next = applyItemToCustomization(draftCustomization, item);
-    onDraftCustomizationChange(next);
-    setHoveredItem(null);
-    onHoverPreviewChange?.(null);
+    onDraftCustomizationChange(
+      buildCustomizationForItem(draftCustomization, item)
+    );
+  }
+
+  function isItemEquipped(item: ShopItem): boolean {
+    return savedCustomization[item.category] === item.value;
+  }
+
+  function isItemSelected(item: ShopItem): boolean {
+    return draftCustomization[item.category] === item.value;
   }
 
   return (
-    <div className="grid items-start gap-5 md:grid-cols-12">
-      {/* Sticky Holo-Stage Preview & Equip Panel */}
-      <form
-        onSubmit={onSave}
-        className="space-y-4 rounded-2xl border border-cyan-500/25 bg-slate-950/80 p-4 shadow-[0_0_40px_-18px_rgba(34,211,238,0.35)] md:sticky md:top-20 md:col-span-5"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <ShoppingBag className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-            <h3 className="font-mono text-xs font-semibold tracking-wider text-cyan-200 uppercase">
-              TomoGear Holo-Stage
-            </h3>
-          </div>
-          <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-200">
-            <Zap className="h-3 w-3" aria-hidden="true" />
-            <span>{petXp} XP</span>
-          </span>
-        </div>
-
-        {/* Illuminated Preview Bay */}
-        <div className="relative flex flex-col items-center overflow-hidden rounded-xl border border-slate-800 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.12),rgba(2,6,23,0.95)_70%)] px-3 pt-3 pb-4">
-          <div className="mb-1 flex w-full items-center justify-between">
-            <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase ${
-                isHoverLocked
-                  ? "border-rose-400/40 bg-rose-500/15 text-rose-200"
-                  : hoveredItem
-                    ? "border-cyan-400/50 bg-cyan-500/20 text-cyan-200"
-                    : hasUnsavedChanges
-                      ? "border-amber-400/45 bg-amber-500/15 text-amber-200"
-                      : "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
-              }`}
-            >
-              <Eye className="h-3 w-3" aria-hidden="true" />
-              <span>
-                {isHoverLocked
-                  ? `Locked (${hoveredItem?.unlockXp} XP)`
-                  : hoveredItem
-                    ? `Preview: ${hoveredItem.name}`
-                    : hasUnsavedChanges
-                      ? "Unsaved Look"
-                      : "Equipped Look"}
-              </span>
-            </span>
-          </div>
-
-          <RobotPet
-            stage={stage}
-            emotion={emotion}
-            name={draftName.trim() || petName}
-            size="md"
-            customization={previewCustomization}
-            showPedestal
-          />
-
-          <div className="mt-1 flex flex-wrap justify-center gap-1.5 font-mono text-[10px] text-slate-400">
-            <span className="rounded bg-slate-900/90 px-2 py-0.5">
-              {previewCustomization.chassis}
-            </span>
-            <span className="rounded bg-slate-900/90 px-2 py-0.5">
-              {previewCustomization.visor}
-            </span>
-            <span className="rounded bg-slate-900/90 px-2 py-0.5">
-              {previewCustomization.accessory}
-            </span>
-          </div>
-        </div>
-
-        {error && (
-          <div
-            role="alert"
-            className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-950/45 px-3 py-2 text-xs text-rose-200"
-          >
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {notice && (
-          <div
-            role="status"
-            className="flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-200"
-          >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-            <span>{notice}</span>
-          </div>
-        )}
-
+    <div className="space-y-4">
+      {/* Boutique Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <label
-            htmlFor="customize-name"
-            className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
-          >
-            Companion Name (1–24 chars)
-          </label>
-          <input
-            id="customize-name"
-            type="text"
-            maxLength={24}
-            value={draftName}
-            onChange={(e) => onDraftNameChange(e.target.value)}
-            disabled={saving}
-            className="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none"
-          />
+          <h3 className="flex items-center gap-2 text-sm font-bold text-[#1E1A16]">
+            <Palette className="h-4 w-4 text-teal-600" aria-hidden="true" />
+            <span>TomoGear Studio Boutique</span>
+          </h3>
+          <p className="text-xs text-[#786E62]">
+            Hover gear to live-preview on the pedestal, then equip &amp; save.
+          </p>
         </div>
 
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setHoveredItem(null);
-              onHoverPreviewChange?.(null);
-              onReset();
-            }}
-            disabled={saving}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-xs font-medium text-slate-300 transition hover:border-cyan-400/40 hover:text-white disabled:opacity-50"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            <span>Reset</span>
-          </button>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-mono text-xs font-semibold text-amber-900">
+          <Zap className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+          <span>{petXp} XP Balance</span>
+        </span>
+      </div>
 
-          <button
-            type="submit"
-            disabled={saving}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.3)] transition hover:brightness-110 disabled:opacity-60"
-          >
-            {saving ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Equipping...</span>
-              </>
-            ) : (
-              <>
-                <Sparkles className="h-4 w-4" />
-                <span>Equip &amp; Save Look</span>
-              </>
-            )}
-          </button>
-        </div>
-      </form>
-
-      {/* Right Storefront Catalog */}
-      <div className="space-y-4 md:col-span-7">
-        {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label="Cyber-Shop categories"
-          className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1.5"
+      {/* Split Layout: Sticky Pedestal Stage + Storefront Grid */}
+      <div className="grid gap-5 lg:grid-cols-12">
+        {/* Left: Sticky Live Studio Pedestal Preview */}
+        <form
+          onSubmit={onSave}
+          className="flex flex-col justify-between rounded-2xl border border-[#E6DDD0] bg-[#FFFDF9] p-4 shadow-[0_12px_30px_-10px_rgba(62,46,30,0.09)] lg:sticky lg:top-20 lg:col-span-5 lg:self-start"
         >
-          {CATEGORY_TABS.map((tab) => {
-            const count =
-              tab.id === "all"
-                ? SHOP_ITEMS.length
-                : SHOP_ITEMS.filter((i) => i.category === tab.id).length;
-            const selected = category === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setCategory(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
-                  selected
-                    ? "bg-cyan-500/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.45)]"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span className="rounded bg-slate-900/90 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-                  {count}
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <span className="font-mono text-[10px] font-semibold tracking-wider text-teal-700 uppercase">
+                Live Studio Stage
+              </span>
+              {hoveredItem ? (
+                <span className="rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 font-mono text-[10px] font-medium text-teal-800">
+                  Preview: {hoveredItem.name}
                 </span>
-              </button>
-            );
-          })}
-        </div>
+              ) : (
+                <span className="rounded-full border border-[#E6DDD0] bg-[#F6F0E6] px-2 py-0.5 font-mono text-[10px] text-[#786E62]">
+                  {isDirty ? "Unsaved Draft" : "Active Look"}
+                </span>
+              )}
+            </div>
 
-        {/* Bento Collectible Cards Grid */}
-        <div className="grid max-h-[520px] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
-          {filteredItems.map((item) => {
-            const unlocked = petXp >= item.unlockXp;
-            const isEquipped = isItemSelectedIn(savedCustomization, item);
-            const isPreviewSelected = isItemSelectedIn(
-              draftCustomization,
-              item
-            );
-            const isDraftOnly = isPreviewSelected && !isEquipped;
+            <div className="relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#EAE1D3] bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#EFE5D5] py-4">
+              <RobotPet
+                stage={stage}
+                emotion={emotion}
+                name={draftName.trim() || petName}
+                size="md"
+                customization={previewCustomization}
+                showPedestal
+              />
+            </div>
 
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleSelectItem(item)}
-                onMouseEnter={() => setHover(item)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(item)}
-                onBlur={() => setHover(null)}
-                aria-disabled={!unlocked}
-                className={`group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all ${
-                  !unlocked
-                    ? "cursor-not-allowed border-slate-800/70 bg-slate-950/55 opacity-75 hover:border-rose-400/35"
-                    : isDraftOnly
-                      ? "border-amber-400/60 bg-amber-500/10 shadow-[0_0_24px_-12px_rgba(251,191,36,0.5)]"
-                      : isEquipped
-                        ? "border-cyan-400/60 bg-cyan-500/10 shadow-[0_0_24px_-12px_rgba(34,211,238,0.5)]"
-                        : "border-slate-800 bg-slate-950/80 hover:-translate-y-0.5 hover:border-cyan-400/45 hover:bg-slate-900/90"
-                }`}
+            {/* Active Loadout Summary Chips */}
+            <div className="mt-3 grid grid-cols-3 gap-1.5 text-center">
+              <div className="rounded-xl border border-[#EAE1D3] bg-[#FBF8F3] px-2 py-1.5">
+                <p className="font-mono text-[9px] font-semibold text-[#786E62] uppercase">
+                  Chassis
+                </p>
+                <p className="truncate text-[11px] font-semibold text-[#1E1A16] capitalize">
+                  {previewCustomization.chassis}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#EAE1D3] bg-[#FBF8F3] px-2 py-1.5">
+                <p className="font-mono text-[9px] font-semibold text-[#786E62] uppercase">
+                  Visor
+                </p>
+                <p className="truncate text-[11px] font-semibold text-[#1E1A16] capitalize">
+                  {previewCustomization.visor.replace("-", " ")}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#EAE1D3] bg-[#FBF8F3] px-2 py-1.5">
+                <p className="font-mono text-[9px] font-semibold text-[#786E62] uppercase">
+                  Headgear
+                </p>
+                <p className="truncate text-[11px] font-semibold text-[#1E1A16] capitalize">
+                  {previewCustomization.accessory.replace("-", " ")}
+                </p>
+              </div>
+            </div>
+
+            {/* Rename Field */}
+            <div className="mt-3.5">
+              <label
+                htmlFor="pet-rename-input"
+                className="mb-1.5 block font-mono text-[11px] font-semibold tracking-wider text-[#4A4238] uppercase"
               >
-                <div className="flex items-start justify-between gap-2.5">
-                  <div className="flex items-center gap-3">
-                    <ShopItemThumbnail item={item} />
-                    <div>
-                      <p className="text-sm font-semibold text-white">
-                        {item.name}
-                      </p>
-                      <span
-                        className={`mt-1 inline-block rounded border px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider ${RARITY_STYLES[item.rarity]}`}
-                      >
-                        {item.rarity}
+                Companion Name
+              </label>
+              <input
+                id="pet-rename-input"
+                type="text"
+                maxLength={24}
+                value={draftName}
+                onChange={(e) => onDraftNameChange(e.target.value)}
+                disabled={saving}
+                placeholder="Companion name..."
+                className="w-full rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-3 py-2 text-sm font-medium text-[#1E1A16] placeholder-[#9C8F7E] transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none disabled:opacity-60"
+              />
+            </div>
+          </div>
+
+          <div className="mt-4 space-y-2.5">
+            {error && (
+              <p
+                role="alert"
+                className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-900"
+              >
+                {error}
+              </p>
+            )}
+            {notice && (
+              <p
+                role="status"
+                className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900"
+              >
+                {notice}
+              </p>
+            )}
+
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={onReset}
+                disabled={saving || !isDirty}
+                title="Revert unsaved look changes"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-3 py-2.5 text-xs font-semibold text-[#4A4238] transition hover:border-[#CBBBA6] hover:bg-[#F3ECE1] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-8px_rgba(13,148,136,0.45)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {saving ? (
+                  <>
+                    <Loader2
+                      className="h-3.5 w-3.5 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Equipping...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Equip &amp; Save Look</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </form>
+
+        {/* Right: Category Filter Pills & Bento Item Cards */}
+        <div className="space-y-3 lg:col-span-7">
+          {/* Category Filter Bar */}
+          <div
+            role="tablist"
+            aria-label="Shop gear categories"
+            className="grid grid-cols-4 gap-1 rounded-2xl border border-[#E6DDD0] bg-[#F3ECE1] p-1"
+          >
+            {CATEGORY_TABS.map((tab) => {
+              const active = category === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setCategory(tab.id)}
+                  className={`rounded-xl px-2 py-1.5 text-xs font-semibold transition ${
+                    active
+                      ? "border border-[#E6DDD0] bg-white text-[#1E1A16] shadow-sm"
+                      : "text-[#786E62] hover:text-[#1E1A16]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Collectible Item Bento Grid */}
+          <div
+            onMouseLeave={() => handleHover(null)}
+            className="grid max-h-[430px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2"
+          >
+            {visibleItems.map((item) => {
+              const unlocked = petXp >= item.unlockXp;
+              const equipped = isItemEquipped(item);
+              const selected = isItemSelected(item);
+
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  disabled={!unlocked}
+                  onMouseEnter={() => handleHover(item)}
+                  onFocus={() => handleHover(item)}
+                  onBlur={() => handleHover(null)}
+                  onClick={() => handleSelectItem(item)}
+                  className={`group relative flex flex-col justify-between rounded-2xl border p-3 text-left transition-all ${
+                    !unlocked
+                      ? "cursor-not-allowed border-[#EAE1D3] bg-[#F5EFE6]/75 opacity-80"
+                      : selected && !equipped
+                        ? "border-teal-500 bg-teal-50/75 shadow-[0_8px_20px_-8px_rgba(13,148,136,0.25)] ring-2 ring-teal-400/35"
+                        : equipped
+                          ? "border-emerald-400 bg-emerald-50/75 ring-1 ring-emerald-300/60"
+                          : "border-[#E6DDD0] bg-white hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-[0_10px_24px_-8px_rgba(62,46,30,0.12)]"
+                  }`}
+                >
+                  <div className="mb-2.5 flex items-start justify-between gap-2">
+                    <span
+                      className={`rounded-full border px-2 py-0.5 font-mono text-[9px] font-semibold tracking-wider uppercase ${RARITY_STYLES[item.rarity]}`}
+                    >
+                      {item.rarity}
+                    </span>
+
+                    {equipped ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-emerald-800">
+                        <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                        EQUIPPED
                       </span>
-                    </div>
+                    ) : selected ? (
+                      <span className="rounded-full bg-teal-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-teal-800">
+                        PREVIEWING
+                      </span>
+                    ) : !unlocked ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-amber-900">
+                        <Lock className="h-2.5 w-2.5" aria-hidden="true" />
+                        {item.unlockXp} XP
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-stone-100 px-2 py-0.5 font-mono text-[9px] font-semibold text-[#4A4238]">
+                        {item.unlockXp === 0 ? "FREE" : `${item.unlockXp} XP`}
+                      </span>
+                    )}
                   </div>
 
-                  {/* XP Cost / Unlock Badge */}
-                  <span
-                    className={`shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${
-                      item.unlockXp === 0
-                        ? "border-emerald-400/35 bg-emerald-500/10 text-emerald-300"
-                        : unlocked
-                          ? "border-cyan-400/35 bg-cyan-500/10 text-cyan-200"
-                          : "border-rose-400/35 bg-rose-500/10 text-rose-200"
-                    }`}
-                  >
-                    {item.unlockXp === 0 ? "FREE" : `${item.unlockXp} XP`}
-                  </span>
-                </div>
-
-                <p className="mt-2.5 text-xs leading-relaxed text-slate-400">
-                  {item.description}
-                </p>
-
-                <div className="mt-3 flex items-center justify-between border-t border-slate-800/80 pt-2">
-                  <span className="font-mono text-[10px] tracking-wider text-slate-500 uppercase">
-                    {item.category}
-                  </span>
-
-                  {!unlocked ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-rose-300">
-                      <Lock className="h-3 w-3" aria-hidden="true" />
-                      <span>LOCKED • NEED {item.unlockXp} XP</span>
-                    </span>
-                  ) : isDraftOnly ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-amber-300">
-                      <Eye className="h-3 w-3" aria-hidden="true" />
-                      <span>PREVIEWING</span>
-                    </span>
-                  ) : isEquipped ? (
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-cyan-300">
-                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                      <span>EQUIPPED</span>
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[10px] font-medium text-slate-400 group-hover:text-cyan-200">
-                      CLICK TO PREVIEW
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[#EAE1D3] bg-[#FBF8F3] transition group-hover:border-teal-200">
+                      <ShopItemThumbnail item={item} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-bold text-[#1E1A16]">
+                        {item.name}
+                      </p>
+                      <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#786E62]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
+export default TomoGearShop;

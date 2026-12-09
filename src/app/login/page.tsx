@@ -161,45 +161,45 @@ export default function LoginPage() {
   const isSignup = mode === "signup";
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050814] px-4 py-12 text-slate-100">
-      {/* Ambient sci-fi backdrop */}
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FAF6F0] px-4 py-12 text-[#1E1A16]">
+      {/* Warm creamy studio backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(34,211,238,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(34,211,238,0.06)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]" />
-        <div className="absolute -top-36 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl" />
-        <div className="absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(168,150,128,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(168,150,128,0.08)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]" />
+        <div className="absolute -top-36 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-teal-200/35 blur-3xl" />
+        <div className="absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-amber-200/35 blur-3xl" />
       </div>
 
       <section className="relative z-10 w-full max-w-md">
-        <div className="relative overflow-hidden rounded-2xl border border-cyan-500/25 bg-slate-900/75 p-7 shadow-[0_0_60px_-15px_rgba(34,211,238,0.28)] backdrop-blur-xl sm:p-8">
-          {/* Top luminous hairline */}
+        <div className="relative overflow-hidden rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9]/95 p-7 shadow-[0_18px_44px_-12px_rgba(62,46,30,0.14)] backdrop-blur-xl sm:p-8">
+          {/* Top warm accent hairline */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/80 to-transparent"
+            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400/70 via-amber-300/70 to-teal-400/70"
           />
 
           {/* Brand header */}
           <div className="mb-7 flex flex-col items-center text-center">
-            <div className="relative mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/40 bg-slate-950/90 shadow-[0_0_28px_rgba(34,211,238,0.3)]">
-              <Bot className="h-8 w-8 text-cyan-300" aria-hidden="true" />
+            <div className="relative mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-100/70 shadow-[0_8px_20px_-6px_rgba(13,148,136,0.22)]">
+              <Bot className="h-8 w-8 text-teal-700" aria-hidden="true" />
               <span
                 aria-hidden="true"
-                className="absolute -top-1 -right-1 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]"
+                className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500 shadow-sm"
               />
             </div>
 
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-cyan-300 uppercase">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.16em] text-teal-800 uppercase">
+              <Sparkles className="h-3 w-3 text-teal-600" aria-hidden="true" />
               <span>Neural Link // Ready</span>
             </div>
 
-            <h1 className="bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-2xl font-bold tracking-tight text-transparent sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[#1E1A16] sm:text-3xl">
               TomoGPTchi
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              AI Robot Pet Companion Terminal
+            <p className="mt-1 text-sm text-[#786E62]">
+              AI Robot Pet Companion Studio
             </p>
           </div>
 
@@ -207,17 +207,17 @@ export default function LoginPage() {
           <div
             role="tablist"
             aria-label="Authentication mode"
-            className="mb-6 grid grid-cols-2 rounded-xl border border-slate-800 bg-slate-950/80 p-1"
+            className="mb-6 grid grid-cols-2 rounded-2xl border border-[#E6DDD0] bg-[#F3ECE1] p-1"
           >
             <button
               type="button"
               role="tab"
               aria-selected={!isSignup}
               onClick={() => handleModeChange("login")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
+              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                 !isSignup
-                  ? "bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "border border-[#E6DDD0] bg-white text-[#1E1A16] shadow-sm"
+                  : "text-[#786E62] hover:text-[#1E1A16]"
               }`}
             >
               Log In
@@ -227,10 +227,10 @@ export default function LoginPage() {
               role="tab"
               aria-selected={isSignup}
               onClick={() => handleModeChange("signup")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-all ${
+              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                 isSignup
-                  ? "bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "border border-[#E6DDD0] bg-white text-[#1E1A16] shadow-sm"
+                  : "text-[#786E62] hover:text-[#1E1A16]"
               }`}
             >
               Sign Up
@@ -241,10 +241,10 @@ export default function LoginPage() {
           {error && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-500/35 bg-rose-950/45 px-3.5 py-3 text-sm text-rose-200"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-900"
             >
               <AlertCircle
-                className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+                className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
                 aria-hidden="true"
               />
               <span>{error}</span>
@@ -254,10 +254,10 @@ export default function LoginPage() {
           {notice && (
             <div
               role="status"
-              className="mb-5 flex items-start gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-950/40 px-3.5 py-3 text-sm text-emerald-200"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-900"
             >
               <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
                 aria-hidden="true"
               />
               <span>{notice}</span>
@@ -269,13 +269,13 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="auth-email"
-                className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 block font-mono text-xs font-semibold tracking-wider text-[#4A4238] uppercase"
               >
                 Pilot Email
               </label>
               <div className="relative">
                 <Mail
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9C8F7E]"
                   aria-hidden="true"
                 />
                 <input
@@ -288,7 +288,7 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="commander@tomogptchi.ai"
                   disabled={isLoading}
-                  className="w-full rounded-xl border border-slate-700/80 bg-slate-950/85 py-2.5 pr-4 pl-10 text-sm text-slate-100 placeholder-slate-500 transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none disabled:opacity-60"
+                  className="w-full rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] py-2.5 pr-4 pl-10 text-sm text-[#1E1A16] placeholder-[#9C8F7E] transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none disabled:opacity-60"
                 />
               </div>
             </div>
@@ -296,13 +296,13 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="auth-password"
-                className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 block font-mono text-xs font-semibold tracking-wider text-[#4A4238] uppercase"
               >
                 Access Passcode
               </label>
               <div className="relative">
                 <Lock
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9C8F7E]"
                   aria-hidden="true"
                 />
                 <input
@@ -317,13 +317,13 @@ export default function LoginPage() {
                     isSignup ? "Minimum 6 characters" : "Enter your passcode"
                   }
                   disabled={isLoading}
-                  className="w-full rounded-xl border border-slate-700/80 bg-slate-950/85 py-2.5 pr-11 pl-10 text-sm text-slate-100 placeholder-slate-500 transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none disabled:opacity-60"
+                  className="w-full rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] py-2.5 pr-11 pl-10 text-sm text-[#1E1A16] placeholder-[#9C8F7E] transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none disabled:opacity-60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide passcode" : "Show passcode"}
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-slate-400 transition hover:text-cyan-300 focus:ring-2 focus:ring-cyan-400/40 focus:outline-none"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#786E62] transition hover:text-teal-700 focus:ring-2 focus:ring-teal-500/30 focus:outline-none"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -338,13 +338,13 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="auth-confirm-password"
-                  className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                  className="mb-1.5 block font-mono text-xs font-semibold tracking-wider text-[#4A4238] uppercase"
                 >
                   Confirm Passcode
                 </label>
                 <div className="relative">
                   <Lock
-                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500"
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9C8F7E]"
                     aria-hidden="true"
                   />
                   <input
@@ -357,7 +357,7 @@ export default function LoginPage() {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter your passcode"
                     disabled={isLoading}
-                    className="w-full rounded-xl border border-slate-700/80 bg-slate-950/85 py-2.5 pr-4 pl-10 text-sm text-slate-100 placeholder-slate-500 transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none disabled:opacity-60"
+                    className="w-full rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] py-2.5 pr-4 pl-10 text-sm text-[#1E1A16] placeholder-[#9C8F7E] transition focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -366,7 +366,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading || isDemoLoading}
-              className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.35)] transition hover:brightness-110 focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="group mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(13,148,136,0.45)] transition hover:brightness-105 focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-[#FAF6F0] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoading ? (
                 <>
@@ -395,17 +395,17 @@ export default function LoginPage() {
           {/* Instant Judge Demo Account */}
           <div className="mt-4">
             <div className="relative my-3 flex items-center">
-              <div className="grow border-t border-slate-800" />
-              <span className="mx-3 shrink font-mono text-[10px] tracking-widest text-slate-500 uppercase">
+              <div className="grow border-t border-[#E6DDD0]" />
+              <span className="mx-3 shrink font-mono text-[10px] font-semibold tracking-widest text-[#786E62] uppercase">
                 Quick Evaluation
               </span>
-              <div className="grow border-t border-slate-800" />
+              <div className="grow border-t border-[#E6DDD0]" />
             </div>
             <button
               type="button"
               onClick={handleJudgeDemoLogin}
               disabled={isLoading || isDemoLoading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-2.5 text-sm font-medium text-amber-200 transition hover:border-amber-400/60 hover:bg-amber-500/20 focus:ring-2 focus:ring-amber-400/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 shadow-sm transition hover:border-amber-400 hover:bg-amber-100/80 focus:ring-2 focus:ring-amber-400/40 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isDemoLoading ? (
                 <>
@@ -418,7 +418,7 @@ export default function LoginPage() {
               ) : (
                 <>
                   <Zap
-                    className="h-4 w-4 text-amber-300"
+                    className="h-4 w-4 text-amber-600"
                     aria-hidden="true"
                   />
                   <span>Instant Judge Demo Login</span>
@@ -428,8 +428,8 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <div className="mt-6 border-t border-slate-800/80 pt-5 text-center">
-            <p className="text-xs text-slate-400">
+          <div className="mt-6 border-t border-[#EAE2D6] pt-5 text-center">
+            <p className="text-xs text-[#786E62]">
               {isSignup
                 ? "Already synced with a robot unit?"
                 : "New pilot joining the deck?"}{" "}
@@ -438,12 +438,12 @@ export default function LoginPage() {
                 onClick={() =>
                   handleModeChange(isSignup ? "login" : "signup")
                 }
-                className="font-medium text-cyan-300 transition hover:text-cyan-200 hover:underline"
+                className="font-semibold text-teal-700 transition hover:text-teal-800 hover:underline"
               >
                 {isSignup ? "Log in instead" : "Register new unit"}
               </button>
             </p>
-            <div className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
+            <div className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#786E62]">
               <ShieldCheck
                 className="h-3.5 w-3.5 text-cyan-500/80"
                 aria-hidden="true"

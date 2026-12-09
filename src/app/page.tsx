@@ -176,58 +176,54 @@ const CARE_ACTIONS: ReadonlyArray<{
     hint: "+Hunger • +XP",
     icon: Utensils,
     accent:
-      "hover:border-emerald-400/55 hover:bg-emerald-500/10 border-b-emerald-500/30",
-    iconBg: "bg-emerald-500/15 border-emerald-400/30",
-    iconColor: "text-emerald-300",
+      "hover:border-emerald-400 hover:bg-emerald-50/70 border-b-emerald-300",
+    iconBg: "bg-emerald-50 border-emerald-200",
+    iconColor: "text-emerald-700",
   },
   {
     action: "charge",
     label: "Charge",
     hint: "+Energy • +XP",
     icon: BatteryCharging,
-    accent:
-      "hover:border-amber-400/55 hover:bg-amber-500/10 border-b-amber-500/30",
-    iconBg: "bg-amber-500/15 border-amber-400/30",
-    iconColor: "text-amber-300",
+    accent: "hover:border-amber-400 hover:bg-amber-50/70 border-b-amber-300",
+    iconBg: "bg-amber-50 border-amber-200",
+    iconColor: "text-amber-700",
   },
   {
     action: "play",
     label: "Play",
     hint: "+Mood • +XP",
     icon: Gamepad2,
-    accent: "hover:border-sky-400/55 hover:bg-sky-500/10 border-b-sky-500/30",
-    iconBg: "bg-sky-500/15 border-sky-400/30",
-    iconColor: "text-sky-300",
+    accent: "hover:border-sky-400 hover:bg-sky-50/70 border-b-sky-300",
+    iconBg: "bg-sky-50 border-sky-200",
+    iconColor: "text-sky-700",
   },
   {
     action: "sleep",
     label: "Sleep",
     hint: "+Energy • Rest",
     icon: Moon,
-    accent:
-      "hover:border-violet-400/55 hover:bg-violet-500/10 border-b-violet-500/30",
-    iconBg: "bg-violet-500/15 border-violet-400/30",
-    iconColor: "text-violet-300",
+    accent: "hover:border-violet-400 hover:bg-violet-50/70 border-b-violet-300",
+    iconBg: "bg-violet-50 border-violet-200",
+    iconColor: "text-violet-700",
   },
   {
     action: "comfort",
     label: "Comfort",
     hint: "-Loneliness • +Trust",
     icon: HeartHandshake,
-    accent:
-      "hover:border-pink-400/55 hover:bg-pink-500/10 border-b-pink-500/30",
-    iconBg: "bg-pink-500/15 border-pink-400/30",
-    iconColor: "text-pink-300",
+    accent: "hover:border-rose-400 hover:bg-rose-50/70 border-b-rose-300",
+    iconBg: "bg-rose-50 border-rose-200",
+    iconColor: "text-rose-700",
   },
   {
     action: "explore",
     label: "Explore",
     hint: "+Curiosity • +18 XP",
     icon: Compass,
-    accent:
-      "hover:border-cyan-400/55 hover:bg-cyan-500/10 border-b-cyan-500/30",
-    iconBg: "bg-cyan-500/15 border-cyan-400/30",
-    iconColor: "text-cyan-300",
+    accent: "hover:border-teal-400 hover:bg-teal-50/70 border-b-teal-300",
+    iconBg: "bg-teal-50 border-teal-200",
+    iconColor: "text-teal-700",
   },
 ];
 
@@ -237,27 +233,27 @@ const WEATHER_META: Record<
 > = {
   sunny: {
     label: "Sunny Orbit",
-    badgeClass: "border-amber-400/35 bg-amber-500/10 text-amber-200",
+    badgeClass: "border-amber-200 bg-amber-50 text-amber-900",
     icon: Sun,
   },
   rainy: {
     label: "Ion Drizzle",
-    badgeClass: "border-sky-400/35 bg-sky-500/10 text-sky-200",
+    badgeClass: "border-sky-200 bg-sky-50 text-sky-900",
     icon: CloudRain,
   },
   stormy: {
     label: "Solar Storm",
-    badgeClass: "border-rose-400/35 bg-rose-500/10 text-rose-200",
+    badgeClass: "border-rose-200 bg-rose-50 text-rose-900",
     icon: CloudLightning,
   },
   starry: {
     label: "Starlit Standby",
-    badgeClass: "border-violet-400/35 bg-violet-500/10 text-violet-200",
+    badgeClass: "border-violet-200 bg-violet-50 text-violet-900",
     icon: Moon,
   },
   calm: {
     label: "Calm Nebula",
-    badgeClass: "border-teal-400/35 bg-teal-500/10 text-teal-200",
+    badgeClass: "border-teal-200 bg-teal-50 text-teal-900",
     icon: Wind,
   },
 };
@@ -275,11 +271,11 @@ const TRAIT_META: ReadonlyArray<{
   label: string;
   barClass: string;
 }> = [
-  { key: "curiosity", label: "Curiosity", barClass: "bg-cyan-400" },
-  { key: "playfulness", label: "Playfulness", barClass: "bg-sky-400" },
-  { key: "affection", label: "Affection", barClass: "bg-pink-400" },
-  { key: "independence", label: "Independence", barClass: "bg-violet-400" },
-  { key: "confidence", label: "Confidence", barClass: "bg-amber-400" },
+  { key: "curiosity", label: "Curiosity", barClass: "bg-teal-500" },
+  { key: "playfulness", label: "Playfulness", barClass: "bg-sky-500" },
+  { key: "affection", label: "Affection", barClass: "bg-rose-500" },
+  { key: "independence", label: "Independence", barClass: "bg-violet-500" },
+  { key: "confidence", label: "Confidence", barClass: "bg-amber-500" },
 ];
 
 const ROOM_HOTSPOTS: ReadonlyArray<{
@@ -299,8 +295,8 @@ const ROOM_HOTSPOTS: ReadonlyArray<{
     hint: "Dispense cyber-nutrients (+30 Hunger)",
     icon: Utensils,
     posClass: "top-2 left-2",
-    ringClass: "border-emerald-400/35 hover:border-emerald-400/75 text-emerald-200",
-    dotClass: "bg-emerald-400",
+    ringClass: "border-emerald-300/80 hover:border-emerald-500 text-emerald-900",
+    dotClass: "bg-emerald-500",
   },
   {
     action: "charge",
@@ -309,8 +305,8 @@ const ROOM_HOTSPOTS: ReadonlyArray<{
     hint: "Rapid battery recharge (+35 Energy)",
     icon: BatteryCharging,
     posClass: "top-2 right-2",
-    ringClass: "border-amber-400/35 hover:border-amber-400/75 text-amber-200",
-    dotClass: "bg-amber-400",
+    ringClass: "border-amber-300/80 hover:border-amber-500 text-amber-900",
+    dotClass: "bg-amber-500",
   },
   {
     action: "play",
@@ -319,8 +315,8 @@ const ROOM_HOTSPOTS: ReadonlyArray<{
     hint: "Launch holographic laser play (+25 Mood)",
     icon: Gamepad2,
     posClass: "bottom-2 left-2",
-    ringClass: "border-sky-400/35 hover:border-sky-400/75 text-sky-200",
-    dotClass: "bg-sky-400",
+    ringClass: "border-sky-300/80 hover:border-sky-500 text-sky-900",
+    dotClass: "bg-sky-500",
   },
   {
     action: "sleep",
@@ -329,8 +325,8 @@ const ROOM_HOTSPOTS: ReadonlyArray<{
     hint: "Deep diagnostic rest (+40 Energy)",
     icon: Moon,
     posClass: "bottom-2 right-2",
-    ringClass: "border-violet-400/35 hover:border-violet-400/75 text-violet-200",
-    dotClass: "bg-violet-400",
+    ringClass: "border-violet-300/80 hover:border-violet-500 text-violet-900",
+    dotClass: "bg-violet-500",
   },
 ];
 
@@ -383,7 +379,7 @@ function PersonalityRadarChart({
     .join(" ");
 
   return (
-    <div className="flex flex-col items-center rounded-xl border border-slate-800/90 bg-slate-950/75 p-3">
+    <div className="flex flex-col items-center rounded-2xl border border-[#E6DDD0] bg-[#FBF8F3] p-3">
       <svg
         viewBox="0 0 240 240"
         className="h-52 w-52 overflow-visible sm:h-56 sm:w-56"
@@ -392,8 +388,8 @@ function PersonalityRadarChart({
       >
         <defs>
           <radialGradient id="dnaRadarFill" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.45" />
-            <stop offset="100%" stopColor="#6366f1" stopOpacity="0.22" />
+            <stop offset="0%" stopColor="#0D9488" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#6366F1" stopOpacity="0.22" />
           </radialGradient>
         </defs>
 
@@ -408,8 +404,8 @@ function PersonalityRadarChart({
               key={lvl}
               points={ringPts}
               fill="none"
-              stroke="#334155"
-              strokeWidth={lvl === 100 ? "1.3" : "0.8"}
+              stroke="#D8CEC0"
+              strokeWidth={lvl === 100 ? "1.4" : "0.9"}
               strokeDasharray={lvl === 100 ? undefined : "3 3"}
             />
           );
@@ -425,7 +421,7 @@ function PersonalityRadarChart({
               y1={cy}
               x2={outer.x}
               y2={outer.y}
-              stroke="#334155"
+              stroke="#D8CEC0"
               strokeWidth="0.9"
             />
           );
@@ -435,8 +431,8 @@ function PersonalityRadarChart({
         <polygon
           points={dataPolygonPoints}
           fill="url(#dnaRadarFill)"
-          stroke="#22d3ee"
-          strokeWidth="2"
+          stroke="#0D9488"
+          strokeWidth="2.2"
           strokeLinejoin="round"
         />
 
@@ -450,27 +446,27 @@ function PersonalityRadarChart({
                   cx={pt.x}
                   cy={pt.y}
                   r="7"
-                  fill="#22d3ee"
-                  opacity="0.28"
+                  fill="#0D9488"
+                  opacity="0.22"
                 />
               )}
               <circle
                 cx={pt.x}
                 cy={pt.y}
-                r={isDom ? "4" : "3"}
-                fill={isDom ? "#67e8f9" : "#22d3ee"}
-                stroke="#020617"
-                strokeWidth="1.2"
+                r={isDom ? "4.2" : "3.2"}
+                fill={isDom ? "#0F766E" : "#14B8A6"}
+                stroke="#FFFDF9"
+                strokeWidth="1.4"
               />
               <text
                 x={labelPt.x}
                 y={labelPt.y}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                fill={isDom ? "#67e8f9" : "#94a3b8"}
+                fill={isDom ? "#0F766E" : "#1E1A16"}
                 fontSize="9.5"
                 fontFamily="monospace"
-                fontWeight={isDom ? "700" : "500"}
+                fontWeight={isDom ? "700" : "600"}
               >
                 {trait.label.slice(0, 5).toUpperCase()} {score}
               </text>
@@ -498,12 +494,12 @@ function formatTimestamp(iso: string): string {
 function getBarColor(value: number, invert = false): string {
   const score = invert ? 100 - value : value;
   if (score >= 65) {
-    return "bg-gradient-to-r from-cyan-400 to-emerald-400";
+    return "bg-gradient-to-r from-teal-500 to-emerald-500";
   }
   if (score >= 40) {
-    return "bg-gradient-to-r from-amber-400 to-yellow-300";
+    return "bg-gradient-to-r from-amber-500 to-orange-400";
   }
-  return "bg-gradient-to-r from-rose-500 to-orange-400";
+  return "bg-gradient-to-r from-rose-500 to-orange-500";
 }
 
 function getXpProgress(xp: number): {
@@ -1131,11 +1127,11 @@ export default function HomePage() {
   // 1. Initial boot loading state
   if (!authReady) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#050814] text-slate-200">
+      <main className="flex min-h-screen items-center justify-center bg-[#FAF6F0] text-[#1E1A16]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
-          <p className="font-mono text-xs tracking-[0.2em] text-cyan-300 uppercase">
-            Booting Neural Deck...
+          <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
+          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-teal-800 uppercase">
+            Booting Studio Deck...
           </p>
         </div>
       </main>
@@ -1145,28 +1141,28 @@ export default function HomePage() {
   // 2. Unauthenticated Landing + Live Leaderboard Preview
   if (!session) {
     return (
-      <main className="relative min-h-screen overflow-hidden bg-[#050814] text-slate-100">
+      <main className="relative min-h-screen overflow-hidden bg-[#FAF6F0] text-[#1E1A16]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(34,211,238,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(34,211,238,0.05)_1px,transparent_1px)] bg-[size:48px_48px]" />
-          <div className="absolute -top-40 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl" />
-          <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(168,150,128,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(168,150,128,0.08)_1px,transparent_1px)] bg-[size:48px_48px]" />
+          <div className="absolute -top-40 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-amber-200/35 blur-3xl" />
+          <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-teal-200/30 blur-3xl" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
           {/* Top nav */}
           <header className="mb-12 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/40 bg-slate-900/90 shadow-[0_0_20px_rgba(34,211,238,0.25)]">
-                <Bot className="h-5 w-5 text-cyan-300" aria-hidden="true" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-100/70 shadow-[0_6px_16px_-6px_rgba(13,148,136,0.22)]">
+                <Bot className="h-5 w-5 text-teal-700" aria-hidden="true" />
               </div>
               <div>
-                <span className="text-lg font-bold tracking-tight text-white">
+                <span className="text-lg font-bold tracking-tight text-[#1E1A16]">
                   TomoGPTchi
                 </span>
-                <p className="font-mono text-[10px] tracking-widest text-cyan-300/80 uppercase">
+                <p className="font-mono text-[10px] font-semibold tracking-widest text-teal-700 uppercase">
                   AI Robot Companion
                 </p>
               </div>
@@ -1174,26 +1170,26 @@ export default function HomePage() {
 
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-sm font-medium text-cyan-200 transition hover:bg-cyan-500/25"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DFD5C7] bg-[#FFFDF9] px-4 py-2 text-sm font-semibold text-[#1E1A16] shadow-sm transition hover:border-teal-400 hover:bg-teal-50"
             >
               <span>Log In</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-teal-700" aria-hidden="true" />
             </Link>
           </header>
 
           {/* Hero */}
           <section className="grid items-center gap-10 lg:grid-cols-2">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-xs tracking-wider text-cyan-300 uppercase">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 font-mono text-xs font-semibold tracking-wider text-teal-800 uppercase">
+                <Sparkles className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
                 <span>Powered by Gemini AI &amp; Real-Time Telemetry</span>
               </div>
 
-              <h1 className="bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
+              <h1 className="text-4xl font-bold tracking-tight text-[#1E1A16] sm:text-5xl">
                 Raise a Living AI Robot Pet With Memory &amp; Soul
               </h1>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4A4238]">
                 Hatch your cyber-companion, keep its power cells and mood
                 charged in real time, shape a unique 5-trait Personality DNA,
                 and chat directly with a Gemini-powered mind that remembers your
@@ -1203,7 +1199,7 @@ export default function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.4)] transition hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(13,148,136,0.45)] transition hover:brightness-105"
                 >
                   <span>Launch Companion / Log In</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1211,30 +1207,30 @@ export default function HomePage() {
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <Cpu className="mb-1.5 h-4 w-4 text-cyan-300" />
-                  <p className="text-xs font-semibold text-slate-200">
+                <div className="rounded-2xl border border-[#E6DDD0] bg-[#FFFDF9]/95 p-3.5 shadow-[0_8px_20px_-8px_rgba(62,46,30,0.08)]">
+                  <Cpu className="mb-1.5 h-4 w-4 text-teal-600" />
+                  <p className="text-xs font-semibold text-[#1E1A16]">
                     3 Evolution Stages
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#786E62]">
                     Hatchling → MechaCore
                   </p>
                 </div>
-                <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <Dna className="mb-1.5 h-4 w-4 text-pink-300" />
-                  <p className="text-xs font-semibold text-slate-200">
+                <div className="rounded-2xl border border-[#E6DDD0] bg-[#FFFDF9]/95 p-3.5 shadow-[0_8px_20px_-8px_rgba(62,46,30,0.08)]">
+                  <Dna className="mb-1.5 h-4 w-4 text-rose-500" />
+                  <p className="text-xs font-semibold text-[#1E1A16]">
                     Personality DNA
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#786E62]">
                     5 evolving traits
                   </p>
                 </div>
-                <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-900/60 p-3 sm:col-span-1">
-                  <MessageSquare className="mb-1.5 h-4 w-4 text-emerald-300" />
-                  <p className="text-xs font-semibold text-slate-200">
+                <div className="col-span-2 rounded-2xl border border-[#E6DDD0] bg-[#FFFDF9]/95 p-3.5 shadow-[0_8px_20px_-8px_rgba(62,46,30,0.08)] sm:col-span-1">
+                  <MessageSquare className="mb-1.5 h-4 w-4 text-emerald-600" />
+                  <p className="text-xs font-semibold text-[#1E1A16]">
                     Gemini AI Mind
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-[#786E62]">
                     Context-aware chat
                   </p>
                 </div>
@@ -1242,7 +1238,7 @@ export default function HomePage() {
             </div>
 
             {/* Interactive SVG showcase */}
-            <div className="relative overflow-hidden rounded-2xl border border-cyan-500/25 bg-slate-900/75 p-6 backdrop-blur-xl">
+            <div className="relative overflow-hidden rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9] p-6 shadow-[0_18px_44px_-12px_rgba(62,46,30,0.12)]">
               <WeatherBackdrop weather="sunny" />
               <div className="relative z-10 flex flex-col items-center">
                 <RobotPet
@@ -1250,18 +1246,19 @@ export default function HomePage() {
                   emotion="happy"
                   name="Demo Unit"
                   size="lg"
+                  showPedestal
                 />
-                <div className="mt-2 flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-950/80 p-1">
+                <div className="mt-3 flex items-center gap-2 rounded-2xl border border-[#E6DDD0] bg-[#F3ECE1] p-1">
                   {(["Hatchling", "SparkBot", "MechaCore"] as const).map(
                     (st) => (
                       <button
                         key={st}
                         type="button"
                         onClick={() => setPreviewStage(st)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                        className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                           previewStage === st
-                            ? "bg-cyan-500/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]"
-                            : "text-slate-400 hover:text-slate-200"
+                            ? "border border-[#E6DDD0] bg-white text-[#1E1A16] shadow-sm"
+                            : "text-[#786E62] hover:text-[#1E1A16]"
                         }`}
                       >
                         {st}
@@ -1274,11 +1271,11 @@ export default function HomePage() {
           </section>
 
           {/* Public Leaderboard Preview */}
-          <section className="mt-14 rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6 backdrop-blur-xl">
+          <section className="mt-14 rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9]/95 p-6 shadow-[0_12px_32px_-8px_rgba(62,46,30,0.09)]">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <Trophy className="h-5 w-5 text-amber-400" aria-hidden="true" />
-                <h2 className="text-lg font-semibold text-white">
+                <Trophy className="h-5 w-5 text-amber-500" aria-hidden="true" />
+                <h2 className="text-lg font-bold text-[#1E1A16]">
                   Community Leaderboard Preview
                 </h2>
               </div>
@@ -1286,7 +1283,7 @@ export default function HomePage() {
                 type="button"
                 onClick={fetchLeaderboard}
                 disabled={leaderboardLoading}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-1.5 text-xs text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-3 py-1.5 text-xs font-semibold text-[#4A4238] transition hover:border-teal-400 hover:bg-teal-50 hover:text-teal-800"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${leaderboardLoading ? "animate-spin" : ""}`}
@@ -1296,7 +1293,7 @@ export default function HomePage() {
             </div>
 
             {leaderboard.length === 0 ? (
-              <p className="py-6 text-center text-sm text-slate-400">
+              <p className="py-6 text-center text-sm text-[#786E62]">
                 No public robot companions ranked yet. Be the first to hatch
                 yours!
               </p>
@@ -1305,26 +1302,26 @@ export default function HomePage() {
                 {leaderboard.slice(0, 6).map((entry) => (
                   <div
                     key={entry.id}
-                    className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3"
+                    className="flex items-center justify-between rounded-2xl border border-[#EAE1D3] bg-[#FBF8F3] px-4 py-3"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cyan-500/15 font-mono text-xs font-bold text-cyan-300">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 font-mono text-xs font-bold text-teal-800">
                         #{entry.rank}
                       </span>
                       <div>
-                        <p className="text-sm font-semibold text-white">
+                        <p className="text-sm font-semibold text-[#1E1A16]">
                           {entry.name}
                         </p>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-[#786E62]">
                           {entry.stage} • {entry.dominantTrait}
                         </p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono text-xs font-semibold text-emerald-300">
+                      <p className="font-mono text-xs font-semibold text-emerald-700">
                         {entry.mood}% Mood
                       </p>
-                      <p className="font-mono text-[11px] text-slate-400">
+                      <p className="font-mono text-[11px] text-[#786E62]">
                         {entry.xp} XP
                       </p>
                     </div>
@@ -1341,10 +1338,10 @@ export default function HomePage() {
   // 3. Loading pet after authentication
   if (petLoading && !pet && !needsHatch) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#050814] text-slate-200">
+      <main className="flex min-h-screen items-center justify-center bg-[#FAF6F0] text-[#1E1A16]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
-          <p className="font-mono text-xs tracking-[0.2em] text-cyan-300 uppercase">
+          <Loader2 className="h-8 w-8 animate-spin text-teal-600" />
+          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-teal-800 uppercase">
             Syncing Companion Telemetry...
           </p>
         </div>
@@ -1355,24 +1352,25 @@ export default function HomePage() {
   // 4. Egg Hatching & Naming View
   if (needsHatch || !pet) {
     return (
-      <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#050814] px-4 py-10 text-slate-100">
+      <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#FAF6F0] px-4 py-10 text-[#1E1A16]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(34,211,238,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(34,211,238,0.05)_1px,transparent_1px)] bg-[size:44px_44px]" />
-          <div className="absolute top-1/3 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-500/15 blur-3xl" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(168,150,128,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(168,150,128,0.08)_1px,transparent_1px)] bg-[size:44px_44px]" />
+          <div className="absolute top-1/3 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal-200/35 blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/3 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
         </div>
 
-        <div className="relative z-10 w-full max-w-lg rounded-2xl border border-cyan-500/25 bg-slate-900/80 p-7 shadow-[0_0_60px_-15px_rgba(34,211,238,0.3)] backdrop-blur-xl sm:p-8">
+        <div className="relative z-10 w-full max-w-lg rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9]/95 p-7 shadow-[0_18px_44px_-12px_rgba(62,46,30,0.14)] backdrop-blur-xl sm:p-8">
           <div className="mb-6 flex items-center justify-between">
-            <span className="font-mono text-xs text-slate-400">
+            <span className="font-mono text-xs text-[#786E62]">
               {session.user.email ?? "Pilot Authenticated"}
             </span>
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs text-slate-300 transition hover:border-rose-500/40 hover:text-rose-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-3 py-1.5 text-xs font-medium text-[#4A4238] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -1382,47 +1380,83 @@ export default function HomePage() {
           {petError && (
             <div
               role="alert"
-              className="mb-5 flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-950/45 px-3.5 py-3 text-sm text-rose-200"
+              className="mb-5 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-900"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               <span>{petError}</span>
             </div>
           )}
 
-          {/* Cyber-Egg SVG */}
+          {/* 3D Pearlescent Cyber-Egg SVG */}
           <div className="mb-6 flex flex-col items-center text-center">
             <div className="relative mb-4 flex h-44 w-44 items-center justify-center">
-              <div className="absolute inset-4 rounded-full bg-cyan-400/20 blur-2xl" />
+              <div className="absolute inset-4 rounded-full bg-teal-300/25 blur-2xl" />
               <svg
                 viewBox="0 0 180 200"
                 className="animate-egg-wobble relative h-full w-full"
                 role="img"
-                aria-label="Glowing cybernetic robot egg ready to hatch"
+                aria-label="Pearlescent 3D cybernetic robot egg ready to hatch"
               >
                 <defs>
-                  <linearGradient id="eggShell" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#334155" />
-                    <stop offset="55%" stopColor="#1e293b" />
-                    <stop offset="100%" stopColor="#0f172a" />
-                  </linearGradient>
+                  <radialGradient id="eggShellPearl" cx="35%" cy="24%" r="76%">
+                    <stop offset="0%" stopColor="#FFFFFF" />
+                    <stop offset="46%" stopColor="#E6F8FB" />
+                    <stop offset="82%" stopColor="#A5E7F2" />
+                    <stop offset="100%" stopColor="#5EC4D8" />
+                  </radialGradient>
+                  <radialGradient id="eggCoreGlow" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stopColor="#FFFFFF" />
+                    <stop offset="48%" stopColor="#38F2D6" />
+                    <stop offset="100%" stopColor="#0E7490" />
+                  </radialGradient>
+                  <filter
+                    id="eggDropShadow"
+                    x="-20%"
+                    y="-20%"
+                    width="140%"
+                    height="150%"
+                  >
+                    <feDropShadow
+                      dx="0"
+                      dy="8"
+                      stdDeviation="6"
+                      floodColor="#3E2E1E"
+                      floodOpacity="0.18"
+                    />
+                  </filter>
                 </defs>
+                {/* Soft studio floor shadow */}
                 <ellipse
                   cx="90"
-                  cy="178"
+                  cy="179"
                   rx="48"
-                  ry="9"
-                  fill="rgba(34,211,238,0.2)"
+                  ry="9.5"
+                  fill="rgba(62, 46, 30, 0.16)"
                 />
+                <g filter="url(#eggDropShadow)">
+                  <path
+                    d="M90 22 C132 22 150 78 148 124 C146 158 122 174 90 174 C58 174 34 158 32 124 C30 78 48 22 90 22 Z"
+                    fill="url(#eggShellPearl)"
+                    stroke="#FFFFFF"
+                    strokeWidth="3"
+                  />
+                </g>
+                {/* Upper-left specular pearl gloss crescent */}
                 <path
-                  d="M90 22 C132 22 150 78 148 124 C146 158 122 174 90 174 C58 174 34 158 32 124 C30 78 48 22 90 22 Z"
-                  fill="url(#eggShell)"
-                  stroke="#22d3ee"
-                  strokeWidth="3"
+                  d="M54 64 C62 42, 76 34, 92 34"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  opacity="0.85"
                 />
+                <circle cx="104" cy="36" r="2.8" fill="#FFFFFF" opacity="0.85" />
+                {/* Hatch seam glow */}
                 <path
                   d="M46 102 L72 92 L90 108 L112 90 L136 104"
                   fill="none"
-                  stroke="#67e8f9"
+                  stroke="#0891B2"
+                  strokeOpacity="0.55"
                   strokeWidth="3"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -1431,24 +1465,24 @@ export default function HomePage() {
                   cx="90"
                   cy="128"
                   r="14"
-                  fill="#020617"
-                  stroke="#22d3ee"
+                  fill="#1F1B17"
+                  stroke="#FFFFFF"
                   strokeWidth="2.5"
                 />
                 <circle
                   cx="90"
                   cy="128"
-                  r="7"
-                  fill="#22d3ee"
+                  r="7.5"
+                  fill="url(#eggCoreGlow)"
                   className="animate-antenna-pulse"
                 />
               </svg>
             </div>
 
-            <h1 className="text-2xl font-bold text-white">
+            <h1 className="text-2xl font-bold text-[#1E1A16]">
               Initialize Your Cyber-Egg
             </h1>
-            <p className="mt-1.5 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm text-[#786E62]">
               Choose a unit designation to hatch your TomoGPTchi companion.
             </p>
           </div>
@@ -1456,9 +1490,9 @@ export default function HomePage() {
           {hatchError && (
             <div
               role="alert"
-              className="mb-4 flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-950/45 px-3.5 py-2.5 text-sm text-rose-200"
+              className="mb-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-900"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               <span>{hatchError}</span>
             </div>
           )}
@@ -1467,7 +1501,7 @@ export default function HomePage() {
             <div>
               <label
                 htmlFor="hatch-name"
-                className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 block font-mono text-xs font-semibold tracking-wider text-[#4A4238] uppercase"
               >
                 Companion Designation
               </label>
@@ -1479,7 +1513,7 @@ export default function HomePage() {
                 onChange={(e) => setHatchName(e.target.value)}
                 placeholder="Voltling"
                 disabled={hatching}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/85 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none"
+                className="w-full rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-4 py-2.5 text-sm text-[#1E1A16] placeholder-[#9C8F7E] focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
               />
             </div>
 
@@ -1489,10 +1523,10 @@ export default function HomePage() {
                   key={preset}
                   type="button"
                   onClick={() => setHatchName(preset)}
-                  className={`rounded-lg border px-2.5 py-1 text-xs transition ${
+                  className={`rounded-xl border px-2.5 py-1 text-xs font-medium transition ${
                     hatchName === preset
-                      ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-200"
-                      : "border-slate-700 bg-slate-950/70 text-slate-400 hover:text-slate-200"
+                      ? "border-teal-400 bg-teal-50 text-teal-800"
+                      : "border-[#DFD5C7] bg-[#FBF8F3] text-[#786E62] hover:text-[#1E1A16]"
                   }`}
                 >
                   {preset}
@@ -1503,7 +1537,7 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={hatching}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_25px_rgba(34,211,238,0.35)] transition hover:brightness-110 disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(13,148,136,0.45)] transition hover:brightness-105 disabled:opacity-60"
             >
               {hatching ? (
                 <>
@@ -1543,34 +1577,34 @@ export default function HomePage() {
       : pet.name;
 
   return (
-    <main className="min-h-screen bg-[#050814] text-slate-100">
+    <main className="min-h-screen bg-[#FAF6F0] text-[#1E1A16]">
       {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#050814]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-[#E6DDD0] bg-[#FFFDF9]/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/40 bg-slate-900 shadow-[0_0_18px_rgba(34,211,238,0.25)]">
-              <Bot className="h-5 w-5 text-cyan-300" aria-hidden="true" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50 to-emerald-100/70 shadow-[0_6px_16px_-6px_rgba(13,148,136,0.22)]">
+              <Bot className="h-5 w-5 text-teal-700" aria-hidden="true" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-lg font-bold text-white">{pet.name}</h1>
-                <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-200">
+                <h1 className="text-lg font-bold text-[#1E1A16]">{pet.name}</h1>
+                <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-800">
                   {xpInfo.stage}
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-pink-400/35 bg-pink-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-pink-200">
-                  <HeartHandshake className="h-3 w-3" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-800">
+                  <HeartHandshake className="h-3 w-3 text-rose-600" aria-hidden="true" />
                   <span>{relationship.level}</span>
                 </span>
               </div>
-              <p className="font-mono text-[11px] text-slate-400">
-                TomoGPTchi Command Deck • Dominant: {dominantTrait}
+              <p className="font-mono text-[11px] text-[#786E62]">
+                TomoGPTchi Studio Deck • Dominant: {dominantTrait}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${weatherMeta.badgeClass}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${weatherMeta.badgeClass}`}
             >
               <WeatherIcon className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{weatherMeta.label}</span>
@@ -1584,7 +1618,7 @@ export default function HomePage() {
                 }
               }}
               disabled={petLoading}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-3 py-1.5 text-xs font-semibold text-[#4A4238] transition hover:border-teal-400 hover:bg-teal-50 hover:text-teal-800"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${petLoading ? "animate-spin" : ""}`}
@@ -1595,7 +1629,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-rose-500/40 hover:text-rose-200"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-3 py-1.5 text-xs font-semibold text-[#4A4238] transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-800"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign Out</span>
@@ -1609,17 +1643,17 @@ export default function HomePage() {
         {petError && (
           <div
             role="alert"
-            className="flex items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-rose-950/45 px-4 py-3 text-sm text-rose-200"
+            className="flex items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
           >
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
               <span>{petError}</span>
             </div>
             <button
               type="button"
               onClick={() => setPetError(null)}
               aria-label="Dismiss error"
-              className="rounded-md p-1 text-rose-300 hover:bg-rose-900/50"
+              className="rounded-md p-1 text-rose-600 hover:bg-rose-100"
             >
               <X className="h-4 w-4" />
             </button>
@@ -1630,31 +1664,31 @@ export default function HomePage() {
         {offlineReport && (
           <section
             aria-label="Welcome back offline adventure report"
-            className="relative overflow-hidden rounded-2xl border border-cyan-400/35 bg-gradient-to-r from-cyan-950/75 via-slate-900/90 to-indigo-950/75 p-4 shadow-[0_0_35px_-10px_rgba(34,211,238,0.3)]"
+            className="relative overflow-hidden rounded-3xl border border-teal-200 bg-gradient-to-r from-teal-50/90 via-[#FFFDF9] to-amber-50/90 p-4 shadow-[0_12px_32px_-8px_rgba(62,46,30,0.09)]"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-cyan-200 uppercase">
-                    <Sparkles className="h-3 w-3" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-100/80 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal-800 uppercase">
+                    <Sparkles className="h-3 w-3 text-teal-600" />
                     Welcome Back Report
                   </span>
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-[#786E62]">
                     Away {offlineReport.elapsedMinutes}m •{" "}
                     {offlineReport.dominantTrait} trait
                   </span>
                 </div>
-                <h2 className="text-base font-semibold text-white">
+                <h2 className="text-base font-bold text-[#1E1A16]">
                   {offlineReport.title}
                 </h2>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-[#4A4238]">
                   {offlineReport.summary}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-xs text-emerald-300">
+                  <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-800">
                     +{offlineReport.moodEffect} Mood
                   </span>
-                  <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs text-cyan-300">
+                  <span className="rounded-md bg-teal-100 px-2 py-0.5 font-mono text-xs font-semibold text-teal-800">
                     +{offlineReport.xpEarned} XP
                   </span>
                 </div>
@@ -1664,7 +1698,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setOfflineReport(null)}
                 aria-label="Dismiss offline report"
-                className="rounded-lg border border-slate-700 bg-slate-950/60 p-1.5 text-slate-400 transition hover:text-white"
+                className="rounded-lg border border-[#DFD5C7] bg-white p-1.5 text-[#786E62] transition hover:text-[#1E1A16]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1677,16 +1711,16 @@ export default function HomePage() {
           {/* Left Column: Living Room, Care Controls & Telemetry */}
           <div className="space-y-6 lg:col-span-5">
             {/* Robot Living Room Stage */}
-            <section className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-slate-900/80 p-6 shadow-[0_0_50px_-20px_rgba(34,211,238,0.3)] backdrop-blur-xl">
+            <section className="relative overflow-hidden rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9] p-6 shadow-[0_14px_36px_-10px_rgba(62,46,30,0.11)]">
               <WeatherBackdrop weather={weather} />
 
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="mb-2 flex w-full items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-cyan-200">
-                    <Activity className="h-3.5 w-3.5 text-cyan-400" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6DDD0] bg-white/95 px-3 py-1 font-mono text-xs font-semibold text-[#1E1A16] shadow-sm">
+                    <Activity className="h-3.5 w-3.5 text-teal-600" />
                     <span>{EMOTION_LABELS[emotion]}</span>
                   </span>
-                  <span className="rounded-full border border-slate-700/70 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] tracking-wider text-slate-300 uppercase">
+                  <span className="rounded-full border border-[#E6DDD0] bg-[#F6F0E6]/95 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#4A4238] uppercase">
                     Living Room
                   </span>
                 </div>
@@ -1705,9 +1739,9 @@ export default function HomePage() {
                         disabled={Boolean(carePending)}
                         title={spot.hint}
                         aria-label={`${spot.label}: ${spot.hint}`}
-                        className={`group absolute z-20 inline-flex items-center gap-1.5 rounded-xl border bg-slate-950/80 px-2.5 py-1.5 backdrop-blur-md transition-all hover:scale-105 hover:bg-slate-900/95 focus:ring-2 focus:ring-cyan-400/50 focus:outline-none disabled:opacity-60 ${spot.posClass} ${spot.ringClass} ${
+                        className={`group absolute z-20 inline-flex items-center gap-1.5 rounded-xl border bg-[#FFFDF9]/95 px-2.5 py-1.5 shadow-sm backdrop-blur-md transition-all hover:scale-105 hover:bg-white focus:ring-2 focus:ring-teal-500/40 focus:outline-none disabled:opacity-60 ${spot.posClass} ${spot.ringClass} ${
                           isSpotActive
-                            ? "ring-2 ring-cyan-300/70 shadow-[0_0_20px_rgba(34,211,238,0.45)]"
+                            ? "ring-2 ring-teal-500/70 shadow-md"
                             : ""
                         }`}
                       >
@@ -1723,7 +1757,7 @@ export default function HomePage() {
                         <span className="font-mono text-[10px] font-semibold tracking-wide">
                           {spot.shortLabel}
                         </span>
-                        <span className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-slate-200 shadow-lg group-hover:block group-focus-visible:block">
+                        <span className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded-md border border-[#E6DDD0] bg-[#FFFDF9] px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-[#1E1A16] shadow-md group-hover:block group-focus-visible:block">
                           {spot.label}
                         </span>
                       </button>
@@ -1740,17 +1774,17 @@ export default function HomePage() {
                       <span
                         className={`animate-celebrate-ring absolute h-44 w-44 rounded-full border-2 ${
                           celebration.tone === "levelup"
-                            ? "border-amber-300/80 shadow-[0_0_30px_rgba(251,191,36,0.65)]"
+                            ? "border-amber-400 shadow-[0_0_24px_rgba(245,158,11,0.4)]"
                             : celebration.tone === "look"
-                              ? "border-violet-300/80 shadow-[0_0_30px_rgba(167,139,250,0.65)]"
-                              : "border-cyan-300/80 shadow-[0_0_30px_rgba(34,211,238,0.65)]"
+                              ? "border-violet-400 shadow-[0_0_24px_rgba(139,92,246,0.4)]"
+                              : "border-teal-400 shadow-[0_0_24px_rgba(20,184,166,0.4)]"
                         }`}
                       />
                       <span
                         className={`animate-celebrate-ring absolute h-32 w-32 rounded-full border ${
                           celebration.tone === "levelup"
-                            ? "border-fuchsia-300/70"
-                            : "border-emerald-300/70"
+                            ? "border-rose-400"
+                            : "border-emerald-400"
                         }`}
                         style={{ animationDelay: "0.12s" }}
                       />
@@ -1759,10 +1793,10 @@ export default function HomePage() {
                           key={idx}
                           className={`animate-celebrate-burst absolute top-1/2 left-1/2 h-2 w-2 rounded-full ${
                             celebration.tone === "levelup"
-                              ? "bg-amber-300"
+                              ? "bg-amber-400"
                               : celebration.tone === "look"
-                                ? "bg-violet-300"
-                                : "bg-cyan-300"
+                                ? "bg-violet-400"
+                                : "bg-teal-400"
                           }`}
                           style={
                             {
@@ -1774,12 +1808,12 @@ export default function HomePage() {
                         />
                       ))}
                       <span
-                        className={`animate-celebrate-toast absolute top-3 left-1/2 rounded-full border px-3 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase shadow-lg ${
+                        className={`animate-celebrate-toast absolute top-3 left-1/2 rounded-full border px-3 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase shadow-md ${
                           celebration.tone === "levelup"
-                            ? "border-amber-300/60 bg-amber-500/25 text-amber-100"
+                            ? "border-amber-300 bg-amber-50 text-amber-900"
                             : celebration.tone === "look"
-                              ? "border-violet-300/60 bg-violet-500/25 text-violet-100"
-                              : "border-cyan-300/60 bg-cyan-500/25 text-cyan-100"
+                              ? "border-violet-300 bg-violet-50 text-violet-900"
+                              : "border-teal-300 bg-teal-50 text-teal-900"
                         }`}
                       >
                         {celebration.label}
@@ -1799,19 +1833,19 @@ export default function HomePage() {
                   />
                 </div>
 
-                <p className="mt-3 rounded-xl border border-slate-800/80 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-300 backdrop-blur">
+                <p className="mt-3 rounded-xl border border-[#EAE1D3] bg-[#FBF8F3]/95 px-3.5 py-2 text-xs text-[#4A4238]">
                   {pet.personality_notes}
                 </p>
               </div>
             </section>
 
             {/* Tactile Arcade Care Action Dock */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-[0_10px_30px_-15px_rgba(2,6,23,0.9)] backdrop-blur-xl">
+            <section className="rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9] p-5 shadow-[0_12px_32px_-8px_rgba(62,46,30,0.09)]">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="font-mono text-xs tracking-wider text-slate-300 uppercase">
-                  Arcade Care Dock
+                <h2 className="font-mono text-xs font-semibold tracking-wider text-[#4A4238] uppercase">
+                  Studio Care Dock
                 </h2>
-                <span className="font-mono text-[10px] text-cyan-300/80 uppercase">
+                <span className="font-mono text-[10px] font-semibold text-teal-700 uppercase">
                   6 Protocols
                 </span>
               </div>
@@ -1826,26 +1860,24 @@ export default function HomePage() {
                       type="button"
                       onClick={() => handleCareAction(item.action)}
                       disabled={Boolean(carePending)}
-                      className={`group flex flex-col items-start rounded-xl border border-slate-800 border-b-4 bg-slate-950/85 px-3.5 py-3 text-left shadow-inner transition-all active:translate-y-0.5 active:border-b-2 ${item.accent} ${
-                        isActive
-                          ? "ring-2 ring-cyan-400/50"
-                          : ""
+                      className={`group flex flex-col items-start rounded-2xl border border-[#E6DDD0] border-b-4 bg-[#FBF8F3] px-3.5 py-3 text-left transition-all active:translate-y-0.5 active:border-b-2 ${item.accent} ${
+                        isActive ? "ring-2 ring-teal-400/60" : ""
                       } disabled:opacity-60`}
                     >
                       <div className="flex w-full items-center justify-between">
                         <span
-                          className={`flex h-8 w-8 items-center justify-center rounded-lg border ${item.iconBg}`}
+                          className={`flex h-8 w-8 items-center justify-center rounded-xl border ${item.iconBg}`}
                         >
                           <Icon className={`h-4 w-4 ${item.iconColor}`} />
                         </span>
                         {isBusy && (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-300" />
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600" />
                         )}
                       </div>
-                      <span className="mt-2.5 text-sm font-semibold text-white">
+                      <span className="mt-2.5 text-sm font-bold text-[#1E1A16]">
                         {item.label}
                       </span>
-                      <span className="font-mono text-[10px] text-slate-400">
+                      <span className="font-mono text-[10px] text-[#786E62]">
                         {item.hint}
                       </span>
                     </button>
@@ -1855,12 +1887,12 @@ export default function HomePage() {
             </section>
 
             {/* Telemetry & XP Bars */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 backdrop-blur-xl">
+            <section className="rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9] p-5 shadow-[0_12px_32px_-8px_rgba(62,46,30,0.09)]">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="font-mono text-xs tracking-wider text-slate-300 uppercase">
+                <h2 className="font-mono text-xs font-semibold tracking-wider text-[#4A4238] uppercase">
                   Live Telemetry
                 </h2>
-                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs text-cyan-300">
+                <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-teal-800">
                   {pet.xp} XP
                 </span>
               </div>
@@ -1873,35 +1905,35 @@ export default function HomePage() {
                       value: pet.hunger,
                       invert: false,
                       icon: Utensils,
-                      iconClass: "text-emerald-300",
+                      iconClass: "text-emerald-600",
                     },
                     {
                       label: "Energy",
                       value: pet.energy,
                       invert: false,
                       icon: BatteryCharging,
-                      iconClass: "text-amber-300",
+                      iconClass: "text-amber-600",
                     },
                     {
                       label: "Happiness",
                       value: pet.mood,
                       invert: false,
                       icon: Sparkles,
-                      iconClass: "text-sky-300",
+                      iconClass: "text-sky-600",
                     },
                     {
                       label: "Loneliness",
                       value: pet.loneliness,
                       invert: true,
                       icon: HeartHandshake,
-                      iconClass: "text-pink-300",
+                      iconClass: "text-rose-500",
                     },
                     {
                       label: "Trust",
                       value: pet.trust,
                       invert: false,
                       icon: ShieldCheck,
-                      iconClass: "text-cyan-300",
+                      iconClass: "text-teal-600",
                     },
                   ] as const
                 ).map((stat) => {
@@ -1909,18 +1941,18 @@ export default function HomePage() {
                   return (
                     <div key={stat.label}>
                       <div className="mb-1 flex items-center justify-between text-xs">
-                        <span className="inline-flex items-center gap-1.5 text-slate-300">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-[#4A4238]">
                           <StatIcon
                             className={`h-3.5 w-3.5 ${stat.iconClass}`}
                             aria-hidden="true"
                           />
                           <span>{stat.label}</span>
                         </span>
-                        <span className="font-mono text-slate-200">
+                        <span className="font-mono font-semibold text-[#1E1A16]">
                           {stat.value}%
                         </span>
                       </div>
-                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-950 p-0.5 ring-1 ring-slate-800/90">
+                      <div className="h-2.5 overflow-hidden rounded-full bg-[#EDE5D8] p-0.5 ring-1 ring-[#DFD5C7]">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${getBarColor(stat.value, stat.invert)}`}
                           style={{ width: `${stat.value}%` }}
@@ -1932,23 +1964,23 @@ export default function HomePage() {
               </div>
 
               {/* XP Evolution Progress */}
-              <div className="mt-5 border-t border-slate-800 pt-4">
+              <div className="mt-5 border-t border-[#EAE1D3] pt-4">
                 <div className="mb-1.5 flex items-center justify-between text-xs">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-cyan-200">
-                    <Award className="h-3.5 w-3.5 text-cyan-400" />
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-teal-800">
+                    <Award className="h-3.5 w-3.5 text-teal-600" />
                     {xpInfo.nextStage
                       ? `Evolution → ${xpInfo.nextStage}`
                       : "Final Form: MechaCore"}
                   </span>
-                  <span className="font-mono text-slate-400">
+                  <span className="font-mono text-[#786E62]">
                     {xpInfo.nextStage
                       ? `${xpInfo.remaining} XP left`
                       : "MAX STAGE"}
                   </span>
                 </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-slate-950 p-0.5 ring-1 ring-slate-800/90">
+                <div className="h-2.5 overflow-hidden rounded-full bg-[#EDE5D8] p-0.5 ring-1 ring-[#DFD5C7]">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-teal-500 via-emerald-400 to-amber-400 transition-all duration-500"
                     style={{ width: `${xpInfo.percent}%` }}
                   />
                 </div>
@@ -1959,11 +1991,11 @@ export default function HomePage() {
           {/* Right Column: AI Companion Chat + Switchable Knowledge Tabs */}
           <div className="space-y-6 lg:col-span-7">
             {/* Live Gemini AI Companion Chat */}
-            <section className="flex h-[430px] flex-col rounded-2xl border border-cyan-500/20 bg-slate-900/75 p-5 backdrop-blur-xl">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <section className="flex h-[430px] flex-col rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9] p-5 shadow-[0_12px_32px_-8px_rgba(62,46,30,0.09)]">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE1D3] pb-3">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-cyan-300" />
-                  <h2 className="font-mono text-xs tracking-wider text-slate-200 uppercase">
+                  <MessageSquare className="h-4 w-4 text-teal-600" />
+                  <h2 className="font-mono text-xs font-semibold tracking-wider text-[#1E1A16] uppercase">
                     Gemini AI Companion Link
                   </h2>
                 </div>
@@ -1975,10 +2007,10 @@ export default function HomePage() {
                     aria-label={
                       isListening ? "Stop voice input" : "Start voice input"
                     }
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition ${
+                    className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium transition ${
                       isListening
-                        ? "border-rose-400/50 bg-rose-500/15 text-rose-200"
-                        : "border-slate-700 bg-slate-950/80 text-slate-300 hover:border-cyan-400/40"
+                        ? "border-rose-300 bg-rose-50 text-rose-800"
+                        : "border-[#DFD5C7] bg-[#FBF8F3] text-[#4A4238] hover:border-teal-400 hover:text-teal-800"
                     }`}
                   >
                     {isListening ? (
@@ -1995,10 +2027,10 @@ export default function HomePage() {
                     aria-label={
                       ttsEnabled ? "Disable voice playback" : "Enable voice playback"
                     }
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition ${
+                    className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-medium transition ${
                       ttsEnabled
-                        ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-200"
-                        : "border-slate-700 bg-slate-950/80 text-slate-300 hover:border-cyan-400/40"
+                        ? "border-teal-300 bg-teal-50 text-teal-800"
+                        : "border-[#DFD5C7] bg-[#FBF8F3] text-[#4A4238] hover:border-teal-400 hover:text-teal-800"
                     }`}
                   >
                     {ttsEnabled ? (
@@ -2012,7 +2044,7 @@ export default function HomePage() {
               </div>
 
               {speechNotice && (
-                <p className="mb-2 rounded-lg border border-amber-500/30 bg-amber-950/40 px-3 py-1.5 text-xs text-amber-200">
+                <p className="mb-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900">
                   {speechNotice}
                 </p>
               )}
@@ -2028,8 +2060,8 @@ export default function HomePage() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                         msg.role === "user"
-                          ? "bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 text-cyan-50 ring-1 ring-cyan-400/30"
-                          : "border border-slate-800 bg-slate-950/85 text-slate-200"
+                          ? "bg-gradient-to-r from-teal-600 to-emerald-500 text-white shadow-sm"
+                          : "border border-[#E6DDD0] bg-[#FBF8F3] text-[#1E1A16]"
                       }`}
                     >
                       {msg.text}
@@ -2039,8 +2071,8 @@ export default function HomePage() {
 
                 {chatSending && (
                   <div className="flex justify-start">
-                    <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-slate-950/85 px-4 py-2.5 text-xs text-cyan-300">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <div className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DDD0] bg-[#FBF8F3] px-4 py-2.5 text-xs font-medium text-teal-800">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600" />
                       <span>{pet.name} is thinking...</span>
                     </div>
                   </div>
@@ -2056,12 +2088,12 @@ export default function HomePage() {
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder={`Message ${pet.name}...`}
                   disabled={chatSending}
-                  className="flex-1 rounded-xl border border-slate-700 bg-slate-950/85 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none"
+                  className="flex-1 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-4 py-2.5 text-sm text-[#1E1A16] placeholder-[#9C8F7E] focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={chatSending || !chatInput.trim()}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-105 disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
                   <span className="hidden sm:inline">Send</span>
@@ -2070,11 +2102,11 @@ export default function HomePage() {
             </section>
 
             {/* Switchable Tabs */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 backdrop-blur-xl">
+            <section className="rounded-3xl border border-[#E6DDD0] bg-[#FFFDF9] p-5 shadow-[0_12px_32px_-8px_rgba(62,46,30,0.09)]">
               <div
                 role="tablist"
                 aria-label="Companion insights"
-                className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl border border-slate-800 bg-slate-950/80 p-1 sm:grid-cols-5"
+                className="mb-4 grid grid-cols-2 gap-1.5 rounded-2xl border border-[#E6DDD0] bg-[#F3ECE1] p-1 sm:grid-cols-5"
               >
                 {(
                   [
@@ -2099,10 +2131,10 @@ export default function HomePage() {
                           setHoverCustomization(null);
                         }
                       }}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition ${
                         selected
-                          ? "bg-cyan-500/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]"
-                          : "text-slate-400 hover:text-slate-200"
+                          ? "border border-[#E6DDD0] bg-white text-[#1E1A16] shadow-sm"
+                          : "text-[#786E62] hover:text-[#1E1A16]"
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -2114,9 +2146,9 @@ export default function HomePage() {
 
               {activeTab === "dna" && (
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between text-xs text-slate-400">
+                  <div className="flex items-center justify-between text-xs text-[#786E62]">
                     <span>Adaptive neural traits shaped by care actions</span>
-                    <span className="font-mono text-cyan-300 uppercase">
+                    <span className="font-mono font-semibold text-teal-800 uppercase">
                       Dominant: {dominantTrait}
                     </span>
                   </div>
@@ -2136,19 +2168,19 @@ export default function HomePage() {
                         return (
                           <div key={trait.key}>
                             <div className="mb-1 flex items-center justify-between text-xs">
-                              <span className="font-medium text-slate-200">
+                              <span className="font-semibold text-[#1E1A16]">
                                 {trait.label}{" "}
                                 {isDominant && (
-                                  <span className="ml-1 rounded bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">
+                                  <span className="ml-1 rounded-md bg-teal-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-teal-800">
                                     PRIMARY
                                   </span>
                                 )}
                               </span>
-                              <span className="font-mono text-slate-300">
+                              <span className="font-mono font-semibold text-[#4A4238]">
                                 {value}/100
                               </span>
                             </div>
-                            <div className="h-2 overflow-hidden rounded-full bg-slate-950">
+                            <div className="h-2 overflow-hidden rounded-full bg-[#EDE5D8]">
                               <div
                                 className={`h-full rounded-full transition-all duration-500 ${trait.barClass}`}
                                 style={{ width: `${value}%` }}
@@ -2165,65 +2197,65 @@ export default function HomePage() {
               {activeTab === "memories" && (
                 <div className="space-y-4">
                   {/* Time Capsule Summary Card */}
-                  <div className="rounded-xl border border-cyan-500/25 bg-gradient-to-br from-slate-950/90 via-slate-900/90 to-indigo-950/50 p-4">
+                  <div className="rounded-2xl border border-[#E6DDD0] bg-gradient-to-br from-[#FFFDF9] via-[#FBF6EE] to-teal-50/45 p-4">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-                        <h3 className="font-mono text-xs font-semibold tracking-wider text-cyan-200 uppercase">
+                        <Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                        <h3 className="font-mono text-xs font-bold tracking-wider text-teal-800 uppercase">
                           Time Capsule
                         </h3>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-pink-400/35 bg-pink-500/15 px-2.5 py-0.5 font-mono text-[11px] text-pink-200">
-                        <HeartHandshake className="h-3 w-3" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-rose-800">
+                        <HeartHandshake className="h-3 w-3 text-rose-600" aria-hidden="true" />
                         <span>{relationship.level}</span>
                       </span>
                     </div>
 
                     <div className="mb-3">
                       <div className="mb-1 flex items-center justify-between text-[11px]">
-                        <span className="text-slate-300">
+                        <span className="font-medium text-[#4A4238]">
                           Relationship Progression
                         </span>
-                        <span className="font-mono text-pink-200">
+                        <span className="font-mono font-semibold text-rose-700">
                           {relationship.nextThreshold === null
                             ? "MAX BOND"
                             : `${relationship.progressPercent}% to next milestone`}
                         </span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-950">
+                      <div className="h-2 overflow-hidden rounded-full bg-[#EDE5D8]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-400 transition-all duration-500"
+                          className="h-full rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-teal-500 transition-all duration-500"
                           style={{ width: `${relationship.progressPercent}%` }}
                         />
                       </div>
                     </div>
 
                     <div className="grid gap-2.5 sm:grid-cols-3">
-                      <div className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-2.5">
-                        <p className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                      <div className="rounded-xl border border-[#EAE1D3] bg-white/90 p-2.5">
+                        <p className="font-mono text-[10px] font-semibold tracking-wider text-[#786E62] uppercase">
                           Dominant DNA
                         </p>
-                        <p className="mt-1 text-xs font-medium text-cyan-200">
+                        <p className="mt-1 text-xs font-semibold text-teal-800">
                           {topTraits
                             .map((t) => `${t.trait} ${t.score}`)
                             .join(" • ")}
                         </p>
                       </div>
 
-                      <div className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-2.5">
-                        <p className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                      <div className="rounded-xl border border-[#EAE1D3] bg-white/90 p-2.5">
+                        <p className="font-mono text-[10px] font-semibold tracking-wider text-[#786E62] uppercase">
                           Total Memories
                         </p>
-                        <p className="mt-1 font-mono text-xs font-semibold text-white">
+                        <p className="mt-1 font-mono text-xs font-bold text-[#1E1A16]">
                           {memories.length} / 25
                         </p>
                       </div>
 
-                      <div className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-2.5">
-                        <p className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                      <div className="rounded-xl border border-[#EAE1D3] bg-white/90 p-2.5">
+                        <p className="font-mono text-[10px] font-semibold tracking-wider text-[#786E62] uppercase">
                           Offline Adventures
                         </p>
-                        <p className="mt-1 truncate text-xs font-medium text-emerald-300">
+                        <p className="mt-1 truncate text-xs font-semibold text-emerald-700">
                           {adventures.length > 0
                             ? `${adventures.length} • ${adventures[0].title}`
                             : "0 logged yet"}
@@ -2234,7 +2266,7 @@ export default function HomePage() {
 
                   <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
                     {memories.length === 0 ? (
-                      <p className="py-6 text-center text-sm text-slate-400">
+                      <p className="py-6 text-center text-sm text-[#786E62]">
                         No memories logged yet. Interact with {pet.name} to
                         create your first milestone!
                       </p>
@@ -2242,20 +2274,20 @@ export default function HomePage() {
                       memories.map((memory) => (
                         <div
                           key={memory.id}
-                          className="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5"
+                          className="rounded-2xl border border-[#EAE1D3] bg-[#FBF8F3] p-3.5"
                         >
                           <div className="mb-1 flex items-center justify-between gap-2">
-                            <span className="text-sm font-semibold text-white">
+                            <span className="text-sm font-bold text-[#1E1A16]">
                               {memory.title}
                             </span>
-                            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase">
+                            <span className="rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-800 uppercase">
                               {memory.type}
                             </span>
                           </div>
-                          <p className="text-xs leading-relaxed text-slate-300">
+                          <p className="text-xs leading-relaxed text-[#4A4238]">
                             {memory.summary}
                           </p>
-                          <p className="mt-1.5 font-mono text-[10px] text-slate-500">
+                          <p className="mt-1.5 font-mono text-[10px] text-[#786E62]">
                             {formatTimestamp(memory.timestamp)}
                           </p>
                         </div>
@@ -2268,7 +2300,7 @@ export default function HomePage() {
               {activeTab === "adventures" && (
                 <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
                   {adventures.length === 0 ? (
-                    <p className="py-6 text-center text-sm text-slate-400">
+                    <p className="py-6 text-center text-sm text-[#786E62]">
                       When you return after at least 2 minutes away,{" "}
                       {pet.name}&apos;s solo room adventures will appear here.
                     </p>
@@ -2276,20 +2308,20 @@ export default function HomePage() {
                     adventures.map((adv) => (
                       <div
                         key={adv.id}
-                        className="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5"
+                        className="rounded-2xl border border-[#EAE1D3] bg-[#FBF8F3] p-3.5"
                       >
                         <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-white">
+                          <span className="text-sm font-bold text-[#1E1A16]">
                             {adv.title}
                           </span>
-                          <span className="font-mono text-[11px] text-cyan-300">
+                          <span className="font-mono text-[11px] font-semibold text-teal-700">
                             {adv.elapsedMinutes}m away • +{adv.xpEarned} XP
                           </span>
                         </div>
-                        <p className="text-xs leading-relaxed text-slate-300">
+                        <p className="text-xs leading-relaxed text-[#4A4238]">
                           {adv.summary}
                         </p>
-                        <p className="mt-1.5 font-mono text-[10px] text-slate-500">
+                        <p className="mt-1.5 font-mono text-[10px] text-[#786E62]">
                           Trait: {adv.dominantTrait} •{" "}
                           {formatTimestamp(adv.timestamp)}
                         </p>
@@ -2336,14 +2368,14 @@ export default function HomePage() {
               {activeTab === "leaderboard" && (
                 <div>
                   <div className="mb-3 flex items-center justify-between">
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[#786E62]">
                       Top 10 happiest &amp; highest-XP public companions
                     </span>
                     <button
                       type="button"
                       onClick={fetchLeaderboard}
                       disabled={leaderboardLoading}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950/80 px-2.5 py-1 text-xs text-slate-300 hover:border-cyan-400/40"
+                      className="inline-flex items-center gap-1 rounded-xl border border-[#DFD5C7] bg-[#FBF8F3] px-2.5 py-1 text-xs font-semibold text-[#4A4238] hover:border-teal-400 hover:text-teal-800"
                     >
                       <RefreshCw
                         className={`h-3 w-3 ${leaderboardLoading ? "animate-spin" : ""}`}
@@ -2353,7 +2385,7 @@ export default function HomePage() {
                   </div>
 
                   {leaderboard.length === 0 ? (
-                    <p className="py-6 text-center text-sm text-slate-400">
+                    <p className="py-6 text-center text-sm text-[#786E62]">
                       Leaderboard has no public companions yet.
                     </p>
                   ) : (
@@ -2361,35 +2393,35 @@ export default function HomePage() {
                       {leaderboard.map((entry) => (
                         <div
                           key={entry.id}
-                          className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 ${
+                          className={`flex items-center justify-between rounded-2xl border px-3.5 py-2.5 ${
                             entry.id === pet.id
-                              ? "border-cyan-400/45 bg-cyan-500/10"
-                              : "border-slate-800 bg-slate-950/75"
+                              ? "border-teal-400 bg-teal-50/75"
+                              : "border-[#EAE1D3] bg-[#FBF8F3]"
                           }`}
                         >
                           <div className="flex items-center gap-3">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-cyan-300">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-teal-200 bg-white font-mono text-xs font-bold text-teal-800">
                               #{entry.rank}
                             </span>
                             <div>
-                              <p className="text-sm font-semibold text-white">
+                              <p className="text-sm font-bold text-[#1E1A16]">
                                 {entry.name}{" "}
                                 {entry.id === pet.id && (
-                                  <span className="ml-1 font-mono text-[10px] text-cyan-300">
+                                  <span className="ml-1 font-mono text-[10px] font-semibold text-teal-700">
                                     (YOU)
                                   </span>
                                 )}
                               </p>
-                              <p className="text-[11px] text-slate-400">
+                              <p className="text-[11px] text-[#786E62]">
                                 {entry.stage} • {entry.dominantTrait}
                               </p>
                             </div>
                           </div>
                           <div className="text-right font-mono text-xs">
-                            <p className="text-emerald-300">
+                            <p className="font-semibold text-emerald-700">
                               {entry.mood}% Mood
                             </p>
-                            <p className="text-[11px] text-slate-400">
+                            <p className="text-[11px] text-[#786E62]">
                               {entry.xp} XP
                             </p>
                           </div>
