@@ -51,6 +51,8 @@ import {
   DEFAULT_CUSTOMIZATION,
   getDominantTrait,
   getEvolutionStage,
+  getRelationshipLevel,
+  getTopPersonalityTraits,
   normalizeAdventures,
   normalizeCustomization,
   normalizeMemories,
@@ -1287,6 +1289,8 @@ export default function HomePage() {
   // 5. Hatched Living Room & Dashboard
   const dna = normalizePersonality(pet.personality);
   const dominantTrait = getDominantTrait(dna);
+  const topTraits = getTopPersonalityTraits(dna, 2);
+  const relationship = getRelationshipLevel(pet.trust, pet.xp);
   const memories = normalizeMemories(pet.memories).slice().reverse();
   const adventures = normalizeAdventures(pet.adventures).slice().reverse();
   const xpInfo = getXpProgress(pet.xp);
@@ -1311,10 +1315,14 @@ export default function HomePage() {
               <Bot className="h-5 w-5 text-cyan-300" aria-hidden="true" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-lg font-bold text-white">{pet.name}</h1>
                 <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-cyan-200">
                   {xpInfo.stage}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-pink-400/35 bg-pink-500/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-pink-200">
+                  <HeartHandshake className="h-3 w-3" aria-hidden="true" />
+                  <span>{relationship.level}</span>
                 </span>
               </div>
               <p className="font-mono text-[11px] text-slate-400">
@@ -1747,35 +1755,105 @@ export default function HomePage() {
               )}
 
               {activeTab === "memories" && (
-                <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
-                  {memories.length === 0 ? (
-                    <p className="py-6 text-center text-sm text-slate-400">
-                      No memories logged yet. Interact with {pet.name} to create
-                      your first milestone!
-                    </p>
-                  ) : (
-                    memories.map((memory) => (
-                      <div
-                        key={memory.id}
-                        className="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5"
-                      >
-                        <div className="mb-1 flex items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-white">
-                            {memory.title}
-                          </span>
-                          <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase">
-                            {memory.type}
-                          </span>
-                        </div>
-                        <p className="text-xs leading-relaxed text-slate-300">
-                          {memory.summary}
+                <div className="space-y-4">
+                  {/* Time Capsule Summary Card */}
+                  <div className="rounded-xl border border-cyan-500/25 bg-gradient-to-br from-slate-950/90 via-slate-900/90 to-indigo-950/50 p-4">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                        <h3 className="font-mono text-xs font-semibold tracking-wider text-cyan-200 uppercase">
+                          Time Capsule
+                        </h3>
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-pink-400/35 bg-pink-500/15 px-2.5 py-0.5 font-mono text-[11px] text-pink-200">
+                        <HeartHandshake className="h-3 w-3" aria-hidden="true" />
+                        <span>{relationship.level}</span>
+                      </span>
+                    </div>
+
+                    <div className="mb-3">
+                      <div className="mb-1 flex items-center justify-between text-[11px]">
+                        <span className="text-slate-300">
+                          Relationship Progression
+                        </span>
+                        <span className="font-mono text-pink-200">
+                          {relationship.nextThreshold === null
+                            ? "MAX BOND"
+                            : `${relationship.progressPercent}% to next milestone`}
+                        </span>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-slate-950">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-400 transition-all duration-500"
+                          style={{ width: `${relationship.progressPercent}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid gap-2.5 sm:grid-cols-3">
+                      <div className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-2.5">
+                        <p className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                          Dominant DNA
                         </p>
-                        <p className="mt-1.5 font-mono text-[10px] text-slate-500">
-                          {formatTimestamp(memory.timestamp)}
+                        <p className="mt-1 text-xs font-medium text-cyan-200">
+                          {topTraits
+                            .map((t) => `${t.trait} ${t.score}`)
+                            .join(" • ")}
                         </p>
                       </div>
-                    ))
-                  )}
+
+                      <div className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-2.5">
+                        <p className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                          Total Memories
+                        </p>
+                        <p className="mt-1 font-mono text-xs font-semibold text-white">
+                          {memories.length} / 25
+                        </p>
+                      </div>
+
+                      <div className="rounded-lg border border-slate-800/90 bg-slate-950/75 p-2.5">
+                        <p className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                          Offline Adventures
+                        </p>
+                        <p className="mt-1 truncate text-xs font-medium text-emerald-300">
+                          {adventures.length > 0
+                            ? `${adventures.length} • ${adventures[0].title}`
+                            : "0 logged yet"}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+                    {memories.length === 0 ? (
+                      <p className="py-6 text-center text-sm text-slate-400">
+                        No memories logged yet. Interact with {pet.name} to
+                        create your first milestone!
+                      </p>
+                    ) : (
+                      memories.map((memory) => (
+                        <div
+                          key={memory.id}
+                          className="rounded-xl border border-slate-800 bg-slate-950/75 p-3.5"
+                        >
+                          <div className="mb-1 flex items-center justify-between gap-2">
+                            <span className="text-sm font-semibold text-white">
+                              {memory.title}
+                            </span>
+                            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300 uppercase">
+                              {memory.type}
+                            </span>
+                          </div>
+                          <p className="text-xs leading-relaxed text-slate-300">
+                            {memory.summary}
+                          </p>
+                          <p className="mt-1.5 font-mono text-[10px] text-slate-500">
+                            {formatTimestamp(memory.timestamp)}
+                          </p>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
               )}
 

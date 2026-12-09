@@ -404,6 +404,25 @@ export function getDominantTrait(personality: unknown): PersonalityTrait {
   return bestTrait;
 }
 
+/**
+ * Returns the top `count` Personality DNA traits ordered from highest to lowest score.
+ */
+export function getTopPersonalityTraits(
+  personality: unknown,
+  count: number = 2
+): Array<{ trait: PersonalityTrait; score: number }> {
+  const dna = normalizePersonality(personality);
+  const safeCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+  return PERSONALITY_TRAITS.map((trait, index) => ({
+    trait,
+    score: dna[trait],
+    index,
+  }))
+    .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.index - a.index))
+    .slice(0, safeCount)
+    .map(({ trait, score }) => ({ trait, score }));
+}
+
 const TRAIT_DESCRIPTIONS: Record<PersonalityTrait, string> = {
   curiosity: "Curious scanner of hidden circuits and glowing mysteries",
   playfulness: "Playful spark-chaser who loves energetic games",
@@ -960,4 +979,73 @@ export function getEmotionalWeather(
     return "sunny";
   }
   return "calm";
+}
+
+export type RelationshipLevel =
+  | "Stranger"
+  | "Acquaintance"
+  | "Friend"
+  | "Close Friend"
+  | "Best Friend"
+  | "Lifelong Companion";
+
+export interface RelationshipProgress {
+  level: RelationshipLevel;
+  nextThreshold: number | null;
+  progressPercent: number;
+}
+
+const RELATIONSHIP_TIERS: ReadonlyArray<{
+  level: RelationshipLevel;
+  min: number;
+  nextThreshold: number | null;
+}> = [
+  { level: "Stranger", min: 0, nextThreshold: 50 },
+  { level: "Acquaintance", min: 50, nextThreshold: 100 },
+  { level: "Friend", min: 100, nextThreshold: 160 },
+  { level: "Close Friend", min: 160, nextThreshold: 230 },
+  { level: "Best Friend", min: 230, nextThreshold: 320 },
+  { level: "Lifelong Companion", min: 320, nextThreshold: null },
+];
+
+/**
+ * Computes the companion's relationship milestone tier and progress toward the
+ * next tier from `trust` (0-100) and `xp`.
+ */
+export function getRelationshipLevel(
+  trust: number,
+  xp: number
+): RelationshipProgress {
+  const safeTrust = clampInput(trust);
+  const safeXp = Number.isFinite(xp) ? Math.max(0, Math.round(xp)) : 0;
+  const bondScore = Math.round(safeTrust * 1.5 + safeXp);
+
+  for (let i = RELATIONSHIP_TIERS.length - 1; i >= 0; i -= 1) {
+    const tier = RELATIONSHIP_TIERS[i];
+    if (bondScore >= tier.min) {
+      if (tier.nextThreshold === null) {
+        return {
+          level: tier.level,
+          nextThreshold: null,
+          progressPercent: 100,
+        };
+      }
+      const span = tier.nextThreshold - tier.min;
+      const progressPercent = Math.min(
+        100,
+        Math.max(0, Math.round(((bondScore - tier.min) / span) * 100))
+      );
+      return {
+        level: tier.level,
+        nextThreshold: tier.nextThreshold,
+        progressPercent,
+      };
+    }
+  }
+
+  return {
+    level: "Stranger",
+    nextThreshold: 50,
+    progressPercent: 0,
+  };
 }
