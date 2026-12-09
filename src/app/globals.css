@@ -212,6 +212,59 @@ body {
   animation: starTwinkle 2.8s ease-in-out infinite;
 }
 
+@keyframes celebrateRing {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes celebrateBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) scale(0.35);
+  }
+}
+
+@keyframes celebrateToast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.96);
+  }
+}
+
 .animate-lightning-flash {
   animation: lightningFlash 6s ease-in-out infinite;
+}
+
+.animate-celebrate-ring {
+  animation: celebrateRing 0.95s ease-out forwards;
+}
+
+.animate-celebrate-burst {
+  animation: celebrateBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-celebrate-toast {
+  animation: celebrateToast 1.05s ease-out forwards;
 }

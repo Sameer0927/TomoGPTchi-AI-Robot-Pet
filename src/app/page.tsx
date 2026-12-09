@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type FormEvent,
 } from "react";
 import Link from "next/link";
@@ -281,6 +282,206 @@ const TRAIT_META: ReadonlyArray<{
   { key: "confidence", label: "Confidence", barClass: "bg-amber-400" },
 ];
 
+const ROOM_HOTSPOTS: ReadonlyArray<{
+  action: CareAction;
+  label: string;
+  shortLabel: string;
+  hint: string;
+  icon: typeof Utensils;
+  posClass: string;
+  ringClass: string;
+  dotClass: string;
+}> = [
+  {
+    action: "feed",
+    label: "Food Dispenser",
+    shortLabel: "Dispenser",
+    hint: "Dispense cyber-nutrients (+30 Hunger)",
+    icon: Utensils,
+    posClass: "top-2 left-2",
+    ringClass: "border-emerald-400/35 hover:border-emerald-400/75 text-emerald-200",
+    dotClass: "bg-emerald-400",
+  },
+  {
+    action: "charge",
+    label: "Charging Dock",
+    shortLabel: "Charge Dock",
+    hint: "Rapid battery recharge (+35 Energy)",
+    icon: BatteryCharging,
+    posClass: "top-2 right-2",
+    ringClass: "border-amber-400/35 hover:border-amber-400/75 text-amber-200",
+    dotClass: "bg-amber-400",
+  },
+  {
+    action: "play",
+    label: "Holo-Toy",
+    shortLabel: "Holo-Toy",
+    hint: "Launch holographic laser play (+25 Mood)",
+    icon: Gamepad2,
+    posClass: "bottom-2 left-2",
+    ringClass: "border-sky-400/35 hover:border-sky-400/75 text-sky-200",
+    dotClass: "bg-sky-400",
+  },
+  {
+    action: "sleep",
+    label: "Sleep Pod",
+    shortLabel: "Sleep Pod",
+    hint: "Deep diagnostic rest (+40 Energy)",
+    icon: Moon,
+    posClass: "bottom-2 right-2",
+    ringClass: "border-violet-400/35 hover:border-violet-400/75 text-violet-200",
+    dotClass: "bg-violet-400",
+  },
+];
+
+const CELEBRATION_SPARKS: ReadonlyArray<{
+  tx: string;
+  ty: string;
+  delay: string;
+}> = [
+  { tx: "0px", ty: "-86px", delay: "0s" },
+  { tx: "62px", ty: "-62px", delay: "0.04s" },
+  { tx: "88px", ty: "0px", delay: "0.08s" },
+  { tx: "62px", ty: "62px", delay: "0.03s" },
+  { tx: "0px", ty: "86px", delay: "0.06s" },
+  { tx: "-62px", ty: "62px", delay: "0.02s" },
+  { tx: "-88px", ty: "0px", delay: "0.07s" },
+  { tx: "-62px", ty: "-62px", delay: "0.05s" },
+];
+
+type CelebrationTone = "care" | "look" | "levelup";
+
+function PersonalityRadarChart({
+  dna,
+  dominantTrait,
+}: {
+  dna: Record<PersonalityTrait, number>;
+  dominantTrait: PersonalityTrait;
+}) {
+  const cx = 120;
+  const cy = 120;
+  const maxRadius = 66;
+  const ringLevels = [25, 50, 75, 100] as const;
+
+  const getPoint = (index: number, pct: number) => {
+    const angle = -Math.PI / 2 + (index * 2 * Math.PI) / TRAIT_META.length;
+    const r = (Math.min(100, Math.max(0, pct)) / 100) * maxRadius;
+    return {
+      x: Number((cx + r * Math.cos(angle)).toFixed(1)),
+      y: Number((cy + r * Math.sin(angle)).toFixed(1)),
+    };
+  };
+
+  const dataPoints = TRAIT_META.map((trait, index) => {
+    const pt = getPoint(index, dna[trait.key]);
+    const labelPt = getPoint(index, 128);
+    return { trait, score: dna[trait.key], pt, labelPt };
+  });
+
+  const dataPolygonPoints = dataPoints
+    .map((item) => `${item.pt.x},${item.pt.y}`)
+    .join(" ");
+
+  return (
+    <div className="flex flex-col items-center rounded-xl border border-slate-800/90 bg-slate-950/75 p-3">
+      <svg
+        viewBox="0 0 240 240"
+        className="h-52 w-52 overflow-visible sm:h-56 sm:w-56"
+        role="img"
+        aria-label={`Personality DNA radar chart: ${TRAIT_META.map((t) => `${t.label} ${dna[t.key]}`).join(", ")}`}
+      >
+        <defs>
+          <radialGradient id="dnaRadarFill" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#6366f1" stopOpacity="0.22" />
+          </radialGradient>
+        </defs>
+
+        {/* Concentric pentagon rings */}
+        {ringLevels.map((lvl) => {
+          const ringPts = TRAIT_META.map((_, idx) => {
+            const p = getPoint(idx, lvl);
+            return `${p.x},${p.y}`;
+          }).join(" ");
+          return (
+            <polygon
+              key={lvl}
+              points={ringPts}
+              fill="none"
+              stroke="#334155"
+              strokeWidth={lvl === 100 ? "1.3" : "0.8"}
+              strokeDasharray={lvl === 100 ? undefined : "3 3"}
+            />
+          );
+        })}
+
+        {/* Radial spokes */}
+        {TRAIT_META.map((trait, idx) => {
+          const outer = getPoint(idx, 100);
+          return (
+            <line
+              key={trait.key}
+              x1={cx}
+              y1={cy}
+              x2={outer.x}
+              y2={outer.y}
+              stroke="#334155"
+              strokeWidth="0.9"
+            />
+          );
+        })}
+
+        {/* Data polygon */}
+        <polygon
+          points={dataPolygonPoints}
+          fill="url(#dnaRadarFill)"
+          stroke="#22d3ee"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+
+        {/* Vertex nodes & labels */}
+        {dataPoints.map(({ trait, score, pt, labelPt }) => {
+          const isDom = dominantTrait === trait.key;
+          return (
+            <g key={trait.key}>
+              {isDom && (
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="7"
+                  fill="#22d3ee"
+                  opacity="0.28"
+                />
+              )}
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r={isDom ? "4" : "3"}
+                fill={isDom ? "#67e8f9" : "#22d3ee"}
+                stroke="#020617"
+                strokeWidth="1.2"
+              />
+              <text
+                x={labelPt.x}
+                y={labelPt.y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                fill={isDom ? "#67e8f9" : "#94a3b8"}
+                fontSize="9.5"
+                fontFamily="monospace"
+                fontWeight={isDom ? "700" : "500"}
+              >
+                {trait.label.slice(0, 5).toUpperCase()} {score}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 function formatTimestamp(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
@@ -359,10 +560,19 @@ export default function HomePage() {
   const [hatching, setHatching] = useState(false);
   const [hatchError, setHatchError] = useState<string | null>(null);
 
-  // Care actions state
+  // Care actions & celebration state
   const [carePending, setCarePending] = useState<CareAction | null>(null);
   const [activeAction, setActiveAction] = useState<CareAction | null>(null);
+  const [celebration, setCelebration] = useState<{
+    id: number;
+    tone: CelebrationTone;
+    label: string;
+  } | null>(null);
   const actionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const celebrationSeqRef = useRef(0);
+  const celebrationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null
+  );
 
   // Chat & speech state
   const [chatInput, setChatInput] = useState("");
@@ -520,6 +730,9 @@ export default function HomePage() {
       if (actionTimerRef.current) {
         clearTimeout(actionTimerRef.current);
       }
+      if (celebrationTimerRef.current) {
+        clearTimeout(celebrationTimerRef.current);
+      }
       if (talkingTimerRef.current) {
         clearTimeout(talkingTimerRef.current);
       }
@@ -606,6 +819,18 @@ export default function HomePage() {
     }
   }
 
+  function triggerCelebration(tone: CelebrationTone, label: string) {
+    celebrationSeqRef.current += 1;
+    const id = celebrationSeqRef.current;
+    setCelebration({ id, tone, label });
+    if (celebrationTimerRef.current) {
+      clearTimeout(celebrationTimerRef.current);
+    }
+    celebrationTimerRef.current = setTimeout(() => {
+      setCelebration((prev) => (prev?.id === id ? null : prev));
+    }, 1100);
+  }
+
   async function handleCareAction(action: CareAction) {
     if (carePending) {
       return;
@@ -640,12 +865,31 @@ export default function HomePage() {
         return;
       }
 
+      const prevStage = pet ? getEvolutionStage(pet.xp) : null;
+      const prevRelLevel = pet
+        ? getRelationshipLevel(pet.trust, pet.xp).level
+        : null;
+      const nextStage = getEvolutionStage(data.pet.xp);
+      const nextRelLevel = getRelationshipLevel(
+        data.pet.trust,
+        data.pet.xp
+      ).level;
+
       setPet(data.pet);
       setDraftName(data.pet.name);
       setDraftCustomization(normalizeCustomization(data.pet.customization));
       setEmotion(data.emotion ?? "happy");
       setWeather(data.weather ?? "calm");
       setActiveAction(action);
+
+      if (
+        (prevStage && nextStage !== prevStage) ||
+        (prevRelLevel && nextRelLevel !== prevRelLevel)
+      ) {
+        triggerCelebration("levelup", "LEVEL UP!");
+      } else {
+        triggerCelebration("care", "+XP SYNCED!");
+      }
 
       if (actionTimerRef.current) {
         clearTimeout(actionTimerRef.current);
@@ -713,6 +957,7 @@ export default function HomePage() {
       setEmotion(data.emotion ?? emotion);
       setWeather(data.weather ?? weather);
       setCustomNotice("Chassis look and designation saved!");
+      triggerCelebration("look", "LOOK EQUIPPED!");
       await fetchLeaderboard();
     } catch {
       setCustomError("Customization link failed. Please try again.");
@@ -1446,16 +1691,113 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                <RobotPet
-                  stage={xpInfo.stage}
-                  emotion={emotion}
-                  activeAction={activeAction}
-                  isTalking={isTalking}
-                  name={previewPetName}
-                  size="lg"
-                  customization={activeCustomization}
-                  showPedestal
-                />
+                <div className="relative my-2 flex w-full items-center justify-center py-6 sm:py-4">
+                  {/* 4 Clickable Interactive Room Hotspots */}
+                  {ROOM_HOTSPOTS.map((spot) => {
+                    const SpotIcon = spot.icon;
+                    const isSpotActive = activeAction === spot.action;
+                    const isSpotBusy = carePending === spot.action;
+                    return (
+                      <button
+                        key={spot.action}
+                        type="button"
+                        onClick={() => handleCareAction(spot.action)}
+                        disabled={Boolean(carePending)}
+                        title={spot.hint}
+                        aria-label={`${spot.label}: ${spot.hint}`}
+                        className={`group absolute z-20 inline-flex items-center gap-1.5 rounded-xl border bg-slate-950/80 px-2.5 py-1.5 backdrop-blur-md transition-all hover:scale-105 hover:bg-slate-900/95 focus:ring-2 focus:ring-cyan-400/50 focus:outline-none disabled:opacity-60 ${spot.posClass} ${spot.ringClass} ${
+                          isSpotActive
+                            ? "ring-2 ring-cyan-300/70 shadow-[0_0_20px_rgba(34,211,238,0.45)]"
+                            : ""
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 rounded-full ${spot.dotClass} ${isSpotActive ? "animate-ping" : ""}`}
+                        />
+                        {isSpotBusy ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <SpotIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        <span className="font-mono text-[10px] font-semibold tracking-wide">
+                          {spot.shortLabel}
+                        </span>
+                        <span className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 rounded-md border border-slate-700 bg-slate-950 px-2 py-0.5 font-mono text-[10px] whitespace-nowrap text-slate-200 shadow-lg group-hover:block group-focus-visible:block">
+                          {spot.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+
+                  {/* Celebration Micro-Animation Overlay */}
+                  {celebration && (
+                    <div
+                      key={celebration.id}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+                    >
+                      <span
+                        className={`animate-celebrate-ring absolute h-44 w-44 rounded-full border-2 ${
+                          celebration.tone === "levelup"
+                            ? "border-amber-300/80 shadow-[0_0_30px_rgba(251,191,36,0.65)]"
+                            : celebration.tone === "look"
+                              ? "border-violet-300/80 shadow-[0_0_30px_rgba(167,139,250,0.65)]"
+                              : "border-cyan-300/80 shadow-[0_0_30px_rgba(34,211,238,0.65)]"
+                        }`}
+                      />
+                      <span
+                        className={`animate-celebrate-ring absolute h-32 w-32 rounded-full border ${
+                          celebration.tone === "levelup"
+                            ? "border-fuchsia-300/70"
+                            : "border-emerald-300/70"
+                        }`}
+                        style={{ animationDelay: "0.12s" }}
+                      />
+                      {CELEBRATION_SPARKS.map((spark, idx) => (
+                        <span
+                          key={idx}
+                          className={`animate-celebrate-burst absolute top-1/2 left-1/2 h-2 w-2 rounded-full ${
+                            celebration.tone === "levelup"
+                              ? "bg-amber-300"
+                              : celebration.tone === "look"
+                                ? "bg-violet-300"
+                                : "bg-cyan-300"
+                          }`}
+                          style={
+                            {
+                              "--tx": spark.tx,
+                              "--ty": spark.ty,
+                              animationDelay: spark.delay,
+                            } as CSSProperties
+                          }
+                        />
+                      ))}
+                      <span
+                        className={`animate-celebrate-toast absolute top-3 left-1/2 rounded-full border px-3 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase shadow-lg ${
+                          celebration.tone === "levelup"
+                            ? "border-amber-300/60 bg-amber-500/25 text-amber-100"
+                            : celebration.tone === "look"
+                              ? "border-violet-300/60 bg-violet-500/25 text-violet-100"
+                              : "border-cyan-300/60 bg-cyan-500/25 text-cyan-100"
+                        }`}
+                      >
+                        {celebration.label}
+                      </span>
+                    </div>
+                  )}
+
+                  <RobotPet
+                    stage={xpInfo.stage}
+                    emotion={emotion}
+                    activeAction={activeAction}
+                    isTalking={isTalking}
+                    name={previewPetName}
+                    size="lg"
+                    customization={activeCustomization}
+                    showPedestal
+                  />
+                </div>
 
                 <p className="mt-3 rounded-xl border border-slate-800/80 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-300 backdrop-blur">
                   {pet.personality_notes}
@@ -1771,40 +2113,52 @@ export default function HomePage() {
               </div>
 
               {activeTab === "dna" && (
-                <div className="space-y-3.5">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>Adaptive neural traits shaped by care actions</span>
                     <span className="font-mono text-cyan-300 uppercase">
                       Dominant: {dominantTrait}
                     </span>
                   </div>
-                  {TRAIT_META.map((trait) => {
-                    const value = dna[trait.key];
-                    const isDominant = dominantTrait === trait.key;
-                    return (
-                      <div key={trait.key}>
-                        <div className="mb-1 flex items-center justify-between text-xs">
-                          <span className="font-medium text-slate-200">
-                            {trait.label}{" "}
-                            {isDominant && (
-                              <span className="ml-1 rounded bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">
-                                PRIMARY
+
+                  <div className="grid items-center gap-5 sm:grid-cols-12">
+                    <div className="sm:col-span-5">
+                      <PersonalityRadarChart
+                        dna={dna}
+                        dominantTrait={dominantTrait}
+                      />
+                    </div>
+
+                    <div className="space-y-3 sm:col-span-7">
+                      {TRAIT_META.map((trait) => {
+                        const value = dna[trait.key];
+                        const isDominant = dominantTrait === trait.key;
+                        return (
+                          <div key={trait.key}>
+                            <div className="mb-1 flex items-center justify-between text-xs">
+                              <span className="font-medium text-slate-200">
+                                {trait.label}{" "}
+                                {isDominant && (
+                                  <span className="ml-1 rounded bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[10px] text-cyan-300">
+                                    PRIMARY
+                                  </span>
+                                )}
                               </span>
-                            )}
-                          </span>
-                          <span className="font-mono text-slate-300">
-                            {value}/100
-                          </span>
-                        </div>
-                        <div className="h-2 overflow-hidden rounded-full bg-slate-950">
-                          <div
-                            className={`h-full rounded-full transition-all duration-500 ${trait.barClass}`}
-                            style={{ width: `${value}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
+                              <span className="font-mono text-slate-300">
+                                {value}/100
+                              </span>
+                            </div>
+                            <div className="h-2 overflow-hidden rounded-full bg-slate-950">
+                              <div
+                                className={`h-full rounded-full transition-all duration-500 ${trait.barClass}`}
+                                style={{ width: `${value}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               )}
 
