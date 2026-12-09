@@ -2,6 +2,18 @@
 
 > **An interactive, AI-powered virtual robot pet companion built with Next.js App Router, Supabase PostgreSQL & Auth, and server-side Google Gemini intelligence.**
 
+## Live Production Demo & Judge Quick-Start
+
+- **Live HTTPS App:** [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app)
+- **Judge Demo Email:** `judge@tomogptchi.app`
+- **Judge Demo Password:** `TomoJudge2026!`
+- **1-Click Access:** Open [`https://tomogptchi-ai-robot-pet.vercel.app/login`](https://tomogptchi-ai-robot-pet.vercel.app/login) and click **Instant Judge Demo Login** to jump straight into **Voltling** (`SparkBot`, `Close Friend`).
+- **Quick Evaluation Flow:**
+  1. Launch the live app and test **Care Protocols** (`Feed`, `Charge`, `Play`, `Sleep`, `Comfort`, `Explore`) with live telemetry updates.
+  2. Open **Customize** to swap Chassis Finish, Visor Optics, and Head Gear (`Save Look`) with persistent reload verification.
+  3. Chat in **Gemini AI Companion Link** (optional Voice/TTS toggle) and see context-aware replies + `trust`/`mood` updates.
+  4. Inspect **DNA**, **Memories** (**Time Capsule** summary card), **Adventures**, and **Leaderboard** — or follow the full [2-Minute Demo Script](DEMO_SCRIPT.md) and [Step-by-Step Judge Testing Guide](#step-by-step-judge-testing-guide).
+
 ---
 
 ## Problem Statement & Solution Overview
@@ -146,7 +158,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Public HTTPS Deployment & Judge Demo Credentials
 
-- **Live Deployment URL:** `[LIVE_VERCEL_URL]`
+- **Live Deployment URL:** [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app)
 - **Judge Demo Email:** `judge@tomogptchi.app`
 - **Judge Demo Password:** `TomoJudge2026!`
 
@@ -157,7 +169,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Step-by-Step Judge Testing Guide
 
 1. **1-Click Demo Login**
-   - Visit `[LIVE_VERCEL_URL]` (or `http://localhost:3000`) and preview the interactive stage showcase and live **Community Leaderboard Preview**.
+   - Visit [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app) (or `http://localhost:3000`) and preview the interactive stage showcase and live **Community Leaderboard Preview**.
    - Click **Launch Companion / Log In** → click **Instant Judge Demo Login**.
    - You will immediately enter the Living Room for **Voltling** (`SparkBot`, `Close Friend` relationship badge, pre-populated Personality DNA, memories, and offline adventures).
 
