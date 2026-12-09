@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050814;
+  --foreground: #e2e8f0;
 }
 
 @theme inline {
@@ -12,15 +12,206 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes petFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes petBounce {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  35% {
+    transform: translateY(-11px) scale(1.03);
+  }
+  65% {
+    transform: translateY(-3px) scale(0.99);
+  }
+}
+
+@keyframes petDroop {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(1deg);
+  }
+}
+
+@keyframes petShiver {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  20% {
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    transform: translate(2px, -1px);
+  }
+  60% {
+    transform: translate(-2px, -1px);
+  }
+  80% {
+    transform: translate(2px, 1px);
+  }
+}
+
+@keyframes petTalk {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.015);
+  }
+}
+
+@keyframes antennaPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes eggWobble {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  20% {
+    transform: rotate(-3deg) translateY(-3px);
+  }
+  40% {
+    transform: rotate(3deg) translateY(-5px);
+  }
+  60% {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+  80% {
+    transform: rotate(2deg) translateY(0px);
+  }
+}
+
+@keyframes rainFall {
+  0% {
+    transform: translateY(-25%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(125%);
+    opacity: 0;
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes lightningFlash {
+  0%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0.22;
+  }
+  93% {
+    opacity: 0.05;
+  }
+  95% {
+    opacity: 0.28;
+  }
+}
+
+.animate-pet-float {
+  animation: petFloat 3.4s ease-in-out infinite;
+}
+
+.animate-pet-bounce {
+  animation: petBounce 1.8s ease-in-out infinite;
+}
+
+.animate-pet-droop {
+  animation: petDroop 4.2s ease-in-out infinite;
+}
+
+.animate-pet-shiver {
+  animation: petShiver 0.55s ease-in-out infinite;
+}
+
+.animate-pet-talk {
+  animation: petTalk 0.9s ease-in-out infinite;
+}
+
+.animate-antenna-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: antennaPulse 2s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eqBar 0.5s ease-in-out infinite;
+}
+
+.animate-egg-wobble {
+  transform-origin: center bottom;
+  animation: eggWobble 2.8s ease-in-out infinite;
+}
+
+.animate-rain-fall {
+  animation: rainFall 1.3s linear infinite;
+}
+
+.animate-star-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.animate-lightning-flash {
+  animation: lightningFlash 6s ease-in-out infinite;
 }
