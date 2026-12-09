@@ -18,6 +18,7 @@ export interface RobotPetProps {
   name?: string;
   size?: "sm" | "md" | "lg";
   customization?: Partial<PetCustomization>;
+  showPedestal?: boolean;
 }
 
 const SIZE_CLASSES: Record<NonNullable<RobotPetProps["size"]>, string> = {
@@ -117,6 +118,7 @@ export function RobotPet({
   name = "TomoGPTchi",
   size = "lg",
   customization,
+  showPedestal = false,
 }: RobotPetProps) {
   const uid = useId().replace(/:/g, "");
   const custom = normalizeCustomization(customization);
@@ -142,6 +144,7 @@ export function RobotPet({
   const shellGradId = `shell-${uid}`;
   const visorGradId = `visor-${uid}`;
   const coreGradId = `core-${uid}`;
+  const beamGradId = `beam-${uid}`;
 
   const isSparkOrHigher = stage === "SparkBot" || stage === "MechaCore";
   const isMechaCore = stage === "MechaCore";
@@ -159,6 +162,72 @@ export function RobotPet({
         className="pointer-events-none absolute inset-4 rounded-full blur-2xl transition-colors duration-500"
         style={{ background: ambientGlow }}
       />
+
+      {/* Stationary illuminated cyber-pedestal */}
+      {showPedestal && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 260 260"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+        >
+          <defs>
+            <linearGradient id={beamGradId} x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor={accentColor} stopOpacity="0.26" />
+              <stop offset="60%" stopColor={accentColor} stopOpacity="0.07" />
+              <stop offset="100%" stopColor={accentColor} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {/* Rising holographic column */}
+          <polygon
+            points="66,236 90,72 170,72 194,236"
+            fill={`url(#${beamGradId})`}
+          />
+          {/* Pedestal outer deck */}
+          <ellipse
+            cx="130"
+            cy="241"
+            rx="84"
+            ry="15"
+            fill="#020617"
+            fillOpacity="0.92"
+            stroke={accentColor}
+            strokeWidth="1.5"
+            strokeOpacity="0.45"
+          />
+          {/* Pedestal dashed telemetry ring */}
+          <ellipse
+            cx="130"
+            cy="238"
+            rx="72"
+            ry="12"
+            fill="none"
+            stroke={accentColor}
+            strokeWidth="1.4"
+            strokeDasharray="6 6"
+            opacity="0.65"
+          />
+          {/* Inner glowing emitter ring */}
+          <ellipse
+            cx="130"
+            cy="236"
+            rx="52"
+            ry="8.5"
+            fill={accentColor}
+            fillOpacity="0.18"
+            stroke={accentColor}
+            strokeWidth="2"
+            strokeOpacity="0.85"
+          />
+          <ellipse
+            cx="130"
+            cy="236"
+            rx="28"
+            ry="4.5"
+            fill="#ffffff"
+            fillOpacity="0.28"
+          />
+        </svg>
+      )}
 
       <svg
         viewBox="0 0 260 260"

@@ -17,7 +17,6 @@ import {
   Award,
   BatteryCharging,
   Bot,
-  CheckCircle2,
   CloudLightning,
   CloudRain,
   Compass,
@@ -34,8 +33,8 @@ import {
   Moon,
   Palette,
   RefreshCw,
-  RotateCcw,
   Send,
+  ShieldCheck,
   Sparkles,
   Sun,
   Trophy,
@@ -46,6 +45,7 @@ import {
   X,
 } from "lucide-react";
 import { RobotPet } from "@/components/RobotPet";
+import { TomoGearShop } from "@/components/TomoGearShop";
 import { WeatherBackdrop } from "@/components/WeatherBackdrop";
 import {
   DEFAULT_CUSTOMIZATION,
@@ -58,16 +58,13 @@ import {
   normalizeMemories,
   normalizePersonality,
   type CareAction,
-  type ChassisColor,
   type EmotionalWeather,
   type EvolutionStage,
   type OfflineAdventure,
   type PersonalityTrait,
-  type PetAccessory,
   type PetCustomization,
   type PetEmotion,
   type PetRecord,
-  type VisorStyle,
 } from "@/lib/petLogic";
 import { supabase } from "@/lib/supabase";
 
@@ -96,32 +93,6 @@ type DashboardTab =
   | "adventures"
   | "customize"
   | "leaderboard";
-
-const CHASSIS_OPTIONS: ReadonlyArray<{
-  id: ChassisColor;
-  label: string;
-  swatch: string;
-}> = [
-  { id: "cyan", label: "Cyber Cyan", swatch: "bg-cyan-400" },
-  { id: "emerald", label: "Bio Emerald", swatch: "bg-emerald-400" },
-  { id: "amber", label: "Solar Amber", swatch: "bg-amber-400" },
-  { id: "violet", label: "Nebula Violet", swatch: "bg-violet-400" },
-  { id: "rose", label: "Plasma Rose", swatch: "bg-rose-400" },
-];
-
-const VISOR_OPTIONS: ReadonlyArray<{ id: VisorStyle; label: string }> = [
-  { id: "standard", label: "Standard" },
-  { id: "cyber-visor", label: "Cyber Visor" },
-  { id: "pixel-heart", label: "Pixel Heart" },
-  { id: "scanner", label: "Scanner" },
-];
-
-const ACCESSORY_OPTIONS: ReadonlyArray<{ id: PetAccessory; label: string }> = [
-  { id: "antenna", label: "Antenna" },
-  { id: "halo", label: "Energy Halo" },
-  { id: "cat-ears", label: "Cat Ears" },
-  { id: "crown", label: "Cyber Crown" },
-];
 
 interface SpeechRecognitionResultItem {
   transcript: string;
@@ -195,48 +166,67 @@ const CARE_ACTIONS: ReadonlyArray<{
   hint: string;
   icon: typeof Utensils;
   accent: string;
+  iconBg: string;
+  iconColor: string;
 }> = [
   {
     action: "feed",
     label: "Feed",
-    hint: "+30 Hunger",
+    hint: "+Hunger • +XP",
     icon: Utensils,
-    accent: "hover:border-emerald-400/50 hover:bg-emerald-500/10",
+    accent:
+      "hover:border-emerald-400/55 hover:bg-emerald-500/10 border-b-emerald-500/30",
+    iconBg: "bg-emerald-500/15 border-emerald-400/30",
+    iconColor: "text-emerald-300",
   },
   {
     action: "charge",
     label: "Charge",
-    hint: "+35 Energy",
+    hint: "+Energy • +XP",
     icon: BatteryCharging,
-    accent: "hover:border-amber-400/50 hover:bg-amber-500/10",
+    accent:
+      "hover:border-amber-400/55 hover:bg-amber-500/10 border-b-amber-500/30",
+    iconBg: "bg-amber-500/15 border-amber-400/30",
+    iconColor: "text-amber-300",
   },
   {
     action: "play",
     label: "Play",
-    hint: "+25 Mood",
+    hint: "+Mood • +XP",
     icon: Gamepad2,
-    accent: "hover:border-sky-400/50 hover:bg-sky-500/10",
+    accent: "hover:border-sky-400/55 hover:bg-sky-500/10 border-b-sky-500/30",
+    iconBg: "bg-sky-500/15 border-sky-400/30",
+    iconColor: "text-sky-300",
   },
   {
     action: "sleep",
     label: "Sleep",
-    hint: "+40 Energy",
+    hint: "+Energy • Rest",
     icon: Moon,
-    accent: "hover:border-violet-400/50 hover:bg-violet-500/10",
+    accent:
+      "hover:border-violet-400/55 hover:bg-violet-500/10 border-b-violet-500/30",
+    iconBg: "bg-violet-500/15 border-violet-400/30",
+    iconColor: "text-violet-300",
   },
   {
     action: "comfort",
     label: "Comfort",
-    hint: "-30 Lonely",
+    hint: "-Loneliness • +Trust",
     icon: HeartHandshake,
-    accent: "hover:border-pink-400/50 hover:bg-pink-500/10",
+    accent:
+      "hover:border-pink-400/55 hover:bg-pink-500/10 border-b-pink-500/30",
+    iconBg: "bg-pink-500/15 border-pink-400/30",
+    iconColor: "text-pink-300",
   },
   {
     action: "explore",
     label: "Explore",
-    hint: "+18 XP",
+    hint: "+Curiosity • +18 XP",
     icon: Compass,
-    accent: "hover:border-cyan-400/50 hover:bg-cyan-500/10",
+    accent:
+      "hover:border-cyan-400/55 hover:bg-cyan-500/10 border-b-cyan-500/30",
+    iconBg: "bg-cyan-500/15 border-cyan-400/30",
+    iconColor: "text-cyan-300",
   },
 ];
 
@@ -398,6 +388,8 @@ export default function HomePage() {
   const [draftCustomization, setDraftCustomization] = useState<PetCustomization>(
     DEFAULT_CUSTOMIZATION
   );
+  const [hoverCustomization, setHoverCustomization] =
+    useState<PetCustomization | null>(null);
   const [savingCustom, setSavingCustom] = useState(false);
   const [customNotice, setCustomNotice] = useState<string | null>(null);
   const [customError, setCustomError] = useState<string | null>(null);
@@ -1298,7 +1290,7 @@ export default function HomePage() {
   const WeatherIcon = weatherMeta.icon;
   const activeCustomization =
     activeTab === "customize"
-      ? draftCustomization
+      ? (hoverCustomization ?? draftCustomization)
       : normalizeCustomization(pet.customization);
   const previewPetName =
     activeTab === "customize" && draftName.trim()
@@ -1440,14 +1432,17 @@ export default function HomePage() {
           {/* Left Column: Living Room, Care Controls & Telemetry */}
           <div className="space-y-6 lg:col-span-5">
             {/* Robot Living Room Stage */}
-            <section className="relative overflow-hidden rounded-2xl border border-cyan-500/25 bg-slate-900/75 p-6 backdrop-blur-xl">
+            <section className="relative overflow-hidden rounded-2xl border border-cyan-400/30 bg-slate-900/80 p-6 shadow-[0_0_50px_-20px_rgba(34,211,238,0.3)] backdrop-blur-xl">
               <WeatherBackdrop weather={weather} />
 
               <div className="relative z-10 flex flex-col items-center text-center">
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/75 px-3 py-1 font-mono text-xs text-cyan-200">
+                <div className="mb-2 flex w-full items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-cyan-200">
                     <Activity className="h-3.5 w-3.5 text-cyan-400" />
                     <span>{EMOTION_LABELS[emotion]}</span>
+                  </span>
+                  <span className="rounded-full border border-slate-700/70 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] tracking-wider text-slate-300 uppercase">
+                    Living Room
                   </span>
                 </div>
 
@@ -1459,41 +1454,56 @@ export default function HomePage() {
                   name={previewPetName}
                   size="lg"
                   customization={activeCustomization}
+                  showPedestal
                 />
 
-                <p className="mt-2 max-w-sm text-xs text-slate-300">
+                <p className="mt-3 rounded-xl border border-slate-800/80 bg-slate-950/70 px-3.5 py-2 text-xs text-slate-300 backdrop-blur">
                   {pet.personality_notes}
                 </p>
               </div>
             </section>
 
-            {/* Care Action Buttons */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 backdrop-blur-xl">
-              <h2 className="mb-3 font-mono text-xs tracking-wider text-slate-300 uppercase">
-                Care Protocols
-              </h2>
+            {/* Tactile Arcade Care Action Dock */}
+            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-[0_10px_30px_-15px_rgba(2,6,23,0.9)] backdrop-blur-xl">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="font-mono text-xs tracking-wider text-slate-300 uppercase">
+                  Arcade Care Dock
+                </h2>
+                <span className="font-mono text-[10px] text-cyan-300/80 uppercase">
+                  6 Protocols
+                </span>
+              </div>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {CARE_ACTIONS.map((item) => {
                   const Icon = item.icon;
                   const isBusy = carePending === item.action;
+                  const isActive = activeAction === item.action;
                   return (
                     <button
                       key={item.action}
                       type="button"
                       onClick={() => handleCareAction(item.action)}
                       disabled={Boolean(carePending)}
-                      className={`flex flex-col items-start rounded-xl border border-slate-800 bg-slate-950/75 px-3.5 py-2.5 text-left transition ${item.accent} disabled:opacity-60`}
+                      className={`group flex flex-col items-start rounded-xl border border-slate-800 border-b-4 bg-slate-950/85 px-3.5 py-3 text-left shadow-inner transition-all active:translate-y-0.5 active:border-b-2 ${item.accent} ${
+                        isActive
+                          ? "ring-2 ring-cyan-400/50"
+                          : ""
+                      } disabled:opacity-60`}
                     >
                       <div className="flex w-full items-center justify-between">
-                        <Icon className="h-4 w-4 text-cyan-300" />
+                        <span
+                          className={`flex h-8 w-8 items-center justify-center rounded-lg border ${item.iconBg}`}
+                        >
+                          <Icon className={`h-4 w-4 ${item.iconColor}`} />
+                        </span>
                         {isBusy && (
                           <Loader2 className="h-3.5 w-3.5 animate-spin text-cyan-300" />
                         )}
                       </div>
-                      <span className="mt-2 text-sm font-semibold text-white">
+                      <span className="mt-2.5 text-sm font-semibold text-white">
                         {item.label}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400">
+                      <span className="font-mono text-[10px] text-slate-400">
                         {item.hint}
                       </span>
                     </button>
@@ -1503,12 +1513,12 @@ export default function HomePage() {
             </section>
 
             {/* Telemetry & XP Bars */}
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 backdrop-blur-xl">
+            <section className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 backdrop-blur-xl">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-mono text-xs tracking-wider text-slate-300 uppercase">
                   Live Telemetry
                 </h2>
-                <span className="font-mono text-xs text-cyan-300">
+                <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-xs text-cyan-300">
                   {pet.xp} XP
                 </span>
               </div>
@@ -1516,28 +1526,67 @@ export default function HomePage() {
               <div className="space-y-3">
                 {(
                   [
-                    { label: "Hunger", value: pet.hunger, invert: false },
-                    { label: "Energy", value: pet.energy, invert: false },
-                    { label: "Happiness", value: pet.mood, invert: false },
-                    { label: "Loneliness", value: pet.loneliness, invert: true },
-                    { label: "Trust", value: pet.trust, invert: false },
+                    {
+                      label: "Hunger",
+                      value: pet.hunger,
+                      invert: false,
+                      icon: Utensils,
+                      iconClass: "text-emerald-300",
+                    },
+                    {
+                      label: "Energy",
+                      value: pet.energy,
+                      invert: false,
+                      icon: BatteryCharging,
+                      iconClass: "text-amber-300",
+                    },
+                    {
+                      label: "Happiness",
+                      value: pet.mood,
+                      invert: false,
+                      icon: Sparkles,
+                      iconClass: "text-sky-300",
+                    },
+                    {
+                      label: "Loneliness",
+                      value: pet.loneliness,
+                      invert: true,
+                      icon: HeartHandshake,
+                      iconClass: "text-pink-300",
+                    },
+                    {
+                      label: "Trust",
+                      value: pet.trust,
+                      invert: false,
+                      icon: ShieldCheck,
+                      iconClass: "text-cyan-300",
+                    },
                   ] as const
-                ).map((stat) => (
-                  <div key={stat.label}>
-                    <div className="mb-1 flex justify-between text-xs">
-                      <span className="text-slate-300">{stat.label}</span>
-                      <span className="font-mono text-slate-200">
-                        {stat.value}%
-                      </span>
+                ).map((stat) => {
+                  const StatIcon = stat.icon;
+                  return (
+                    <div key={stat.label}>
+                      <div className="mb-1 flex items-center justify-between text-xs">
+                        <span className="inline-flex items-center gap-1.5 text-slate-300">
+                          <StatIcon
+                            className={`h-3.5 w-3.5 ${stat.iconClass}`}
+                            aria-hidden="true"
+                          />
+                          <span>{stat.label}</span>
+                        </span>
+                        <span className="font-mono text-slate-200">
+                          {stat.value}%
+                        </span>
+                      </div>
+                      <div className="h-2.5 overflow-hidden rounded-full bg-slate-950 p-0.5 ring-1 ring-slate-800/90">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${getBarColor(stat.value, stat.invert)}`}
+                          style={{ width: `${stat.value}%` }}
+                        />
+                      </div>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-slate-950">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ${getBarColor(stat.value, stat.invert)}`}
-                        style={{ width: `${stat.value}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* XP Evolution Progress */}
@@ -1555,7 +1604,7 @@ export default function HomePage() {
                       : "MAX STAGE"}
                   </span>
                 </div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-slate-950">
+                <div className="h-2.5 overflow-hidden rounded-full bg-slate-950 p-0.5 ring-1 ring-slate-800/90">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 transition-all duration-500"
                     style={{ width: `${xpInfo.percent}%` }}
@@ -1702,7 +1751,12 @@ export default function HomePage() {
                       type="button"
                       role="tab"
                       aria-selected={selected}
-                      onClick={() => setActiveTab(tab.id)}
+                      onClick={() => {
+                        setActiveTab(tab.id);
+                        if (tab.id !== "customize") {
+                          setHoverCustomization(null);
+                        }
+                      }}
                       className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition ${
                         selected
                           ? "bg-cyan-500/20 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]"
@@ -1892,184 +1946,37 @@ export default function HomePage() {
               )}
 
               {activeTab === "customize" && (
-                <form onSubmit={handleSaveCustomization} className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-                    <span>
-                      Live preview updates on the Living Room stage.
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDraftName(pet.name);
-                        setDraftCustomization(
-                          normalizeCustomization(pet.customization)
-                        );
-                        setCustomError(null);
-                        setCustomNotice(null);
-                      }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950/80 px-2.5 py-1 text-xs text-slate-300 hover:border-cyan-400/40"
-                    >
-                      <RotateCcw className="h-3 w-3" />
-                      <span>Reset</span>
-                    </button>
-                  </div>
-
-                  {customError && (
-                    <div
-                      role="alert"
-                      className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-950/45 px-3 py-2 text-xs text-rose-200"
-                    >
-                      <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
-                      <span>{customError}</span>
-                    </div>
-                  )}
-
-                  {customNotice && (
-                    <div
-                      role="status"
-                      className="flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-200"
-                    >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                      <span>{customNotice}</span>
-                    </div>
-                  )}
-
-                  <div>
-                    <label
-                      htmlFor="customize-name"
-                      className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
-                    >
-                      Companion Name (1–24 chars)
-                    </label>
-                    <input
-                      id="customize-name"
-                      type="text"
-                      maxLength={24}
-                      value={draftName}
-                      onChange={(e) => {
-                        setDraftName(e.target.value);
-                        setCustomNotice(null);
-                      }}
-                      disabled={savingCustom}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950/85 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <p className="mb-1.5 font-mono text-[11px] tracking-wider text-slate-300 uppercase">
-                      Chassis Finish
-                    </p>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-                      {CHASSIS_OPTIONS.map((opt) => {
-                        const selected = draftCustomization.chassis === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() => {
-                              setDraftCustomization((prev) => ({
-                                ...prev,
-                                chassis: opt.id,
-                              }));
-                              setCustomNotice(null);
-                            }}
-                            className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs transition ${
-                              selected
-                                ? "border-cyan-400/60 bg-cyan-500/15 text-white"
-                                : "border-slate-800 bg-slate-950/75 text-slate-300 hover:border-slate-600"
-                            }`}
-                          >
-                            <span
-                              className={`h-3 w-3 shrink-0 rounded-full ${opt.swatch}`}
-                            />
-                            <span className="truncate">{opt.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="mb-1.5 font-mono text-[11px] tracking-wider text-slate-300 uppercase">
-                      Visor Optics
-                    </p>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {VISOR_OPTIONS.map((opt) => {
-                        const selected = draftCustomization.visor === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() => {
-                              setDraftCustomization((prev) => ({
-                                ...prev,
-                                visor: opt.id,
-                              }));
-                              setCustomNotice(null);
-                            }}
-                            className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
-                              selected
-                                ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-200"
-                                : "border-slate-800 bg-slate-950/75 text-slate-300 hover:border-slate-600"
-                            }`}
-                          >
-                            {opt.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="mb-1.5 font-mono text-[11px] tracking-wider text-slate-300 uppercase">
-                      Head Gear
-                    </p>
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      {ACCESSORY_OPTIONS.map((opt) => {
-                        const selected =
-                          draftCustomization.accessory === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() => {
-                              setDraftCustomization((prev) => ({
-                                ...prev,
-                                accessory: opt.id,
-                              }));
-                              setCustomNotice(null);
-                            }}
-                            className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
-                              selected
-                                ? "border-cyan-400/60 bg-cyan-500/15 text-cyan-200"
-                                : "border-slate-800 bg-slate-950/75 text-slate-300 hover:border-slate-600"
-                            }`}
-                          >
-                            {opt.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={savingCustom}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110 disabled:opacity-60"
-                  >
-                    {savingCustom ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Saving Look...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Palette className="h-4 w-4" />
-                        <span>Save Look</span>
-                      </>
-                    )}
-                  </button>
-                </form>
+                <TomoGearShop
+                  petName={pet.name}
+                  stage={xpInfo.stage}
+                  emotion={emotion}
+                  petXp={pet.xp}
+                  savedCustomization={normalizeCustomization(pet.customization)}
+                  draftName={draftName}
+                  draftCustomization={draftCustomization}
+                  saving={savingCustom}
+                  error={customError}
+                  notice={customNotice}
+                  onDraftNameChange={(name) => {
+                    setDraftName(name);
+                    setCustomNotice(null);
+                  }}
+                  onDraftCustomizationChange={(next) => {
+                    setDraftCustomization(next);
+                    setCustomNotice(null);
+                  }}
+                  onHoverPreviewChange={setHoverCustomization}
+                  onReset={() => {
+                    setDraftName(pet.name);
+                    setDraftCustomization(
+                      normalizeCustomization(pet.customization)
+                    );
+                    setHoverCustomization(null);
+                    setCustomError(null);
+                    setCustomNotice(null);
+                  }}
+                  onSave={handleSaveCustomization}
+                />
               )}
 
               {activeTab === "leaderboard" && (
