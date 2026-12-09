@@ -1,141 +1,147 @@
 # TomoGPTchi — A Digital Companion That Grows With You
 
-> **An interactive, AI-powered virtual robot pet companion built with Next.js App Router, Supabase PostgreSQL & Auth, and server-side Google Gemini intelligence.**
+> **A living AI robot companion uniting real-time life simulation, tactile 3D vinyl-toy studio craft, evolving Personality DNA, and server-side Google Gemini intelligence.**
 
-## Live Production Demo & Judge Quick-Start
-
-- **Live HTTPS App:** [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app)
-- **Judge Demo Email:** `judge@tomogptchi.app`
-- **Judge Demo Password:** `TomoJudge2026!`
-- **1-Click Access:** Open [`https://tomogptchi-ai-robot-pet.vercel.app/login`](https://tomogptchi-ai-robot-pet.vercel.app/login) and click **Instant Judge Demo Login** to jump straight into **Voltling** (`SparkBot`, `Close Friend`).
-- **Quick Evaluation Flow:**
-  1. Launch the live app and test **Care Protocols** (`Feed`, `Charge`, `Play`, `Sleep`, `Comfort`, `Explore`) with live telemetry updates.
-  2. Open **Customize** to swap Chassis Finish, Visor Optics, and Head Gear (`Save Look`) with persistent reload verification.
-  3. Chat in **Gemini AI Companion Link** (optional Voice/TTS toggle) and see context-aware replies + `trust`/`mood` updates.
-  4. Inspect **DNA**, **Memories** (**Time Capsule** summary card), **Adventures**, and **Leaderboard** — or follow the full [2-Minute Demo Script](DEMO_SCRIPT.md) and [Step-by-Step Judge Testing Guide](#step-by-step-judge-testing-guide).
+| Quick Access | Details |
+| --- | --- |
+| **Live Production App** | [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app) |
+| **Judge Demo Login** | `judge@tomogptchi.app` / `TomoJudge2026!` — 1-click **Instant Judge Demo Login** on [`/login`](https://tomogptchi-ai-robot-pet.vercel.app/login) loads pre-evolved companion **Voltling** (`SparkBot`, `Close Friend`) |
+| **Demo Walkthrough Video** | Processing — see portal submission link (or insert YouTube/Drive URL) |
+| **System Architecture & Demo Script** | [2-Minute Demo Script](DEMO_SCRIPT.md) & [Technical Architecture](#technical-architecture-api--database-reference) |
 
 ---
 
 ## Problem Statement & Solution Overview
 
-Traditional virtual pets and AI chatbots suffer from two opposite limitations:
-- Classic virtual pets have fixed state machines and repetitive scripted prompts—they cannot hold natural conversations or remember personal context.
-- Generic AI chatbots have zero persistent life simulation—they do not feel hunger, fatigue, loneliness, or evolve visually based on how you care for them.
+Traditional virtual pets and general-purpose AI chatbots solve only half of digital companionship:
+- **Classic virtual pets** rely on rigid state machines and canned dialogue—they cannot hold grounded conversations or remember shared moments.
+- **Generic AI chatbots** lack persistent life simulation—they never experience real-time hunger, fatigue, or loneliness, nor do they visibly evolve from how you care for them.
 
-**TomoGPTchi** unifies real-time persistent life simulation with stateful generative AI:
-- Every companion runs on a **server-authoritative real-time decay and progression engine** persisted in PostgreSQL (`public.pets`).
-- Every care action (`feed`, `charge`, `play`, `sleep`, `comfort`, `explore`), idle interval away from the app, and live AI conversation feeds into a persistent **5-trait Personality DNA**, **Episodic Memory Gallery**, **Relationship Progression**, and **Visual Evolution** (`Hatchling` → `SparkBot` → `MechaCore`).
-- All secret keys (`SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY`) stay strictly server-side behind Bearer-authenticated Next.js Route Handlers.
-
----
-
-## Signature Innovations
-
-1. **5-Trait Adaptive Personality DNA**
-   - Tracks `curiosity`, `playfulness`, `affection`, `independence`, and `confidence` (`0–100`).
-   - Care actions shape traits organically (e.g., `explore` boosts `curiosity` & `independence`, `comfort` deepens `affection`, `play` raises `playfulness`).
-   - The dominant trait dynamically shapes offline adventures and Gemini AI personality tone.
-
-2. **Episodic Memory Gallery, Relationship Milestones & Time Capsule**
-   - Automatically records milestone firsts (`First Boot / Hatch`, first care sessions, `First Neural Conversation`, evolutions, `Deep Bond Formed`, `Emergency Recovery`) capped at the latest 25 memories.
-   - Computes live **Relationship Levels** (`Stranger` → `Acquaintance` → `Friend` → `Close Friend` → `Best Friend` → `Lifelong Companion`) from `trust` and `xp`, displayed in the header badge and summarized in the **Time Capsule** card inside the Memories view.
-
-3. **Offline Autonomous Life Engine**
-   - Calculates real elapsed time (`last_updated_at` → `now`) on load, decaying `hunger` (`-2/min`), `energy` (`-1.5/min`), and `mood` (`-1/min`) while increasing `loneliness` (`+1.5/min`) and applying bounded `trust` erosion under severe neglect.
-   - If you return after `>= 2` minutes away, generates a timestamped **Welcome Back Offline Adventure Report** shaped by the pet's dominant trait and awards small mood/XP bonuses.
-
-4. **Dynamic Emotional Weather & Animated Evolving SVG Robot**
-   - Living Room backdrop transitions smoothly across `sunny`, `rainy`, `stormy`, `starry`, and `calm` weather states derived from live telemetry.
-   - Custom animated SVG desk-bot (`src/components/RobotPet.tsx`) evolves across `Hatchling`, `SparkBot`, and `MechaCore` stages with distinct visor expressions, voice equalizer bars, and care-action animations.
-
-5. **Visual Customization Studio**
-   - Customize your companion's name (`1–24` chars), **Chassis Finish** (`cyan`, `emerald`, `amber`, `violet`, `rose`), **Visor Optics** (`standard`, `cyber-visor`, `pixel-heart`, `scanner`), and **Head Gear** (`antenna`, `halo`, `cat-ears`, `crown`) with live stage preview persisted via `POST /api/pet/customize`.
+**TomoGPTchi** bridges both worlds inside a warm, tactile studio experience:
+- Every companion runs on a **server-authoritative real-time decay and progression engine** persisted in Supabase PostgreSQL (`public.pets`).
+- Every care protocol, room station interaction, offline interval away from the desk, and AI conversation shapes a persistent **5-Trait Personality DNA**, **Episodic Memory Gallery**, **Relationship Progression**, **TomoGear Studio Boutique** loadout, and **3-stage visual evolution** (`Hatchling` → `SparkBot` → `MechaCore`).
+- All privileged secrets (`SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY`) remain strictly server-side behind Bearer-authenticated Next.js Route Handlers.
 
 ---
 
-## Tech Stack & System Architecture
+## Feature & UI Showcase
+
+### 1. Creamy Studio & 3D Vinyl-Toy Aesthetic
+- **Warm Studio Canvas**: Soft cream palette (`#FAF6F0` / `#FFFDF9`) with elevated ivory bento cards, warm espresso typography (`#1E1A16`), sand borders (`#E6DDD0`), and diffused ambient shadows.
+- **Sculpted 3D Robot Companion**: Custom SVG character engine (`src/components/RobotPet.tsx`) built with multi-stop matte-ceramic 3D radial gradients, curved upper-left specular gloss highlights, beveled dark glass visor reflections, and a sculpted clay/marble studio pedestal (`showPedestal`).
+- **Dynamic Emotional Weather & 3 Evolution Stages**: The studio stage (`src/components/WeatherBackdrop.tsx`) shifts organically across `Sunny`, `Rainy`, `Stormy`, `Starry`, and `Calm` atmospheres driven by live stats, while the companion evolves visually from `Hatchling` (0–49 XP) to `SparkBot` (50–149 XP) to `MechaCore` (150+ XP)—starting from a 3D pearlescent Cyber-Egg hatching ritual for new pilots.
+
+### 2. Interactive Living Room & Studio Care Dock
+- **4 Clickable Room Hotspots**: Directly around the living room pedestal, pilots can trigger `Food Dispenser` (`feed`), `Charging Dock` (`charge`), `Holo-Toy` (`play`), and `Sleep Pod` (`sleep`).
+- **6 Tactile Care Protocols**: The **Studio Care Dock** (`Feed`, `Charge`, `Play`, `Sleep`, `Comfort`, `Explore`) triggers celebration ring bursts and toast pulses while updating **5 real PostgreSQL telemetry stats**:
+  - `Hunger` (`0–100`)
+  - `Energy` (`0–100`)
+  - `Mood` (`0–100`)
+  - `Loneliness` (`0–100`, inverted wellness goal)
+  - `Trust` (`0–100`)
+
+### 3. TomoGear Studio Boutique
+- Split **sticky 3D pedestal preview + collectible storefront** (`src/components/TomoGearShop.tsx`) featuring **13 items** across three categories:
+  - **Chassis (5)**: `Glacier Cyan`, `Honey Amber`, `Mint Emerald`, `Lavender Mist`, `Coral Blossom`
+  - **Visors (4)**: `Classic Pupils`, `Studio Scanner`, `Holo-Band`, `Heart Spark`
+  - **Headgear (4)**: `Beacon Node`, `Kitsune Ears`, `Sunbeam Halo`, `Royal Tiara`
+- Includes category filter tabs, rarity pills (`STARTER`, `RARE`, `CYBER-EPIC`), XP-gated unlock thresholds (`FREE`, `25 XP`, `50 XP`), hover-to-preview live updates on the pedestal, and companion renaming (`1–24` chars).
+
+### 4. Gemini AI Companion & Personality DNA
+- **Context-Aware Gemini Chat**: Server-side Google Gemini integration (`@google/genai`, default `gemini-3.5-flash-lite`) receives live telemetry, evolution stage, Personality DNA scores, recent memories, and offline adventures so replies reflect how the bot actually feels and what it explored—plus optional browser Web Speech **Voice** input and **TTS** toggle.
+- **5-Axis Personality Radar Chart**: Custom SVG pentagon radar chart paired with animated trait meters for `Curiosity`, `Playfulness`, `Affection`, `Independence`, and `Confidence`.
+- **Relationship Milestones & Time Capsule**: Computes relationship tiers (`Stranger` → `Acquaintance` → `Friend` → `Close Friend` → `Best Friend` → `Lifelong Companion`) from `trust` and `xp`, displayed in the header badge and summarized inside the **Time Capsule** card alongside up to 25 episodic memories.
+
+### 5. Offline Autonomous Life Engine
+- Computes true elapsed time (`last_updated_at` → `now`) whenever you return: `hunger` decays (`-2/min`), `energy` decays (`-1.5/min`), `mood` decays (`-1/min`), `loneliness` rises (`+1.5/min`), and `trust` adjusts smoothly.
+- When away for `>= 2` minutes, TomoGPTchi logs a timestamped **Welcome Back** offline adventure report shaped by its dominant Personality DNA trait and awards bonus mood and XP.
+
+---
+
+## Technical Architecture, API & Database Reference
+
+### Tech Stack
 
 | Layer | Technology |
 | --- | --- |
-| **Framework** | Next.js 16 (App Router, React 19, TypeScript) |
-| **Styling & UI** | Tailwind CSS v4, custom CSS keyframe animations, `lucide-react` |
+| **Framework** | Next.js 16 (App Router), React 19, TypeScript 5 |
+| **Styling & Visuals** | Tailwind CSS v4, custom CSS keyframe animations, custom 3D-shaded SVGs, `lucide-react` |
 | **Authentication** | Supabase Auth (Email/Password + Bearer JWT verification) |
-| **Database** | Supabase PostgreSQL (`public.pets`) accessed server-side via `supabaseAdmin` |
-| **AI Companion** | Google Gemini API via `@google/genai` (`gemini-3.5-flash-lite`) strictly server-side |
-| **Voice (Optional)** | Browser Web Speech API (`SpeechRecognition` + `speechSynthesis`) with automatic text fallback |
+| **Database** | Supabase PostgreSQL (`public.pets`) via server-side `supabaseAdmin` |
+| **AI Intelligence** | Google Gemini API via `@google/genai` (`gemini-3.5-flash-lite`, strictly server-side) |
+| **Voice (Optional)** | Browser Web Speech API (`SpeechRecognition` + `speechSynthesis`) with text fallback |
 
-### Architecture Flow
+### System Architecture
 
 ```text
-Browser UI (src/app/page.tsx, src/app/login/page.tsx)
-  │  Supabase Anon Client (auth session & Bearer JWT)
-  ▼
-Next.js Route Handlers (src/app/api/**)
-  ├─ Verify Bearer JWT via src/lib/authServer.ts (supabaseAdmin.auth.getUser)
-  ├─ Compute real-time decay, DNA & memories via src/lib/petLogic.ts
-  ├─ Read/Write PostgreSQL via src/lib/supabaseAdmin.ts (SUPABASE_SERVICE_ROLE_KEY)
-  └─ Call Google Gemini API server-side (GEMINI_API_KEY)
++-----------------------------------------------------------------------+
+|  Next.js App Router Frontend (Creamy Studio UI + Auth)                |
+|  - src/app/page.tsx, src/app/login/page.tsx                           |
+|  - src/components/RobotPet.tsx, TomoGearShop.tsx, WeatherBackdrop.tsx |
++-----------------------------------+-----------------------------------+
+                                    |  Supabase Anon Auth & Bearer JWT
+                                    v
++-----------------------------------------------------------------------+
+|  Next.js Server API Routes (src/app/api/**)                           |
+|  - Bearer JWT verification (src/lib/authServer.ts)                    |
+|  - Decay, DNA, Memory & Adventure engine (src/lib/petLogic.ts)        |
++------------------+----------------------------------+-----------------+
+                   |                                  |
+                   v                                  v
++-----------------------------------+  +--------------------------------+
+|  Supabase Auth + PostgreSQL RLS   |  |  Google Gemini API             |
+|  - public.pets (supabaseAdmin)    |  |  - GEMINI_API_KEY (server-only)|
++-----------------------------------+  +--------------------------------+
 ```
 
-### API Endpoints
+### API & Auth Endpoints
 
-| Method & Path | Auth | Purpose |
+| Endpoint / Flow | Auth | Responsibility |
 | --- | --- | --- |
-| `GET /api/pet` | Bearer JWT | Fetches pet, applies elapsed-time decay & offline adventure (`>= 2m`), persists telemetry |
-| `POST /api/pet/hatch` | Bearer JWT | Creates initial `Hatchling` pet with custom name (`409` if already hatched) |
-| `POST /api/pet/care` | Bearer JWT | Applies `'feed' \| 'charge' \| 'play' \| 'sleep' \| 'comfort' \| 'explore'` & evolves DNA/memories |
-| `POST /api/pet/customize` | Bearer JWT | Validates & saves custom `name`, `chassis`, `visor`, and `accessory` |
-| `POST /api/pet/chat` | Bearer JWT | Runs server-side Gemini chat with pet state context, boosts mood/trust, logs first-chat memory |
-| `GET /api/leaderboard` | Public | Returns top 10 public pets ordered by `mood` and `xp` (no `user_id` or emails exposed) |
+| `GET /api/pet` | Bearer JWT | Loads companion, applies real elapsed-time stat decay & `>= 2m` offline adventure, persists updated state |
+| `POST /api/pet/hatch` | Bearer JWT | Initializes a new `Hatchling` from the 3D Cyber-Egg with custom name (`409` if already hatched) |
+| `POST /api/pet/care` | Bearer JWT | Applies `'feed' \| 'charge' \| 'play' \| 'sleep' \| 'comfort' \| 'explore'`, awards XP, evolves DNA & memories |
+| `POST /api/pet/customize` | Bearer JWT | Validates and saves companion `name` (`1–24` chars) and `{ chassis, visor, accessory }` |
+| `POST /api/pet/chat` | Bearer JWT | Calls Google Gemini server-side with live companion context, boosts `mood`/`trust`, records first-chat memory |
+| `GET /api/leaderboard` | Public | Returns top 10 companions ordered by `mood` and `xp` (no `user_id` or emails exposed) |
+| `/login` **Instant Judge Demo** | Supabase Auth | Client-side 1-click button on `/login` signs into `judge@tomogptchi.app` via `supabase.auth.signInWithPassword` |
+
+### Database Schema (`public.pets`) & Row Level Security
+
+| Column | Type | Purpose |
+| --- | --- | --- |
+| `id` | `uuid` (PK) | Companion primary key (`gen_random_uuid()`) |
+| `user_id` | `uuid` | Owner Supabase Auth user ID (never returned by `/api/leaderboard`) |
+| `name` | `text` | Companion designation (`1–24` chars on rename) |
+| `hunger`, `energy`, `mood` | `int4` | Core wellness gauges (`0–100`) |
+| `loneliness`, `trust` | `int4` | Social & bond gauges (`0–100`) |
+| `xp` | `int4` | Experience points controlling evolution stages & TomoGear unlocks |
+| `stage` | `text` | `'Hatchling'` \| `'SparkBot'` \| `'MechaCore'` |
+| `personality` | `jsonb` | 5-trait Personality DNA (`curiosity`, `playfulness`, `affection`, `independence`, `confidence`) |
+| `personality_notes` | `text` | Generated telemetry & trait summary |
+| `memories` | `jsonb` | Episodic memory feed (latest 25 entries) |
+| `adventures` | `jsonb` | Autonomous offline adventure reports (latest 20 entries) |
+| `customization` | `jsonb` | Visual loadout `{ chassis, visor, accessory }` |
+| `last_updated_at`, `created_at` | `timestamptz` | Server-authoritative decay and hatch timestamps |
+
+**Security & RLS Guarantees:**
+- Browser clients only hold the public `NEXT_PUBLIC_SUPABASE_ANON_KEY` for session sign-in and send a short-lived Bearer JWT to Next.js Route Handlers.
+- All reads/writes against `public.pets` run exclusively on the server through `supabaseAdmin` after `authenticateRequest()` verifies the JWT; direct anonymous table access remains locked down by RLS.
 
 ---
 
-## Database Schema Overview
+## Local Setup & 60-Second Judge Testing Checklist
 
-All companion state lives in `public.pets` in Supabase PostgreSQL:
-
-| Column | Type | Notes |
-| --- | --- | --- |
-| `id` | `uuid` (PK) | Default `gen_random_uuid()` |
-| `user_id` | `uuid` | Authenticated Supabase user ID (never exposed on public leaderboard) |
-| `name` | `text` | Companion name (default `'Voltling'`) |
-| `hunger`, `energy`, `mood` | `int4` | Core telemetry (`0–100`, default `80`) |
-| `loneliness`, `trust` | `int4` | Social telemetry (`0–100`, defaults `20` and `50`) |
-| `xp` | `int4` | Experience points driving stage & relationship milestones |
-| `stage` | `text` | `'Hatchling'` (`0–49`), `'SparkBot'` (`50–149`), `'MechaCore'` (`150+`) |
-| `personality` | `jsonb` | 5-trait Personality DNA object |
-| `personality_notes` | `text` | Telemetry summary reflecting stage & dominant trait |
-| `memories` | `jsonb` | Array of episodic memory entries (capped at latest 25) |
-| `adventures` | `jsonb` | Array of autonomous offline adventure reports (capped at latest 20) |
-| `customization` | `jsonb` | `{ chassis, visor, accessory }` visual configuration |
-| `last_updated_at`, `created_at` | `timestamptz` | Server-authoritative decay & creation timestamps |
-
-**Security & Row Level Security (RLS):**
-- Browser clients use the Supabase anon key exclusively for authentication (`supabase.auth`).
-- All `public.pets` reads and writes go through server-side Next.js Route Handlers using `supabaseAdmin` (`service_role`), after verifying the caller's Bearer JWT via `authenticateRequest()`.
-- Direct anonymous client access to `public.pets` remains locked down, and `service_role` has table privileges granted on `public.pets`.
-
----
-
-## Local Installation & Environment Variables
-
-### 1. Clone & Install
+### Local Installation
 
 ```bash
 git clone https://github.com/Sameer0927/TomoGPTchi-AI-Robot-Pet.git
 cd TomoGPTchi-AI-Robot-Pet
 npm install
-```
-
-### 2. Configure Environment Variables
-
-Copy `.env.example` to `.env.local` and fill in your Supabase and Gemini credentials:
-
-```bash
 cp .env.example .env.local
 ```
 
-Variables defined in [`.env.example`](.env.example):
+Populate `.env.local` using the placeholders from [`.env.example`](.env.example):
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
@@ -144,50 +150,19 @@ SUPABASE_SERVICE_ROLE_KEY=your_secret_service_role_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-> Never commit `.env.local`. Only `NEXT_PUBLIC_*` variables are exposed to the browser bundle.
-
-### 3. Run Locally
+Start the local development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Visit [http://localhost:3000](http://localhost:3000).
 
----
+### 60-Second Judge Testing Checklist
 
-## Public HTTPS Deployment & Judge Demo Credentials
-
-- **Live Deployment URL:** [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app)
-- **Judge Demo Email:** `judge@tomogptchi.app`
-- **Judge Demo Password:** `TomoJudge2026!`
-
-> On `/login`, you can sign in with a single click using the **Instant Judge Demo Login** button.
-
----
-
-## Step-by-Step Judge Testing Guide
-
-1. **1-Click Demo Login**
-   - Visit [https://tomogptchi-ai-robot-pet.vercel.app](https://tomogptchi-ai-robot-pet.vercel.app) (or `http://localhost:3000`) and preview the interactive stage showcase and live **Community Leaderboard Preview**.
-   - Click **Launch Companion / Log In** → click **Instant Judge Demo Login**.
-   - You will immediately enter the Living Room for **Voltling** (`SparkBot`, `Close Friend` relationship badge, pre-populated Personality DNA, memories, and offline adventures).
-
-2. **Care Protocols & Real-Time Telemetry**
-   - Trigger **Feed**, **Charge**, **Play**, **Sleep**, **Comfort**, or **Explore**.
-   - Watch `RobotPet` animate, telemetry bars update from server responses, Personality DNA evolve in the **DNA** tab, and new first-time or milestone memories appear.
-
-3. **Visual Customization Studio**
-   - Open the **Customize** tab, rename your companion, and switch **Chassis Finish**, **Visor Optics**, and **Head Gear** to see a live preview on the stage.
-   - Click **Save Look** (`POST /api/pet/customize`) and refresh the page to confirm persistence.
-
-4. **Gemini AI Companion Chat (+ Optional Voice/TTS)**
-   - Send a message in the **Gemini AI Companion Link** panel (or use the **Voice** mic / **TTS** toggle on supported browsers).
-   - Notice the bot responds in character referencing its live stats, stage, and recent discoveries while boosting `trust` and `mood`.
-
-5. **Time Capsule & Offline Progression**
-   - Open the **Memories** tab to inspect the **Time Capsule** summary card (Relationship Progression bar, Dominant DNA, Total Memories, and Offline Adventures).
-   - Leave the app idle for `2+` minutes and click **Sync** (or reload) to observe real-time stat decay and a new **Welcome Back Offline Adventure Report**.
-
-6. **New User Cyber-Egg Hatching**
-   - Sign out, go to `/login` → **Sign Up** to create a fresh account (or test a new account without a pet), and experience the interactive **Cyber-Egg Hatching & Naming** flow (`POST /api/pet/hatch`).
+- [ ] **0:00–0:10 — Instant Judge Login**: Open [https://tomogptchi-ai-robot-pet.vercel.app/login](https://tomogptchi-ai-robot-pet.vercel.app/login) and click **Instant Judge Demo Login** (`judge@tomogptchi.app` / `TomoJudge2026!`) to load **Voltling** (`SparkBot`, `75+ XP`).
+- [ ] **0:10–0:20 — Interactive Room Hotspots & Care Dock**: Click a hotspot on the Living Room stage (`Food Dispenser`, `Charging Dock`, `Holo-Toy`, `Sleep Pod`) or any button in the **Studio Care Dock** to observe the 3D companion animation, celebration pulse, and real telemetry updates.
+- [ ] **0:20–0:35 — TomoGear Studio Boutique**: Open the **Customize** tab, hover over Chassis/Visor/Headgear cards to preview live on the 3D marble pedestal, rename or equip a look, click **Equip & Save Look**, and refresh to confirm persistence.
+- [ ] **0:35–0:45 — Gemini AI Companion Link**: Send a message (or test the Voice/TTS toggles) and watch the companion reply in character referencing its current stats and recent offline discoveries while boosting `mood` and `trust`.
+- [ ] **0:45–0:55 — Personality DNA, Time Capsule & Leaderboard**: Check the 5-axis **DNA** radar chart, inspect **Memories** (**Time Capsule** bond tracker), **Adventures**, and **Leaderboard**.
+- [ ] **0:55–1:00 — New Pilot Cyber-Egg (Optional)**: Sign out and **Sign Up** on `/login` to preview the 3D pearlescent **Cyber-Egg** hatching flow.
